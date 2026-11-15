@@ -1,0 +1,2 @@
+/* 시험은 운영 데이터의 현재 모습에 기대지 않는다: 글감 기록·후보·갱신 기록을 최초 상태로 되돌린 사본을 쓴다 */
+export function pristineState(st){const s=structuredClone(st),gt=s.globalTopic;for(const x of gt.seeds){if(Array.isArray(x.history)&&x.history.length){const f=x.history[0];x.history=[f];x.metrics={...x.metrics,views:f.views,likes:f.likes,reposts:f.reposts,replies:f.replies,observedAt:f.observedAt};x.lastCheckedAt=f.observedAt;}delete x.verificationLog;if(x.github){delete x.github.history;}}gt.updates=[];gt.candidates=[];delete s.mineUpdates;return s;}

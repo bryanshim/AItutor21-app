@@ -1,0 +1,185 @@
+{
+  "nodes": [
+    {
+      "id": "audience",
+      "label": "50+ 소상공인",
+      "type": "hypothesis",
+      "evidenceIds": [
+        "chat-strategy"
+      ],
+      "decisionIds": [
+        "d-focus"
+      ]
+    },
+    {
+      "id": "pain",
+      "label": "홍보글 작성 부담",
+      "type": "hypothesis",
+      "evidenceIds": [
+        "chat-strategy"
+      ],
+      "decisionIds": [
+        "d-focus"
+      ]
+    },
+    {
+      "id": "aside",
+      "label": "Aside",
+      "type": "tool"
+    },
+    {
+      "id": "topic",
+      "label": "가게 홍보글 1편",
+      "type": "offer",
+      "decisionIds": [
+        "d-focus"
+      ]
+    },
+    {
+      "id": "post",
+      "label": "재미있는 스레드",
+      "type": "content"
+    },
+    {
+      "id": "lab",
+      "label": "가상 가게 실습",
+      "type": "exercise"
+    },
+    {
+      "id": "course",
+      "label": "유료 실습 교육",
+      "type": "blocked"
+    },
+    {
+      "id": "page",
+      "label": "교육 상세 페이지",
+      "type": "blocked"
+    },
+    {
+      "id": "pay",
+      "label": "결제",
+      "type": "blocked"
+    },
+    {
+      "id": "learner",
+      "label": "수강 결과",
+      "type": "unknown"
+    },
+    {
+      "id": "source",
+      "label": "원문 근거",
+      "type": "evidence"
+    },
+    {
+      "id": "claims",
+      "label": "검증된 주장",
+      "type": "evidence"
+    },
+    {
+      "id": "metric",
+      "label": "조회·클릭 관측",
+      "type": "observed",
+      "evidenceIds": [
+        "live-1"
+      ]
+    },
+    {
+      "id": "age",
+      "label": "현재 독자25–44=72%",
+      "type": "observed",
+      "evidenceIds": [
+        "age-live"
+      ]
+    },
+    {
+      "id": "management-principles",
+      "label": "위임·책임·피드백",
+      "type": "policy",
+      "evidenceIds": [
+        "management-reference-20261114"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "audience",
+      "to": "pain",
+      "label": "문제 가설"
+    },
+    {
+      "from": "aside",
+      "to": "topic",
+      "label": "활용 도구"
+    },
+    {
+      "from": "pain",
+      "to": "topic",
+      "label": "해결 목표"
+    },
+    {
+      "from": "post",
+      "to": "lab",
+      "label": "실습 제공"
+    },
+    {
+      "from": "lab",
+      "to": "topic",
+      "label": "완성 목표"
+    },
+    {
+      "from": "post",
+      "to": "page",
+      "label": "유입 경로 · 미연결"
+    },
+    {
+      "from": "page",
+      "to": "course",
+      "label": "소개 · 미준비"
+    },
+    {
+      "from": "page",
+      "to": "pay",
+      "label": "신청 · 미연결"
+    },
+    {
+      "from": "pay",
+      "to": "learner",
+      "label": "수강 전달 · 미확인"
+    },
+    {
+      "from": "source",
+      "to": "claims",
+      "label": "뒷받침"
+    },
+    {
+      "from": "claims",
+      "to": "post",
+      "label": "발행 근거"
+    },
+    {
+      "from": "post",
+      "to": "metric",
+      "label": "측정"
+    },
+    {
+      "from": "age",
+      "to": "audience",
+      "label": "현재독자≠구매가설"
+    },
+    {
+      "from": "aside",
+      "to": "management-principles",
+      "label": "작업 규칙"
+    },
+    {
+      "from": "management-principles",
+      "to": "claims",
+      "label": "구체적 검토"
+    },
+    {
+      "from": "management-principles",
+      "to": "lab",
+      "label": "수정·재확인"
+    }
+  ]
+}

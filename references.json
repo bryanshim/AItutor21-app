@@ -1,0 +1,153 @@
+{
+  "items": [
+    {
+      "id": "TmpL2i3AuPk",
+      "title": "픽셀게임처럼 만든 AI 에이전트",
+      "channel": "조코딩 JoCoding",
+      "url": "https://www.youtube.com/watch?v=TmpL2i3AuPk",
+      "observedAt": "2026-11-14T05:17:23.682Z",
+      "viewCount": 227020,
+      "verifiedScope": "00:04~00:12 자막에서 서브에이전트 참여·상태 확인·삭제 반영 시각화 확인. 전체 회사 자동화 시연은 아님.",
+      "notVerified": "교육 매출·전환율·재현 시간 절감은 독립 검증하지 않음.",
+      "timestamps": [
+        {
+          "seconds": 4,
+          "label": "서브에이전트 참여·상태 표시"
+        }
+      ],
+      "thumbnailUrl": "https://i.ytimg.com/vi/TmpL2i3AuPk/maxres2.jpg?sqp=-oaymwEoCIAKENAF8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYUyBFKHIwDw==&rs=AOn4CLC0AUAR0UMNtuSzMY1dz2jsSJDpBA",
+      "metadataCheckedAt": "2026-11-14T07:45:01.848Z"
+    },
+    {
+      "id": "CH8ozMjeskU",
+      "title": "회사에서 하루 3시간 아끼는 AI 업무자동화 총정리 | 스킬 만들기부터 대시보드까지",
+      "channel": "코딩알려주는누나",
+      "url": "https://www.youtube.com/watch?v=CH8ozMjeskU",
+      "observedAt": "2026-11-14T05:17:23.682Z",
+      "viewCount": 86242,
+      "verifiedScope": "스킬 재사용과15:16 이후 예약·대시보드 활용 설명/자막 확인.",
+      "notVerified": "교육 매출·전환율·재현 시간 절감은 독립 검증하지 않음.",
+      "timestamps": [
+        {
+          "seconds": 152,
+          "label": "반복 업무를 스킬로 저장"
+        },
+        {
+          "seconds": 916,
+          "label": "예약·대시보드"
+        }
+      ],
+      "thumbnailUrl": "https://i.ytimg.com/vi/CH8ozMjeskU/maxresdefault.jpg",
+      "metadataCheckedAt": "2026-11-14T07:45:01.848Z"
+    },
+    {
+      "id": "-WpY0sbZHhA",
+      "title": "AI 에이전트, 9분 총정리 영상 (자동화 실전)",
+      "channel": "온라인 사업 전략, 온크트리",
+      "url": "https://www.youtube.com/watch?v=-WpY0sbZHhA",
+      "observedAt": "2026-11-14T05:17:23.682Z",
+      "viewCount": 43716,
+      "verifiedScope": "Slack에서 역할 분담·상품 이미지/상세페이지를 연결하는 예시 자막 확인.",
+      "notVerified": "21분 대52분·월매출·ROAS는 제작자의 주장 또는 전언이며 독립 실측 아님.",
+      "timestamps": [
+        {
+          "seconds": 296,
+          "label": "Slack 기반 역할 협업 예시"
+        }
+      ],
+      "thumbnailUrl": "https://i.ytimg.com/vi/-WpY0sbZHhA/maxresdefault.jpg",
+      "metadataCheckedAt": "2026-11-14T07:45:01.848Z"
+    },
+    {
+      "id": "_giXREn853U",
+      "title": "클로드한테 말만 하면 쓰레드에 글이 올라갑니다 (쓰레드 자동화 5분 완성)",
+      "channel": "바이브메이커",
+      "url": "https://www.youtube.com/watch?v=_giXREn853U",
+      "observedAt": "2026-11-14T05:17:23.682Z",
+      "viewCount": 2456,
+      "verifiedScope": "Uplika에 Threads를 연결하고 Claude MCP 커넥터로 발행한 뒤03:49 게시물을 확인하는 시연. 자체 Threads API 직접 구축과 다름.",
+      "notVerified": "교육 매출·전환율·재현 시간 절감은 독립 검증하지 않음.",
+      "timestamps": [
+        {
+          "seconds": 91,
+          "label": "Threads 연결"
+        },
+        {
+          "seconds": 125,
+          "label": "MCP 연결"
+        },
+        {
+          "seconds": 200,
+          "label": "발행 요청"
+        },
+        {
+          "seconds": 229,
+          "label": "실제 게시물 확인"
+        }
+      ],
+      "thumbnailUrl": "https://i.ytimg.com/vi/_giXREn853U/maxresdefault.jpg",
+      "metadataCheckedAt": "2026-11-14T07:45:01.848Z"
+    },
+    {
+      "id": "92u0CyyZVAY",
+      "title": "해외에서 난리난 AI 쓰레드 자동화, 가장 정확하게 하는 확실한 방법",
+      "channel": "병원마케팅 l 와이더뷰티",
+      "url": "https://www.youtube.com/watch?v=92u0CyyZVAY",
+      "observedAt": "2026-11-14T05:17:23.682Z",
+      "viewCount": 13549,
+      "verifiedScope": "Aside로 게시물 문체를 분석하고 스킬로 저장해 초안을 작성하는 시연. 공개 설명과 자막 확인.",
+      "notVerified": "해외에서 난리라는 표현·성능 우위·매출·지속 자동 발행은 검증하지 않음.",
+      "timestamps": [
+        {
+          "seconds": 452,
+          "label": "계정 분석 요청"
+        },
+        {
+          "seconds": 533,
+          "label": "말투 스킬 저장"
+        },
+        {
+          "seconds": 631,
+          "label": "초안 활용·게시 전 확인"
+        }
+      ],
+      "thumbnailUrl": "https://i.ytimg.com/vi/92u0CyyZVAY/maxresdefault.jpg",
+      "metadataCheckedAt": "2026-11-14T07:45:01.848Z"
+    },
+    {
+      "id": "npaly-83bCM",
+      "title": "스레드 수익화 이거 하나로 끝입니다 (feat.드레스 몰아보기)",
+      "channel": "개발의 신",
+      "url": "https://www.youtube.com/watch?v=npaly-83bCM",
+      "observedAt": "2026-11-14T05:17:23.682Z",
+      "viewCount": 37994,
+      "verifiedScope": "제목·설명 확인. 드레스 등 제작자 서비스 소개와 사용 안내. 유료교육 판매 성공 사례라고 단정할 수 없음.",
+      "notVerified": "전체66천자 자막의 시연 구간별 확인 미완료. 실제 교육 매출·전환 검증 없음.",
+      "timestamps": [],
+      "thumbnailUrl": "https://i.ytimg.com/vi/npaly-83bCM/maxresdefault.jpg",
+      "metadataCheckedAt": "2026-11-14T07:45:01.848Z"
+    },
+    {
+      "id": "sUJPLige9WU",
+      "title": "스레드 프로필 세팅부터 AI로 첫 글 쓰기 완벽 가이드ㅣ스레드 수익화 EP.2",
+      "channel": "개발의 신",
+      "url": "https://www.youtube.com/watch?v=sUJPLige9WU",
+      "observedAt": "2026-11-14T05:17:23.682Z",
+      "viewCount": 110682,
+      "verifiedScope": "프로필·초기 글·생성도구 운영 안내 자막 확인. 유료교육 퍼널 매출 실증 아님.",
+      "notVerified": "성별·가상 페르소나에 따른 클릭/구매 주장은 근거 미확인. 타인인 척하는 계정 전략은 채택하지 않음.",
+      "timestamps": [
+        {
+          "seconds": 47,
+          "label": "프로필·페르소나 권고(주장)"
+        },
+        {
+          "seconds": 106,
+          "label": "초기 콘텐츠 운영 안내"
+        }
+      ],
+      "thumbnailUrl": "https://i.ytimg.com/vi/sUJPLige9WU/maxresdefault.jpg",
+      "metadataCheckedAt": "2026-11-14T07:45:01.848Z"
+    }
+  ]
+}

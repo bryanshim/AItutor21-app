@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));const checks=[];const ok=n=>checks.push(n);
+const ctx={};vm.createContext(ctx);vm.runInContext(await fs.readFile(path.join(here,'jev-core.js'),'utf8')+';this.jevDecide=jevDecide;this.jevSensitive=jevSensitive;',ctx);
+const D=ctx.jevDecide,S=ctx.jevSensitive;
+const ch=(c,conf)=>({type:'choice',choice:c,confidence:conf}),sc=x=>({type:'score',score:x,confidence:0.8}),nl=x=>({type:'noul',noul:x});
+let r=D('alert',{verdict:ch('malicious',0.95),severity:sc(2.8),deep:nl(0.9)});assert.equal(r.route,'human_approval');assert(r.human);ok('a confident malicious verdict still needs human approval before any action');
+r=D('alert',{verdict:ch('malicious',0.4),severity:sc(2.8),deep:nl(0.9)});assert.equal(r.route,'queue');ok('low confidence goes to a human queue');
+r=D('alert',{verdict:ch('benign',0.95),severity:sc(0.2),deep:nl(0.1)});assert.equal(r.route,'close_logged');assert.equal(r.human,false);assert(/로그|기록/.test(r.action));ok('clearly benign alerts are closed but logged for sampling');
+r=D('alert',{verdict:ch('benign',0.95),severity:sc(1.6),deep:nl(0.1)});assert.equal(r.route,'queue');ok('benign with raised severity is not closed');
+r=D('alert',{verdict:ch('benign',0.95)});assert.equal(r.route,'fallback');r=D('alert',{verdict:{type:'noul',noul:0.5},severity:sc(0),deep:nl(0)});assert.equal(r.route,'fallback');ok('missing or wrongly typed answers fall back to a human');
+r=D('vuln',{category:ch('sqli',0.9),severity:sc(2.5),exploitable:nl(0.9)});assert.equal(r.route,'human_approval');r=D('vuln',{category:ch('xss',0.9),severity:sc(0.4),exploitable:nl(0.2)});assert.equal(r.route,'queue');ok('vulnerability triage prioritizes but a human confirms');
+r=D('gate',{mismatch:nl(0.92)});assert.equal(r.route,'step_up');r=D('gate',{mismatch:nl(0.6)});assert.equal(r.route,'queue');r=D('gate',{mismatch:nl(0.1)});assert.equal(r.route,'allow_logged');assert(/고위험/.test(r.why));ok('intent-mismatch gate: step-up, human check, or logged allow with the high-risk caveat');
+r=D('alert',{verdict:ch('benign',0.95),severity:sc(0.2),deep:nl(0.1)},{minConf:0.99});assert.equal(r.route,'queue');ok('thresholds are adjustable and stricter thresholds send more to humans');
+const f=S('Login from 203.0.113.45 by alice@example.com password=hunter2 host db1.corp token AbCdEfGhIjKlMnOpQrStUvWxYz0123456789xx');const kinds=f.map(x=>x.kind);for(const k of ['IP 주소','이메일','비밀번호·키 항목','내부 주소','키·토큰으로 보이는 긴 문자열'])assert(kinds.includes(k),k);assert(!JSON.stringify(f).includes('hunter2')&&!JSON.stringify(f).includes('alice@'));ok('sensitive data is detected and the findings are masked');
+assert.equal(S('Login from a new country at 03:12 after 14 failed attempts. 127.0.0.1 is local.').length,0);ok('plain synthetic text with no secrets is not flagged');
+console.log(JSON.stringify({passed:checks.length,checks},null,1));

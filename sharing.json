@@ -1,0 +1,34 @@
+{
+  "url": "https://lucky-taiyaki-bb6825.netlify.app/",
+  "managementUrl": "https://app.netlify.com/projects/lucky-taiyaki-bb6825/agent-runs/new",
+  "mode": "public-static-readonly",
+  "claimed": true,
+  "publicVisibilityConfirmed": true,
+  "publishedAt": "2026-11-14T05:34:28.655Z",
+  "privateExcluded": [
+    "회의 원문",
+    "개인 이름",
+    "업로드 원본",
+    "내부 경로",
+    "지시함",
+    "인증정보"
+  ],
+  "realTimeSync": false,
+  "lastPublishedAt": "2026-11-14T08:17:08.126Z",
+  "managementPrinciples": 5,
+  "lastVerification": {
+    "url": "https://lucky-taiyaki-bb6825.netlify.app/",
+    "http": 200,
+    "documentTitle": "AItutor21 AI교육 스튜디오",
+    "brand": "AItutor21AI교육 스튜디오",
+    "publicDataMatches": true,
+    "pixelDesign": true,
+    "selfAssessment": 52,
+    "repeatedInstructionRows": 4,
+    "downloadFile": "AItutor21_AI교육_스튜디오.html",
+    "operatorApprovalNotChanged": true,
+    "snsPublished": false
+  },
+  "interactiveDemo": true,
+  "appName": "AItutor21 AI교육 스튜디오"
+}

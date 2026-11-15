@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": "chat",
+      "label": "대표 의견:쉽고 하나만",
+      "type": "input",
+      "evidenceIds": [
+        "chat-strategy"
+      ]
+    },
+    {
+      "id": "obs",
+      "label": "조회16만·클릭22",
+      "type": "evidence",
+      "evidenceIds": [
+        "live-1"
+      ]
+    },
+    {
+      "id": "unknown",
+      "label": "교육 구매수요 미검증",
+      "type": "unknown"
+    },
+    {
+      "id": "choice",
+      "label": "50+ 가게 홍보글",
+      "type": "decision",
+      "decisionIds": [
+        "d-focus",
+        "d-audience-mismatch"
+      ]
+    },
+    {
+      "id": "red",
+      "label": "반박:연령만으로 팔리나?",
+      "type": "critique",
+      "evidenceIds": [
+        "strategy-review"
+      ]
+    },
+    {
+      "id": "test",
+      "label": "14일 콘텐츠 실험",
+      "type": "experiment"
+    },
+    {
+      "id": "gate",
+      "label": "원문·실행·상품 점검",
+      "type": "gate"
+    },
+    {
+      "id": "human",
+      "label": "사람의 변경 승인",
+      "type": "human"
+    },
+    {
+      "id": "outcome",
+      "label": "24h·72h·실결제",
+      "type": "outcome"
+    },
+    {
+      "id": "revise",
+      "label": "유지·수정·중단 결정",
+      "type": "decision"
+    },
+    {
+      "id": "age-risk",
+      "label": "현재 독자 연령 불일치",
+      "type": "risk",
+      "evidenceIds": [
+        "age-live"
+      ]
+    },
+    {
+      "id": "management-input",
+      "label": "리더십 참고 첨부",
+      "type": "input",
+      "evidenceIds": [
+        "management-reference-20261114"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "chat",
+      "to": "choice",
+      "label": "제안 반영"
+    },
+    {
+      "from": "obs",
+      "to": "unknown",
+      "label": "매출 증거는 아님"
+    },
+    {
+      "from": "unknown",
+      "to": "red",
+      "label": "반증 요구"
+    },
+    {
+      "from": "choice",
+      "to": "red",
+      "label": "가설 공격"
+    },
+    {
+      "from": "red",
+      "to": "test",
+      "label": "검증할 질문"
+    },
+    {
+      "from": "test",
+      "to": "gate",
+      "label": "발행 전"
+    },
+    {
+      "from": "gate",
+      "to": "human",
+      "label": "미해결 이관"
+    },
+    {
+      "from": "test",
+      "to": "outcome",
+      "label": "동일 경과시간 비교"
+    },
+    {
+      "from": "outcome",
+      "to": "revise",
+      "label": "사실로 판단"
+    },
+    {
+      "from": "revise",
+      "to": "choice",
+      "label": "다음 전략 버전"
+    },
+    {
+      "from": "age-risk",
+      "to": "red",
+      "label": "타깃 가정 반박"
+    },
+    {
+      "from": "management-input",
+      "to": "gate",
+      "label": "위임·피드백 기준 보강"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-14T06:35:52.874Z",
+  "principles": 5,
+  "roleContracts": 20,
+  "independentReview": "2개 보완 의견 반영. 임원 승인 대기.",
+  "regressionChecksRerun": 22,
+  "privateAndPublicGraphValidation": "passed",
+  "deployedDataMatchesCuratedState": true,
+  "snsPublished": false,
+  "exerciseExecuted": false,
+  "rawImagePublic": false,
+  "modelWeightsTrained": false
+}

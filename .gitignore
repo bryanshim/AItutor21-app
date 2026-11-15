@@ -1,0 +1,17 @@
+jev-api-key.txt
+state.json
+dist/
+state.backup*.json
+*.backup-*
+*.log
+translate-cache.json
+inbox/
+jobs/
+generated/
+private/
+meetings/
+attachments/
+uploads/
+public-share/
+node_modules/
+

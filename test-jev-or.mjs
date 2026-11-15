@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';
+import {createJev} from './jev-client.mjs';
+const checks=[];const ok=n=>checks.push({name:n,status:'passed'});
+const root=await fs.mkdtemp(path.join(os.tmpdir(),'jev-or-'));
+const calls=[];const fakeFetch=async(url,o)=>{calls.push({url,auth:o.headers.Authorization,body:JSON.parse(o.body)});return {ok:true,status:200,text:async()=>JSON.stringify({model:'x',answers:{a:{type:'noul',noul:0.1}},usage:{input_tokens:50,cost:0.000002}})};};
+const req={state:'hello',questions:{a:{type:'noul',instructions:'is this a test?'}}};
+let j=createJev({root,fetchImpl:fakeFetch,env:{}});
+let r=await j.saveKey('sk-or-v1-abcdefghijklmnop1234');assert.equal(r.ok,true);
+let s=await j.status();assert.equal(s.provider,'openrouter');assert.equal(s.model,'~typesafe/jev-latest');assert(!JSON.stringify(s).includes('abcdefghij'));ok('an sk-or key is recognised as OpenRouter and never echoed');
+r=await j.ask(req);assert.equal(r.status,200);assert.equal(calls[0].url,'https://openrouter.ai/api/v1/systemone');assert.equal(calls[0].body.model,'~typesafe/jev-latest');assert(calls[0].auth.startsWith('Bearer sk-or-'));assert.equal(r.body.usage.cost,0.000002);ok('an OpenRouter key goes to the OpenRouter systemone address and usage.cost is passed through');
+await j.saveKey('typesafekeytypesafekey12');await j.ask(req);assert.equal(calls[1].url,'https://api.typesafe.ai/v1/systemone');assert.equal(calls[1].body.model,'jev-latest');s=await j.status();assert.equal(s.provider,'typesafe');ok('any other key still goes to api.typesafe.ai');
+await j.clearKey();j=createJev({root,fetchImpl:fakeFetch,env:{OPENROUTER_API_KEY:'sk-or-v1-envenvenvenvenvenv99'}});s=await j.status();assert.equal(s.provider,'openrouter');assert.equal(s.source,'환경변수');ok('the OPENROUTER_API_KEY environment variable also works');
+const j401=createJev({root,fetchImpl:async()=>({ok:false,status:401,text:async()=>'{"error":{"message":"bad key"}}'}),env:{OPENROUTER_API_KEY:'sk-or-v1-envenvenvenvenvenv99'}});r=await j401.ask(req);assert.equal(r.status,401);assert(!JSON.stringify(r.body).includes('envenv'));ok('a rejected OpenRouter key gives a 401 message without the key');
+await fs.rm(root,{recursive:true,force:true});
+console.log(JSON.stringify({passed:checks.length,names:checks.map(c=>c.name)},null,1));

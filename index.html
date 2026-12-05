@@ -4825,6 +4825,19 @@ var FG_STEP_NAME={1:'1. 해외 인기글 조사',2:'2. 내 글 반응 분석',3:
 var FG_STEP_MENU={1:1,2:2,3:4};
 var FG_MENU_NAME={1:'1. 해외 인기글 조사',2:'2. 내 글 반응 분석',3:'3. 팔로워 늘리기 분석',4:'4. 스레드 자동화',5:'5. 유료 강의 판매'};
 var FG_MENU_PROMPT={1:'해외에서 반응이 큰 AI 교육 글을 찾아 줘. 실습과 GitHub 소스가 함께 있는 글을 우선하고, 반응 수치와 관측 시점을 같이 적어 줘.',2:'내 스레드 글의 조회, 프로필 방문, 팔로우를 글별로 비교해 줘. 조회 순이 아니라 조회 1만 회당 팔로우 순으로 보고, 팔로우로 이어진 글의 공통점을 알려 줘.',3:'팔로워 목표까지 남은 수와 병목을 알려 주고, 팔로우할 이유가 있는 실습형 후속 글(2탄) 주제를 3개 제안해 줘.',4:'해외 인기글 참조해서 AI 교육 관련된 인기 끌만한 재미있는 스레드 글 써줘',5:'팔로우가 잘 붙은 글의 주제에서 유료 강의 주제 후보를 뽑고, 판매 전에 수요(문의 건수)를 어떻게 확인할지 알려 줘.'};
+/* 1번 프롬프트에서 조사 검색어를 뽑는다. "검색어: a, b, c" 줄이 있으면 그대로 쓰고, 없으면 영어 낱말과 아는 한국어 낱말을 영어로 바꿔 만든다.
+ * Hacker News 등 해외 검색은 영어 검색어가 필요해서다. 못 뽑으면 빈 목록을 돌려주고 기본 검색어로 조사한다. */
+var FG_QUERY_WORDS=[['과외','tutor'],['튜터','tutor'],['교육','education'],['학생','students'],['교사','teachers'],['선생','teachers'],['교수','professor'],['숙제','homework'],['과제','homework'],['수업','classroom'],['강의','course'],['시험','exam'],['대학','university'],['학교','school'],['파이썬','python'],['코딩','coding'],['프로그래밍','programming'],['영어','english'],['수학','math'],['에이전트','agent'],['온톨로지','ontology'],['자동화','automation'],['프롬프트','prompt'],['챗GPT','ChatGPT'],['챗지피티','ChatGPT'],['클로드','Claude'],['제미나이','Gemini'],['세컨드 브레인','second brain'],['메모','notes'],['기억','memory'],['글쓰기','writing'],['마케팅','marketing'],['창업','startup'],['스타트업','startup'],['보안','security'],['건축','architecture'],['영상','video'],['이미지','image'],['검색','search'],['업무','work'],['회사','workplace'],['문서','documents'],['논문','research paper'],['표절','plagiarism'],['탐지','detection'],['어린이','kids'],['아이','kids']];
+function fgQueriesFromPrompt(p){
+ p=String(p||'');var m=p.match(/검색어\s*[:：]\s*([^\n]+)/),out=[];
+ var add=function(q){q=String(q||'').replace(/[^A-Za-z0-9가-힣 .+#-]/g,' ').replace(/\s+/g,' ').trim();if(q.length>=2&&q.length<=60&&out.indexOf(q)<0&&out.length<6)out.push(q);};
+ if(m){m[1].split(/[,，/]/).forEach(add);return out;}
+ var terms=[],low=p.toLowerCase();
+ FG_QUERY_WORDS.forEach(function(w){if(low.indexOf(w[0].toLowerCase())>=0&&terms.indexOf(w[1])<0)terms.push(w[1]);});
+ (p.match(/[A-Za-z][A-Za-z0-9.+#-]{2,}/g)||[]).forEach(function(w){if(!/^(ai|the|and|for|github|threads)$/i.test(w)&&terms.map(function(x){return x.toLowerCase();}).indexOf(w.toLowerCase())<0)terms.push(w);});
+ terms.slice(0,5).forEach(function(t){add(/^(chatgpt|claude|gemini)$/i.test(t)?t:'AI '+t);});
+ return out;
+}
 function fgGuidance(ctx){
  var dirs=(ctx.directives||[]).map(function(d){return typeof d==='string'?d:String(d&&d.text||'');}).filter(Boolean);
  return {goal:fgGoalText(ctx.goal),conclusion:ctx.conclusion.conclusion,implications:ctx.conclusion.implications,directives:dirs,steps:FG_STEP_RULES,pick:ctx.pick||null,courses:ctx.courses||[],menuPrompts:ctx.menuPrompts||{}};
@@ -4902,7 +4915,7 @@ function fgValidateReport(r){
 }
 function fgEmptyStore(){return {schemaVersion:1,settings:{autoAddReports:false},observations:[],reports:[],courses:[],migrations:[]};}
 
-if(typeof module!=='undefined'&&module&&module.exports){module.exports={FG_SCOPES:FG_SCOPES,FG_STATUS:FG_STATUS,FG_METRICS:FG_METRICS,FG_UNIT:FG_UNIT,FG_LABEL:FG_LABEL,FG_RULES:FG_RULES,fgFmt:fgFmt,fgPer10k:fgPer10k,fgPer10kText:fgPer10kText,fgValidateObs:fgValidateObs,fgObsId:fgObsId,fgFromState:fgFromState,fgMerge:fgMerge,fgAgeText:fgAgeText,fgPostRows:fgPostRows,fgAccount:fgAccount,fgWarnings:fgWarnings,fgBottleneck:fgBottleneck,fgRecommend:fgRecommend,fgMemoLeak:fgMemoLeak,fgDraftChecks:fgDraftChecks,fgWatch:fgWatch,fgValidateReport:fgValidateReport,fgEmptyStore:fgEmptyStore,fgGoal:fgGoal,fgGoalText:fgGoalText,fgConclusion:fgConclusion,fgWritingPrompt:fgWritingPrompt,fgPromptBrief:fgPromptBrief,fgCodingPrompt:fgCodingPrompt,fgValidateGoal:fgValidateGoal,FG_WRITE_RULES:FG_WRITE_RULES,fgGuidance:fgGuidance,fgGuidanceText:fgGuidanceText,fgValidateDirective:fgValidateDirective,FG_STEP_RULES:FG_STEP_RULES,fgFunnel:fgFunnel,fgSalesConclusion:fgSalesConclusion,fgValidateCourse:fgValidateCourse,FG_SALES_CHECK:FG_SALES_CHECK,FG_STEP_MENU:FG_STEP_MENU,FG_MENU_NAME:FG_MENU_NAME,FG_MENU_PROMPT:FG_MENU_PROMPT};}
+if(typeof module!=='undefined'&&module&&module.exports){module.exports={FG_SCOPES:FG_SCOPES,FG_STATUS:FG_STATUS,FG_METRICS:FG_METRICS,FG_UNIT:FG_UNIT,FG_LABEL:FG_LABEL,FG_RULES:FG_RULES,fgFmt:fgFmt,fgPer10k:fgPer10k,fgPer10kText:fgPer10kText,fgValidateObs:fgValidateObs,fgObsId:fgObsId,fgFromState:fgFromState,fgMerge:fgMerge,fgAgeText:fgAgeText,fgPostRows:fgPostRows,fgAccount:fgAccount,fgWarnings:fgWarnings,fgBottleneck:fgBottleneck,fgRecommend:fgRecommend,fgMemoLeak:fgMemoLeak,fgDraftChecks:fgDraftChecks,fgWatch:fgWatch,fgValidateReport:fgValidateReport,fgEmptyStore:fgEmptyStore,fgGoal:fgGoal,fgGoalText:fgGoalText,fgConclusion:fgConclusion,fgWritingPrompt:fgWritingPrompt,fgPromptBrief:fgPromptBrief,fgCodingPrompt:fgCodingPrompt,fgValidateGoal:fgValidateGoal,FG_WRITE_RULES:FG_WRITE_RULES,fgGuidance:fgGuidance,fgGuidanceText:fgGuidanceText,fgValidateDirective:fgValidateDirective,FG_STEP_RULES:FG_STEP_RULES,fgFunnel:fgFunnel,fgSalesConclusion:fgSalesConclusion,fgValidateCourse:fgValidateCourse,FG_SALES_CHECK:FG_SALES_CHECK,FG_STEP_MENU:FG_STEP_MENU,FG_MENU_NAME:FG_MENU_NAME,FG_MENU_PROMPT:FG_MENU_PROMPT,fgQueriesFromPrompt:fgQueriesFromPrompt};}
 
 /* "팔로워 성장" 화면. 계산은 follower-core.js가 한다.
  * 조회 중심이 아니라 팔로워 성장과 독자 재참여를 기준으로 본다.
@@ -5144,9 +5157,19 @@ function fgMenuCard(tab){
   var ta=h('textarea',{'aria-label':FG_MENU_NAME[menu]+' 프롬프트',style:'min-height:64px;width:100%'});ta.value=st.prompt!=null?st.prompt:(saved?saved.text:FG_MENU_PROMPT[menu]);ta.addEventListener('input',function(){st.prompt=ta.value;});
   var full=function(){var g='';try{var step={1:1,2:2}[menu];g=step?fgStepText(step):fgGuidanceText(fgGuidance(fgCtx()),0);}catch(e){g='';}return ta.value.trim()+(g?'\n\n'+g:'');};
   kids.push(h('label',{class:'small'},h('b',null,'프롬프트 ('+(saved?'저장한 값 '+dt(saved.savedAt):'기본값')+'. 고쳐 쓰고 저장하면 이 메뉴의 지침에 함께 들어갑니다)')));kids.push(ta);
+  if(menu===1){
+   /* 1번: 프롬프트로 바로 조사한다. 프롬프트에서 뽑은 검색어를 보여 주고, 버튼을 누르면 그 검색어로 조사 작업을 시작한다. */
+   var qs=fgQueriesFromPrompt(ta.value),qline=h('p',{class:'small',id:'fg-qline'},'');
+   var paintQ=function(){qs=fgQueriesFromPrompt(ta.value);qline.textContent=qs.length?'이 프롬프트로 찾을 검색어: '+qs.join(' / ')+' (바꾸려면 프롬프트에 "검색어: python tutor, AI homework"처럼 한 줄을 넣으세요)':'프롬프트에서 검색어를 뽑지 못했습니다. 기본 검색어(AI 교육)로 조사합니다. 직접 정하려면 "검색어: python tutor, AI homework"처럼 한 줄을 넣으세요.';};
+   paintQ();ta.addEventListener('input',paintQ);
+   var busy=false;try{var jb0=jb('research');busy=!!(jb0.busy||(jb0.job&&jb0.job.status==='running'));}catch(e){}
+   kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',style:'font-size:15px;padding:10px 18px',on:{click:function(){st.prompt=ta.value;var q=fgQueriesFromPrompt(ta.value);if(typeof pgReveal==='function')pgReveal('job-research');jobStart('research',{queries:q},function(){st.msg='조사가 끝났습니다. 새로 찾은 글은 아래 게시판 맨 위에 있습니다.';fgRefresh();});st.msg='조사를 시작했습니다'+(q.length?'(검색어: '+q.join(' / ')+')':'(기본 검색어)')+'. 진행 상황은 아래 "조사 실행" 칸에 나옵니다.';fgRefresh();}}},busy?'조사 중…':'이 프롬프트로 조사 실행')]));
+   kids.push(qline);
+  }
   kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('settings',{menuPrompt:{menu:menu,text:ta.value}},function(e){st.msg=e?'프롬프트를 저장하지 못했습니다: '+e:'프롬프트를 저장했습니다.';if(!e)st.prompt=null;fgRefresh();});}}},'프롬프트 저장'),
    h('button',{class:'btn alt',type:'button',on:{click:function(){var t=full();try{navigator.clipboard.writeText(t).then(function(){note.textContent='복사했습니다('+Array.from(t).length+'자). ChatGPT나 Claude에 붙여 넣으세요.';},function(){note.textContent='자동 복사가 막혔습니다.';});}catch(e){note.textContent='자동 복사가 막혔습니다.';}}}},'AI에 붙여 넣을 프롬프트 복사'),note]));
  }else kids.push(h('p',{class:'small'},'이 메뉴의 프롬프트는 아래 "글 만들기" 카드에 있습니다.'));
+ if(menu===1&&st.msg&&/조사/.test(st.msg))kids.push(h('p',{class:'small ok',role:'status'},st.msg));
  var reps=((fgUI.store&&fgUI.store.reports)||[]).filter(function(r){return r.menu===menu;}).sort(function(a,b){return Date.parse(b.savedAt)-Date.parse(a.savedAt);});
  kids.push(h('b',{style:'display:block;margin-top:10px'},'분석 게시판: '+FG_MENU_NAME[menu]+' ('+reps.length+'건)'));
  if(reps.length){kids.push(fgTable(['번호','제목','저장 시각','보기'],reps.map(function(r,i){var sel=st.open===r.id;return h('tr',sel?{style:'background:#eff6ff'}:null,[h('td',null,String(reps.length-i)),h('td',null,r.title.slice(0,70)),h('td',{class:'small',style:'white-space:nowrap'},dt(r.savedAt)),h('td',null,h('button',{class:sel?'btn':'btn alt',type:'button',on:{click:function(){st.open=sel?null:r.id;fgRefresh();}}},sel?'닫기':'읽기'))]);})));

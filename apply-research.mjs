@@ -157,7 +157,15 @@ export function summaryText(sm,upd){
  return p.join(' · ');
 }
 
-async function atomicWrite(file,text){const t=file+'.'+process.pid+'.tmp';await fs.writeFile(t,text);await fs.rename(t,file);}
+/* Windows에서는 다른 프로그램(백신, 편집기, 색인기)이 파일을 잠깐 잡고 있으면 교체가 EPERM/EBUSY로 실패한다. 잠깐씩 기다리며 다시 시도하고, 끝내 안 되면 임시 파일을 지우고 이유를 알린다. */
+async function renameRetry(from,to){
+ for(let i=0;;i++){
+  try{await fs.rename(from,to);return;}
+  catch(e){if(!['EPERM','EBUSY','EACCES'].includes(e.code)||i>=14){await fs.rm(from,{force:true}).catch(()=>{});if(['EPERM','EBUSY','EACCES'].includes(e.code))throw new Error('다른 프로그램이 '+to.split(/[\\/]/).pop()+' 파일을 잡고 있어 저장하지 못했습니다('+e.code+'). 잠시 뒤 다시 실행하세요');throw e;}
+   await new Promise(r=>setTimeout(r,120+i*80));}
+ }
+}
+async function atomicWrite(file,text){const t=file+'.'+process.pid+'.tmp';await fs.writeFile(t,text);await renameRetry(t,file);}
 
 export async function applyToRoot(root,research,opts={}){
  const stateFile=path.join(root,'state.json');
@@ -169,7 +177,7 @@ export async function applyToRoot(root,research,opts={}){
   if(v.status!==0){await fs.rm(tmp,{force:true});throw new Error('validate-state 실패: '+(v.stdout||v.stderr).slice(0,300));}
   const again=await fs.readFile(stateFile,'utf8');
   if(again!==raw){await fs.rm(tmp,{force:true});continue;}
-  await fs.rename(tmp,stateFile);
+  await renameRetry(tmp,stateFile);
   for(const f of ['public-approved.json']){try{const p=path.join(root,f),d=JSON.parse(await fs.readFile(p,'utf8'));d.globalTopic=out.state.globalTopic;d.updatedAt=out.state.updatedAt;await atomicWrite(p,JSON.stringify(d,null,2));}catch(e){if(e.code!=='ENOENT')throw e;}}
   await atomicWrite(path.join(root,'global-seeds.json'),JSON.stringify(out.state.globalTopic,null,2));
   if(opts.inbox){

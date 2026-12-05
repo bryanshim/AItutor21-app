@@ -78,7 +78,15 @@ export function summaryText(sm){
  const p=['새 글 '+sm.added+'건','수치 변동 '+sm.changed+'건','변화 없음 '+sm.unchanged+'건'];
  if(sm.account)p.push('계정 스냅샷 1건');if(sm.rejected)p.push('반영 거절 '+sm.rejected+'건');if(sm.failed)p.push('실패 '+sm.failed+'건');return p.join(' · ');
 }
-async function atomicWrite(file,text){const t=file+'.'+process.pid+'.tmp';await fs.writeFile(t,text);await fs.rename(t,file);}
+/* Windows에서는 다른 프로그램(백신, 편집기, 색인기)이 파일을 잠깐 잡고 있으면 교체가 EPERM/EBUSY로 실패한다. 잠깐씩 기다리며 다시 시도하고, 끝내 안 되면 임시 파일을 지우고 이유를 알린다. */
+async function renameRetry(from,to){
+ for(let i=0;;i++){
+  try{await fs.rename(from,to);return;}
+  catch(e){if(!['EPERM','EBUSY','EACCES'].includes(e.code)||i>=14){await fs.rm(from,{force:true}).catch(()=>{});if(['EPERM','EBUSY','EACCES'].includes(e.code))throw new Error('다른 프로그램이 '+to.split(/[\\/]/).pop()+' 파일을 잡고 있어 저장하지 못했습니다('+e.code+'). 잠시 뒤 다시 실행하세요');throw e;}
+   await new Promise(r=>setTimeout(r,120+i*80));}
+ }
+}
+async function atomicWrite(file,text){const t=file+'.'+process.pid+'.tmp';await fs.writeFile(t,text);await renameRetry(t,file);}
 
 /* 공개용 파일에는 수치·새 글·스냅샷·기록만 옮긴다. approval 같은 내부 필드는 옮기지 않는다. */
 export function mirrorPublic(pub,st){
@@ -102,7 +110,7 @@ export async function applyMineToRoot(root,res,opts={}){
   const v=spawnSync(process.execPath,[path.join(here,'validate-state.mjs'),tmp],{encoding:'utf8'});
   if(v.status!==0){await fs.rm(tmp,{force:true});throw new Error('validate-state 실패: '+(v.stdout||v.stderr).slice(0,300));}
   if((await fs.readFile(stateFile,'utf8'))!==raw){await fs.rm(tmp,{force:true});continue;}
-  await fs.rename(tmp,stateFile);
+  await renameRetry(tmp,stateFile);
   try{const p=path.join(root,'public-approved.json'),d=JSON.parse(await fs.readFile(p,'utf8'));await atomicWrite(p,JSON.stringify(mirrorPublic(d,out.state),null,2));}catch(e){if(e.code!=='ENOENT')throw e;}
   if(opts.inbox){
    const dir=path.join(root,'inbox'),f=(await fs.readdir(dir)).find(n=>n.endsWith('.json')&&n.startsWith(opts.inbox));

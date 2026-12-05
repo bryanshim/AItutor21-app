@@ -3,7 +3,7 @@
   "appName": "AItutor21 AI교육 스튜디오",
   "mode": "public-readonly-snapshot",
   "publicReadOnly": true,
-  "updatedAt": "2026-12-04T01:18:00.097Z",
+  "updatedAt": "2026-12-05T13:36:20.939Z",
   "account": {
     "handle": "bryanaiphd_",
     "url": "https://www.threads.com/@bryanaiphd_"
@@ -2910,7 +2910,7 @@
     ]
   },
   "globalTopic": {
-    "observedAt": "2026-12-04T01:13:13.121Z",
+    "observedAt": "2026-12-05T13:35:06.182Z",
     "method": "X는 로그인된 X 세션의 검색(Top, 영어, 최소 좋아요 필터)으로 조회수 순 확인. 각 글의 사실은 원자료로 따로 대조했다. 조회수는 관측 시점의 누적값이다. 텔레그램은 공개 웹 미리보기(t.me/s)에서 조회수를 읽었다. Threads는 로그인된 브라우저로 영어 글을 열어 확인했으며 수치는 한국어 표기 근사값이다.",
     "limits": [
       "좋아요·조회수는 해당 글의 확산 규모이며 내용이 맞다는 증거가 아니다.",
@@ -2926,11 +2926,11 @@
         "url": "https://x.com/RoundtableSpace/status/2119380660288999692",
         "date": "2026-11-08",
         "metrics": {
-          "likes": 7508,
+          "likes": 7505,
           "reposts": 405,
           "replies": 162,
           "views": 916873,
-          "observedAt": "2026-12-04T01:13:20.994Z"
+          "observedAt": "2026-12-05T13:09:34.251Z"
         },
         "paraphrase": "Jane Street가 GitHub에 소크라테스식 튜터 스킬을 공개했다는 소개. 정답을 주지 않고 진단, 0~5단계 스킬맵, 질문 하나씩, 복습, 최종 평가로 가르친다.",
         "tags": [
@@ -2960,11 +2960,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "공식 원본(해당 스킬). 우리 앱이나 Aside 공식 구현이 아님",
           "observed": {
-            "stars": 15289,
+            "stars": 16314,
             "license": "MIT",
             "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:13.852Z",
+            "checkedOn": "2026-12-05T13:35:08.993Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3085,6 +3085,22 @@
               "pushedAt": "2026-11-30",
               "archived": false,
               "checkedOn": "2026-12-04T01:13:13.852Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 16312,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:26.852Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 16314,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:35:08.993Z",
               "source": "GitHub API"
             }
           ]
@@ -3175,10 +3191,18 @@
             "reposts": 405,
             "replies": 162,
             "source": "X 공개 API"
+          },
+          {
+            "observedAt": "2026-12-05T13:09:34.251Z",
+            "views": 916873,
+            "likes": 7505,
+            "reposts": 405,
+            "replies": 162,
+            "source": "X 공개 API"
           }
         ],
         "addedAt": "2026-11-14T18:40:00+09:00",
-        "lastCheckedAt": "2026-12-04T01:13:20.994Z"
+        "lastCheckedAt": "2026-12-05T13:35:26.690Z"
       },
       {
         "id": "x-nigeria-rct",
@@ -3223,11 +3247,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "대체 도구. 이 시험의 프로그램(Copilot 튜터링)이 아니라, AI를 개인 과외선생처럼 쓰게 하는 오픈소스 스킬. 시험 결과와는 무관",
           "observed": {
-            "stars": 15289,
+            "stars": 16314,
             "license": "MIT",
             "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:13.852Z",
+            "checkedOn": "2026-12-05T13:35:08.993Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3349,6 +3373,22 @@
               "archived": false,
               "checkedOn": "2026-12-04T01:13:13.852Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 16312,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:26.852Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 16314,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:35:08.993Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -3433,7 +3473,7 @@
           }
         ],
         "addedAt": "2026-11-14T18:40:00+09:00",
-        "lastCheckedAt": "2026-12-04T01:13:21.693Z"
+        "lastCheckedAt": "2026-12-05T13:35:27.270Z"
       },
       {
         "id": "tg-english-teachers",
@@ -3442,8 +3482,11 @@
         "url": "https://t.me/ai_for_english_teachers/144",
         "date": "2025-09-04",
         "metrics": {
-          "views": 1630,
-          "observedAt": "2026-11-14T19:10:00+09:00"
+          "views": 1640,
+          "observedAt": "2026-12-05T13:09:36.074Z",
+          "likes": null,
+          "reposts": null,
+          "replies": null
         },
         "paraphrase": "AI는 교사에게 필수는 아니지만 이제 워드나 전자사전처럼 일상이 됐다고 말한다. 초보 영어교사는 지문 생성·연습문제·수업계획 기능부터 써보라고 권하고, 다른 사용자가 만든 자료에는 오류가 있을 수 있으니 점검하라고 경고한다.",
         "tags": [
@@ -3470,11 +3513,11 @@
           "url": "https://github.com/promptfoo/promptfoo",
           "relation": "대체 도구. 채널이 말한 서비스의 구현이 아니라 AI 출력을 점검하는 오픈소스",
           "observed": {
-            "stars": 27986,
+            "stars": 28022,
             "license": "MIT",
-            "pushedAt": "2026-12-03",
+            "pushedAt": "2026-12-05",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:14.548Z",
+            "checkedOn": "2026-12-05T13:35:13.657Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3596,6 +3639,14 @@
               "archived": false,
               "checkedOn": "2026-12-04T01:13:14.548Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 28022,
+              "license": "MIT",
+              "pushedAt": "2026-12-05",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:27.507Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -3628,10 +3679,18 @@
             "reposts": null,
             "replies": null,
             "source": "최초 조사"
+          },
+          {
+            "observedAt": "2026-12-05T13:09:36.074Z",
+            "views": 1640,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-14T19:10:00+09:00",
-        "lastCheckedAt": "2026-12-04T01:13:22.918Z"
+        "lastCheckedAt": "2026-12-05T13:35:28.531Z"
       },
       {
         "id": "tg-univ-ai-review",
@@ -3640,8 +3699,11 @@
         "url": "https://t.me/LXD_education/1799",
         "date": "2025-08-14",
         "metrics": {
-          "views": 8080,
-          "observedAt": "2026-11-14T19:10:00+09:00"
+          "views": 8090,
+          "observedAt": "2026-12-05T13:09:36.776Z",
+          "likes": null,
+          "reposts": null,
+          "replies": null
         },
         "paraphrase": "Yandex Education과 HSE가 낸 대학 AI 도입 사례 대규모 리뷰를 소개한다. 학생과 교수의 절반이 이미 AI를 쓴다고 하고, 졸업논문 AI 규정이나 AI 사용 표시 의무 같은 정책 사례를 좋았던 점으로 꼽는다.",
         "tags": [
@@ -3667,11 +3729,11 @@
           "url": "https://github.com/NVIDIA-NeMo/Guardrails",
           "relation": "대체 도구. 대학 사례의 구현이 아니라 AI에 규칙을 코드로 거는 오픈소스(라이선스 표기는 저장소에서 확인 필요)",
           "observed": {
-            "stars": 7632,
+            "stars": 7638,
             "license": "NOASSERTION",
-            "pushedAt": "2026-12-03",
+            "pushedAt": "2026-12-04",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:15.278Z",
+            "checkedOn": "2026-12-05T13:35:20.079Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3729,6 +3791,14 @@
               "archived": false,
               "checkedOn": "2026-12-04T00:09:04.639Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 7638,
+              "license": "NOASSERTION",
+              "pushedAt": "2026-12-04",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:28.172Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -3761,10 +3831,18 @@
             "reposts": null,
             "replies": null,
             "source": "최초 조사"
+          },
+          {
+            "observedAt": "2026-12-05T13:09:36.776Z",
+            "views": 8090,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-14T19:10:00+09:00",
-        "lastCheckedAt": "2026-12-04T01:13:23.614Z"
+        "lastCheckedAt": "2026-12-05T13:35:29.264Z"
       },
       {
         "id": "th-elara-trap",
@@ -3804,11 +3882,11 @@
           "url": "https://github.com/promptfoo/promptfoo",
           "relation": "대체 도구. 이야기의 구현이 아니라 AI가 지시를 지켰는지 검사하는 오픈소스",
           "observed": {
-            "stars": 27986,
+            "stars": 28022,
             "license": "MIT",
-            "pushedAt": "2026-12-03",
+            "pushedAt": "2026-12-05",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:14.548Z",
+            "checkedOn": "2026-12-05T13:35:13.657Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3929,6 +4007,14 @@
               "pushedAt": "2026-12-03",
               "archived": false,
               "checkedOn": "2026-12-04T01:13:14.548Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 28022,
+              "license": "MIT",
+              "pushedAt": "2026-12-05",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:27.507Z",
               "source": "GitHub API"
             }
           ]
@@ -4004,11 +4090,11 @@
           "url": "https://github.com/TheAlgorithms/Python",
           "relation": "대체 자료. 원글의 구현이 아니라 파이썬 코드를 읽고 고쳐보는 연습용 오픈소스",
           "observed": {
-            "stars": 226630,
+            "stars": 226645,
             "license": "MIT",
             "pushedAt": "2026-11-13",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:15.987Z",
+            "checkedOn": "2026-12-05T13:35:21.599Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4106,6 +4192,14 @@
               "archived": false,
               "checkedOn": "2026-12-04T00:09:05.304Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 226645,
+              "license": "MIT",
+              "pushedAt": "2026-11-13",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:28.813Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -4180,11 +4274,11 @@
           "url": "https://github.com/promptfoo/promptfoo",
           "relation": "대체 도구. 글의 구현이 아니라 AI 출력을 비교·평가하는 오픈소스",
           "observed": {
-            "stars": 27986,
+            "stars": 28022,
             "license": "MIT",
-            "pushedAt": "2026-12-03",
+            "pushedAt": "2026-12-05",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:14.548Z",
+            "checkedOn": "2026-12-05T13:35:13.657Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4306,6 +4400,14 @@
               "archived": false,
               "checkedOn": "2026-12-04T01:13:14.548Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 28022,
+              "license": "MIT",
+              "pushedAt": "2026-12-05",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:27.507Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -4396,11 +4498,11 @@
           "url": "https://github.com/HKUDS/DeepTutor",
           "relation": "원글이 직접 연결한 공식 원본 저장소. 아래 복습 카드 코드는 우리 자체 예제이며 저장소 구현이 아님",
           "observed": {
-            "stars": 65426,
+            "stars": 65711,
             "license": "Apache-2.0",
-            "pushedAt": "2026-12-03",
+            "pushedAt": "2026-12-04",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:16.692Z",
+            "checkedOn": "2026-12-05T13:35:22.510Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4538,6 +4640,22 @@
               "archived": false,
               "checkedOn": "2026-12-04T01:13:16.692Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 65709,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-04",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:30.246Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 65711,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-04",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:35:22.510Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -4576,7 +4694,7 @@
         ],
         "addedAt": "2026-11-14T13:04:43.036Z",
         "addedRun": "u-20261114130443-7b832f",
-        "lastCheckedAt": "2026-12-04T01:13:28.638Z"
+        "lastCheckedAt": "2026-12-05T13:35:38.205Z"
       },
       {
         "id": "hn-google-school-search",
@@ -4625,11 +4743,11 @@
           "url": "https://github.com/open-policy-agent/opa",
           "relation": "대체 도구. 구글 설정과 무관한 오픈소스 정책 엔진으로, 기본 거부(켜기 전에는 꺼짐) 규칙을 코드로 쓸 때 쓴다",
           "observed": {
-            "stars": 12562,
+            "stars": 12565,
             "license": "Apache-2.0",
-            "pushedAt": "2026-12-03",
+            "pushedAt": "2026-12-05",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:17.384Z",
+            "checkedOn": "2026-12-05T13:35:23.210Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4679,6 +4797,14 @@
               "pushedAt": "2026-12-03",
               "archived": false,
               "checkedOn": "2026-12-04T00:09:06.631Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 12565,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-05",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:30.893Z",
               "source": "GitHub API"
             }
           ]
@@ -4785,7 +4911,7 @@
             "license": "BSD-3-Clause",
             "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:18.079Z",
+            "checkedOn": "2026-12-05T13:35:23.902Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4898,11 +5024,11 @@
           "url": "https://github.com/Crosstalk-Solutions/project-nomad",
           "relation": "이 글의 주인공 저장소(원글과 같은 곳). 설치와 교육 효과는 직접 확인하지 않음",
           "observed": {
-            "stars": 44892,
+            "stars": 44962,
             "license": "Apache-2.0",
-            "pushedAt": "2026-12-03",
+            "pushedAt": "2026-12-04",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:18.731Z",
+            "checkedOn": "2026-12-05T13:35:24.568Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4968,6 +5094,22 @@
               "pushedAt": "2026-12-03",
               "archived": false,
               "checkedOn": "2026-12-04T01:13:18.731Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 44960,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-04",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:32.210Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 44962,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-04",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:35:24.568Z",
               "source": "GitHub API"
             }
           ]
@@ -5072,7 +5214,7 @@
             "license": "BSD-3-Clause",
             "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:18.079Z",
+            "checkedOn": "2026-12-05T13:35:23.902Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5223,7 +5365,7 @@
         ],
         "addedAt": "2026-11-14T15:57:16.733Z",
         "addedRun": "u-20261114155716-463bab",
-        "lastCheckedAt": "2026-12-04T01:13:35.389Z"
+        "lastCheckedAt": "2026-12-05T13:35:46.594Z"
       },
       {
         "metrics": {
@@ -5270,7 +5412,7 @@
             "license": "Apache-2.0",
             "pushedAt": "2026-11-02",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:19.384Z",
+            "checkedOn": "2026-12-05T13:35:25.216Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5384,11 +5526,11 @@
           "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
           "relation": "이 글의 주인공 저장소(원글과 같은 곳). 개별 프로젝트는 실행해 보지 않음",
           "observed": {
-            "stars": 40957,
+            "stars": 41025,
             "license": "MIT",
             "pushedAt": "2026-11-24",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:20.036Z",
+            "checkedOn": "2026-12-05T13:35:25.877Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5454,6 +5596,22 @@
               "pushedAt": "2026-11-24",
               "archived": false,
               "checkedOn": "2026-12-04T01:13:20.036Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 41022,
+              "license": "MIT",
+              "pushedAt": "2026-11-24",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:33.550Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 41025,
+              "license": "MIT",
+              "pushedAt": "2026-11-24",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:35:25.877Z",
               "source": "GitHub API"
             }
           ]
@@ -5554,11 +5712,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "대체 도구. 이 연구와 무관하게, AI를 개인 과외선생처럼 쓰게 하는 오픈소스 스킬이 들어 있다",
           "observed": {
-            "stars": 15289,
+            "stars": 16314,
             "license": "MIT",
             "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:13.852Z",
+            "checkedOn": "2026-12-05T13:35:08.993Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5624,6 +5782,22 @@
               "pushedAt": "2026-11-30",
               "archived": false,
               "checkedOn": "2026-12-04T01:13:13.852Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 16312,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:26.852Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 16314,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:35:08.993Z",
               "source": "GitHub API"
             }
           ]
@@ -5757,7 +5931,7 @@
         ],
         "addedAt": "2026-11-14T17:37:09.553Z",
         "addedRun": "u-20261114173709-be8311",
-        "lastCheckedAt": "2026-12-04T01:13:37.851Z"
+        "lastCheckedAt": "2026-12-05T13:35:49.482Z"
       },
       {
         "metrics": {
@@ -5801,11 +5975,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "대체 도구. 이 글과 무관하게, AI를 개인 과외선생처럼 쓰게 하는 오픈소스 스킬이 들어 있다",
           "observed": {
-            "stars": 15289,
+            "stars": 16314,
             "license": "MIT",
             "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-12-04T01:13:13.852Z",
+            "checkedOn": "2026-12-05T13:35:08.993Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5871,6 +6045,22 @@
               "pushedAt": "2026-11-30",
               "archived": false,
               "checkedOn": "2026-12-04T01:13:13.852Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 16312,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:09:26.852Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 16314,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-05T13:35:08.993Z",
               "source": "GitHub API"
             }
           ]
@@ -6059,11 +6249,11 @@
           "Telegram Telegram 조회 1790 (관측 2026-11-15)"
         ],
         "metrics": {
-          "views": 2130,
+          "views": 2170,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-12-04T00:09:28.463Z"
+          "observedAt": "2026-12-05T13:09:50.627Z"
         },
         "hn": {
           "points": 1790,
@@ -6111,11 +6301,19 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-05T13:09:50.627Z",
+            "views": 2170,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-15T11:42:12.675Z",
         "addedRun": "u-20261115114212-2640c0",
-        "lastCheckedAt": "2026-12-04T01:13:39.698Z"
+        "lastCheckedAt": "2026-12-05T13:35:51.993Z"
       },
       {
         "id": "auto-gh-furkangozukara-stable-diffusion",
@@ -6495,7 +6693,7 @@
         ],
         "addedAt": "2026-11-15T15:41:04.771Z",
         "addedRun": "u-20261115154104-6abf94",
-        "lastCheckedAt": "2026-12-04T01:13:43.004Z"
+        "lastCheckedAt": "2026-12-05T13:35:56.134Z"
       },
       {
         "id": "auto-hn-48852199",
@@ -6574,11 +6772,11 @@
           "Telegram Telegram 조회 522 (관측 2026-11-15)"
         ],
         "metrics": {
-          "views": 558,
+          "views": 563,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-12-04T00:09:34.620Z"
+          "observedAt": "2026-12-05T13:09:56.628Z"
         },
         "hn": {
           "points": 522,
@@ -6618,11 +6816,19 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-05T13:09:56.628Z",
+            "views": 563,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-15T16:29:32.366Z",
         "addedRun": "u-20261115162932-04f483",
-        "lastCheckedAt": "2026-12-04T01:13:45.347Z"
+        "lastCheckedAt": "2026-12-05T13:35:58.424Z"
       },
       {
         "id": "auto-hn-49024980",
@@ -6701,11 +6907,11 @@
           "Telegram Telegram 조회 468 (관측 2026-11-19)"
         ],
         "metrics": {
-          "views": 522,
+          "views": 525,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-12-04T00:09:37.372Z"
+          "observedAt": "2026-12-05T13:09:58.585Z"
         },
         "hn": {
           "points": 468,
@@ -6737,11 +6943,19 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-05T13:09:58.585Z",
+            "views": 525,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-19T12:51:06.622Z",
         "addedRun": "u-20261119125106-79fb2b",
-        "lastCheckedAt": "2026-12-04T01:13:47.172Z"
+        "lastCheckedAt": "2026-12-05T13:36:00.360Z"
       },
       {
         "id": "auto-hn-49831690",
@@ -6820,11 +7034,11 @@
           "Telegram Telegram 조회 1420 (관측 2026-12-04)"
         ],
         "metrics": {
-          "views": 1420,
+          "views": 1480,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-12-04T01:13:49.242Z"
+          "observedAt": "2026-12-05T13:36:02.883Z"
         },
         "hn": {
           "points": 1420,
@@ -6856,11 +7070,27 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-05T13:10:00.592Z",
+            "views": 1470,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-05T13:36:02.883Z",
+            "views": 1480,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-12-04T00:09:02.787Z",
         "addedRun": "u-20261204000902-4c4e2a",
-        "lastCheckedAt": "2026-12-04T01:13:49.242Z"
+        "lastCheckedAt": "2026-12-05T13:36:02.883Z"
       },
       {
         "id": "auto-hn-48981136",
@@ -6938,11 +7168,11 @@
           "Telegram Telegram 조회 946 (관측 2026-12-04)"
         ],
         "metrics": {
-          "views": null,
+          "views": 1030,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-12-04T01:13:59.555Z"
+          "observedAt": "2026-12-05T13:10:03.408Z"
         },
         "hn": {
           "points": 946,
@@ -6966,14 +7196,1497 @@
             "reposts": null,
             "replies": null,
             "source": "자동 수집(HN 목록)"
+          },
+          {
+            "observedAt": "2026-12-05T13:10:03.408Z",
+            "views": 1030,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-12-04T01:13:13.121Z",
         "addedRun": "u-20261204011313-e5dc01",
-        "lastCheckedAt": "2026-12-04T01:13:59.555Z"
+        "lastCheckedAt": "2026-12-05T13:36:04.915Z"
+      },
+      {
+        "id": "auto-hn-46657719",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "backpackerBMW",
+        "url": "https://news.ycombinator.com/item?id=46657719",
+        "sourceUrl": "https://www.npr.org/2026/01/14/nx-s1-5674741/ai-schools-education",
+        "date": "2026-01-17",
+        "sourceTitle": "The Risks of AI in Schools Outweigh the Benefits, Report Says",
+        "hookTitle": "The Risks of AI in Schools Outweigh the…",
+        "paraphrase": "원문 제목(영어, 번역 전): The Risks of AI in Schools Outweigh the Benefits, Report Says. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 92점, 댓글 94개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:10:19.423Z"
+        },
+        "hn": {
+          "points": 92,
+          "comments": 94,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=46657719",
+            "https://www.npr.org/2026/01/14/nx-s1-5674741/ai-schools-education"
+          ]
+        },
+        "topPick": true,
+        "candidateId": "hn-46657719",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:10:19.423Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:09:26.172Z",
+        "addedRun": "u-20261205130926-f03c41",
+        "lastCheckedAt": "2026-12-05T13:10:19.423Z"
+      },
+      {
+        "id": "auto-tg-lxd-education-2009",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Telegram",
+        "author": "@LXD_education",
+        "url": "https://t.me/LXD_education/2009",
+        "sourceUrl": null,
+        "date": "2026-12-03",
+        "sourceTitle": "Привет всем Мы с коллегами собрали классные каналы с пользой для тех, кто интересуется ИИ/IT 📁 СОХРАНИ СЕБЕ, ЧТОБЫ НЕ П",
+        "hookTitle": "Привет всем Мы с коллегами собрали клас…",
+        "paraphrase": "원문 제목(영어, 번역 전): Привет всем Мы с коллегами собрали классные каналы с пользой для тех, кто интересуется ИИ/IT 📁 СОХРАНИ СЕБЕ, ЧТОБЫ НЕ П. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Telegram Telegram 조회 670 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": 673,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:06.603Z"
+        },
+        "hn": {
+          "points": 670,
+          "comments": null,
+          "label": "Telegram 조회"
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Telegram 목록에서 제목, Telegram 조회, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://t.me/LXD_education/2009"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "tg-lxd-education-2009",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:10:16.376Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          },
+          {
+            "observedAt": "2026-12-05T13:36:06.603Z",
+            "views": 673,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:09:26.172Z",
+        "addedRun": "u-20261205130926-f03c41",
+        "lastCheckedAt": "2026-12-05T13:36:06.603Z"
+      },
+      {
+        "id": "auto-hn-50609685",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "foohis",
+        "url": "https://news.ycombinator.com/item?id=50609685",
+        "sourceUrl": "https://z.ai/blog/glm-5.4",
+        "date": "2026-11-23",
+        "sourceTitle": "GLM-5.4: Toward generalized coding with our first loop transformer",
+        "hookTitle": "GLM-5.4: Toward generalized coding with…",
+        "paraphrase": "원문 제목(영어, 번역 전): GLM-5.4: Toward generalized coding with our first loop transformer. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 1191점, 댓글 387개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "hn": {
+          "points": 1191,
+          "comments": 387,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=50609685",
+            "https://z.ai/blog/glm-5.4"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "hn-50609685",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:09.653Z"
+      },
+      {
+        "id": "auto-hn-50484658",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "helloplanets",
+        "url": "https://news.ycombinator.com/item?id=50484658",
+        "sourceUrl": "https://www.youtube.com/watch?v=IRK8h67ol7Q",
+        "date": "2026-11-13",
+        "sourceTitle": "Jonathan Blow – If AI solved coding, why is my software still the same? [video]",
+        "hookTitle": "Jonathan Blow – If AI solved coding, wh…",
+        "paraphrase": "원문 제목(영어, 번역 전): Jonathan Blow – If AI solved coding, why is my software still the same? [video]. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 499점, 댓글 757개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "hn": {
+          "points": 499,
+          "comments": 757,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=50484658",
+            "https://www.youtube.com/watch?v=IRK8h67ol7Q"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "hn-50484658",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:09.653Z"
+      },
+      {
+        "id": "auto-hn-50443812",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "paulirish",
+        "url": "https://news.ycombinator.com/item?id=50443812",
+        "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance",
+        "date": "2026-11-10",
+        "sourceTitle": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+        "hookTitle": "Show HN: Get your coding agent off ~201…",
+        "paraphrase": "원문 제목(영어, 번역 전): Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 449점, 댓글 146개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "hn": {
+          "points": 449,
+          "comments": 146,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=50443812",
+            "https://github.com/GoogleChrome/modern-web-guidance"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "hn-50443812",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:09.653Z"
+      },
+      {
+        "id": "auto-hn-50538303",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "judahmeek",
+        "url": "https://news.ycombinator.com/item?id=50538303",
+        "sourceUrl": "https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/",
+        "date": "2026-11-17",
+        "sourceTitle": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+        "hookTitle": "Harvard researchers find AI coding agen…",
+        "paraphrase": "원문 제목(영어, 번역 전): Harvard researchers find AI coding agents shifted the bottleneck to code review. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 334점, 댓글 471개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "hn": {
+          "points": 334,
+          "comments": 471,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=50538303",
+            "https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "hn-50538303",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:09.653Z"
+      },
+      {
+        "id": "auto-hn-50763084",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "dimonomid",
+        "url": "https://news.ycombinator.com/item?id=50763084",
+        "sourceUrl": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+        "date": "2026-12-04",
+        "sourceTitle": "The spectrum between coding and vibe coding",
+        "hookTitle": "The spectrum between coding and vibe co…",
+        "paraphrase": "원문 제목(영어, 번역 전): The spectrum between coding and vibe coding. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 220점, 댓글 124개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "hn": {
+          "points": 220,
+          "comments": 124,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=50763084",
+            "https://dmitryfrank.com/articles/ai_for_coding_in_2026"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "hn-50763084",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:09.653Z"
+      },
+      {
+        "id": "auto-hn-50586292",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "Ricapar",
+        "url": "https://news.ycombinator.com/item?id=50586292",
+        "sourceUrl": null,
+        "date": "2026-11-21",
+        "sourceTitle": "ClawDOS – An AI coding agent for DOS",
+        "hookTitle": "ClawDOS – An AI coding agent for DOS",
+        "paraphrase": "원문 제목(영어, 번역 전): ClawDOS – An AI coding agent for DOS. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 176점, 댓글 53개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "hn": {
+          "points": 176,
+          "comments": 53,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=50586292"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "hn-50586292",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:09.653Z"
+      },
+      {
+        "id": "auto-hn-47460525",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "rbanffy",
+        "url": "https://news.ycombinator.com/item?id=47460525",
+        "sourceUrl": "https://opencode.ai/",
+        "date": "2026-03-20",
+        "sourceTitle": "OpenCode – Open source AI coding agent",
+        "hookTitle": "OpenCode – Open source AI coding agent",
+        "paraphrase": "원문 제목(영어, 번역 전): OpenCode – Open source AI coding agent. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 1274점, 댓글 618개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:20.676Z"
+        },
+        "hn": {
+          "points": 1274,
+          "comments": 618,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=47460525",
+            "https://opencode.ai/"
+          ]
+        },
+        "topPick": true,
+        "candidateId": "hn-47460525",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:20.676Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:20.676Z"
+      },
+      {
+        "id": "auto-gh-tarrysingh-artificial-intelligence-deep-",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "GitHub",
+        "author": "TarrySingh",
+        "url": "https://github.com/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials",
+        "sourceUrl": null,
+        "date": "2026-12-04",
+        "sourceTitle": "TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials: Synapsa Commons: free, hands-on AI courses that run anywhere (Colab, Kaggle, Binder, Codespaces, Jupyter). EU AI Act confor",
+        "hookTitle": "TarrySingh/Artificial-Intelligence-Deep…",
+        "paraphrase": "원문 제목(영어, 번역 전): TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials: Synapsa Commons: free, hands-on AI courses that run anywhere (Colab, Kaggle, Binder, Codespaces, Jupyter). EU AI Act confor. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "GitHub GitHub 별 4036 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:17.307Z"
+        },
+        "hn": {
+          "points": 4036,
+          "comments": null,
+          "label": "GitHub 별"
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 GitHub 목록에서 제목, GitHub 별, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://github.com/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "gh-tarrysingh-artificial-intelligence-deep-",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:17.307Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:17.307Z"
+      },
+      {
+        "id": "auto-dv-5060452",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "dev.to",
+        "author": "sylwia-lask",
+        "url": "https://dev.to/sylwia-lask/is-coding-with-ai-actually-faster-and-cheaper-2810",
+        "sourceUrl": null,
+        "date": "2026-11-18",
+        "sourceTitle": "Is Coding with AI Actually Faster and Cheaper?",
+        "hookTitle": "Is Coding with AI Actually Faster and C…",
+        "paraphrase": "원문 제목(영어, 번역 전): Is Coding with AI Actually Faster and Cheaper?. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "dev.to dev.to 반응 257, 댓글 256개 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:16.342Z"
+        },
+        "hn": {
+          "points": 257,
+          "comments": 256,
+          "label": "dev.to 반응"
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 dev.to 목록에서 제목, dev.to 반응, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://dev.to/sylwia-lask/is-coding-with-ai-actually-faster-and-cheaper-2810"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "dv-5060452",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:16.342Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:16.342Z"
+      },
+      {
+        "id": "auto-tg-lxd-education-1989",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Telegram",
+        "author": "@LXD_education",
+        "url": "https://t.me/LXD_education/1989",
+        "sourceUrl": null,
+        "date": "2026-09-17",
+        "sourceTitle": "Когда ответ есть у каждого: нейросети, ученики и учителя Продолжаем наблюдать, как разговоры об искусственном интеллекте",
+        "hookTitle": "Когда ответ есть у каждого: нейросети, …",
+        "paraphrase": "원문 제목(영어, 번역 전): Когда ответ есть у каждого: нейросети, ученики и учителя Продолжаем наблюдать, как разговоры об искусственном интеллекте. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Telegram Telegram 조회 2500 (관측 2026-12-05)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-05T13:36:15.835Z"
+        },
+        "hn": {
+          "points": 2500,
+          "comments": null,
+          "label": "Telegram 조회"
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Telegram 목록에서 제목, Telegram 조회, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://t.me/LXD_education/1989"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "tg-lxd-education-1989",
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:15.835Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-05T13:35:06.182Z",
+        "addedRun": "u-20261205133506-374f93",
+        "lastCheckedAt": "2026-12-05T13:36:15.835Z"
       }
     ],
     "updates": [
+      {
+        "id": "u-20261205133506-374f93",
+        "at": "2026-12-05T13:35:06.182Z",
+        "from": "앱 조사 실행",
+        "requestId": null,
+        "query": "AI tutor, AI education, AI python, AI coding",
+        "added": [],
+        "changed": [
+          {
+            "id": "auto-tg-lxd-education-2007",
+            "title": "Как говорить об ИИ в школе без хайпа: ч…",
+            "views": {
+              "from": 1470,
+              "to": 1480
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-2009",
+            "title": "Привет всем Мы с коллегами собрали клас…",
+            "views": {
+              "from": null,
+              "to": 673
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          }
+        ],
+        "unchanged": [
+          {
+            "id": "x-jane-street",
+            "title": "정답을 안 알려주는 AI 과외선생"
+          },
+          {
+            "id": "x-nigeria-rct",
+            "title": "AI 과외 6주가 1.5~2년치 공부?"
+          },
+          {
+            "id": "tg-english-teachers",
+            "title": "AI가 만든 연습문제, 정답이 틀렸다면"
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "title": "대학은 AI 규칙부터 만들고 있다"
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "title": "AI 과외를 받으랬더니 설정이 숙제"
+          },
+          {
+            "id": "auto-tg-lxd-education-1981",
+            "title": "ИИ говорит, что его смысл существования…"
+          },
+          {
+            "id": "auto-tg-lxd-education-1985",
+            "title": "Название вакансии: ИИ-маркетолог (EdTec…"
+          },
+          {
+            "id": "auto-tg-lxd-education-1995",
+            "title": "Вышла моя статья на Геткурс - про внедр…"
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-259",
+            "title": "Trump Cards - лучшая (the best 🙃) игра …"
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-267",
+            "title": "Я уже рассказывала, что для видео часто…"
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-270",
+            "title": "Эра кастомных ботов заканчивается. Что …"
+          },
+          {
+            "id": "auto-tg-lxd-education-2008",
+            "title": "Переломный момент в экспансии человечес…"
+          }
+        ],
+        "failed": [
+          {
+            "what": "gh-project-nomad-offline",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-learn-when-build-ai",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "gh-500-ai-agents-education",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-daughter-ai-learning",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-petoicamp-opencat-quadruped-robot",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-furkangozukara-stable-diffusion",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-ai-infra-curriculum-ai-infra-engineer-le",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          }
+        ],
+        "rejected": [],
+        "verification": [],
+        "searched": [
+          {
+            "platform": "GitHub",
+            "query": "저장소 10곳",
+            "found": 10
+          },
+          {
+            "platform": "X",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Telegram",
+            "query": "글감 수치 재관측",
+            "found": 12
+          },
+          {
+            "platform": "Threads",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Hacker News",
+            "query": "AI tutor / AI education / AI python / AI coding",
+            "found": 6
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 90일 추천 100점 이상",
+            "found": 4
+          },
+          {
+            "platform": "Telegram",
+            "query": "확장: Telegram 공개 채널 최근 글",
+            "found": 3
+          },
+          {
+            "platform": "dev.to",
+            "query": "확장: dev.to 최근 30일 인기 글",
+            "found": 4
+          },
+          {
+            "platform": "GitHub",
+            "query": "확장: GitHub 최근 활동한 AI 교육 저장소",
+            "found": 10
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 1년 추천 50점 이상",
+            "found": 16
+          }
+        ],
+        "github": [
+          {
+            "id": "x-jane-street",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 16312,
+              "to": 16314
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-nigeria-rct",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 16312,
+              "to": 16314
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-ai-homework-exam-study",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 16312,
+              "to": 16314
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "dv-daughter-ai-learning",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 16312,
+              "to": 16314
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "name": "HKUDS/DeepTutor",
+            "stars": {
+              "from": 65709,
+              "to": 65711
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-project-nomad-offline",
+            "name": "Crosstalk-Solutions/project-nomad",
+            "stars": {
+              "from": 44960,
+              "to": 44962
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-500-ai-agents-education",
+            "name": "ashishpatel26/500-AI-Agents-Projects",
+            "stars": {
+              "from": 41022,
+              "to": 41025
+            },
+            "license": null,
+            "archived": null
+          }
+        ],
+        "candidatesAdded": [
+          {
+            "id": "hn-50609685",
+            "title": "GLM-5.4: Toward generalized coding with our first loop transformer",
+            "points": 1191
+          },
+          {
+            "id": "hn-50484658",
+            "title": "Jonathan Blow – If AI solved coding, why is my software still the same? [video]",
+            "points": 499
+          },
+          {
+            "id": "hn-50443812",
+            "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+            "points": 449
+          },
+          {
+            "id": "hn-50538303",
+            "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+            "points": 334
+          },
+          {
+            "id": "hn-50763084",
+            "title": "The spectrum between coding and vibe coding",
+            "points": 220
+          },
+          {
+            "id": "hn-50586292",
+            "title": "ClawDOS – An AI coding agent for DOS",
+            "points": 176
+          },
+          {
+            "id": "hn-47460525",
+            "title": "OpenCode – Open source AI coding agent",
+            "points": 1274
+          },
+          {
+            "id": "gh-tarrysingh-artificial-intelligence-deep-",
+            "title": "TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials: Synapsa Commons: free, hands-on AI courses that run anywhere (Colab, Kaggle, Binder, Codespaces, Jupyter). EU AI Act confor",
+            "points": 4036
+          },
+          {
+            "id": "dv-5060452",
+            "title": "Is Coding with AI Actually Faster and Cheaper?",
+            "points": 257
+          },
+          {
+            "id": "tg-lxd-education-1989",
+            "title": "Когда ответ есть у каждого: нейросети, ученики и учителя Продолжаем наблюдать, как разговоры об искусственном интеллекте",
+            "points": 2500
+          }
+        ],
+        "candidatesChanged": [],
+        "promoted": [],
+        "autoAdded": [
+          {
+            "id": "auto-hn-50609685",
+            "title": "GLM-5.4: Toward generalized coding with…",
+            "points": 1191
+          },
+          {
+            "id": "auto-hn-50484658",
+            "title": "Jonathan Blow – If AI solved coding, wh…",
+            "points": 499
+          },
+          {
+            "id": "auto-hn-50443812",
+            "title": "Show HN: Get your coding agent off ~201…",
+            "points": 449
+          },
+          {
+            "id": "auto-hn-50538303",
+            "title": "Harvard researchers find AI coding agen…",
+            "points": 334
+          },
+          {
+            "id": "auto-hn-50763084",
+            "title": "The spectrum between coding and vibe co…",
+            "points": 220
+          },
+          {
+            "id": "auto-hn-50586292",
+            "title": "ClawDOS – An AI coding agent for DOS",
+            "points": 176
+          },
+          {
+            "id": "auto-hn-47460525",
+            "title": "OpenCode – Open source AI coding agent",
+            "points": 1274
+          },
+          {
+            "id": "auto-gh-tarrysingh-artificial-intelligence-deep-",
+            "title": "TarrySingh/Artificial-Intelligence-Deep…",
+            "points": 4036
+          },
+          {
+            "id": "auto-dv-5060452",
+            "title": "Is Coding with AI Actually Faster and C…",
+            "points": 257
+          },
+          {
+            "id": "auto-tg-lxd-education-1989",
+            "title": "Когда ответ есть у каждого: нейросети, …",
+            "points": 2500
+          }
+        ],
+        "upgraded": [],
+        "note": "앱 \"조사 실행\" 결과. X 조회수·Threads 수치는 공개 자료에 없어 읽지 않았습니다. 경고 7건."
+      },
+      {
+        "id": "u-20261205130926-f03c41",
+        "at": "2026-12-05T13:09:26.172Z",
+        "from": "앱 조사 실행",
+        "requestId": null,
+        "query": "AI tutor, AI education, ChatGPT students, AI teachers classroom, AI homework",
+        "added": [],
+        "changed": [
+          {
+            "id": "x-jane-street",
+            "title": "정답을 안 알려주는 AI 과외선생",
+            "views": {
+              "from": 916873,
+              "to": 916873
+            },
+            "likes": {
+              "from": 7508,
+              "to": 7505
+            },
+            "replies": {
+              "from": 162,
+              "to": 162
+            },
+            "reposts": {
+              "from": 405,
+              "to": 405
+            }
+          },
+          {
+            "id": "tg-english-teachers",
+            "title": "AI가 만든 연습문제, 정답이 틀렸다면",
+            "views": {
+              "from": 1630,
+              "to": 1640
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "title": "대학은 AI 규칙부터 만들고 있다",
+            "views": {
+              "from": 8080,
+              "to": 8090
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-1995",
+            "title": "Вышла моя статья на Геткурс - про внедр…",
+            "views": {
+              "from": 2130,
+              "to": 2170
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-267",
+            "title": "Я уже рассказывала, что для видео часто…",
+            "views": {
+              "from": 558,
+              "to": 563
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-270",
+            "title": "Эра кастомных ботов заканчивается. Что …",
+            "views": {
+              "from": 522,
+              "to": 525
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-2007",
+            "title": "Как говорить об ИИ в школе без хайпа: ч…",
+            "views": {
+              "from": 1420,
+              "to": 1470
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-2008",
+            "title": "Переломный момент в экспансии человечес…",
+            "views": {
+              "from": null,
+              "to": 1030
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          }
+        ],
+        "unchanged": [
+          {
+            "id": "x-nigeria-rct",
+            "title": "AI 과외 6주가 1.5~2년치 공부?"
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "title": "AI 과외를 받으랬더니 설정이 숙제"
+          },
+          {
+            "id": "auto-tg-lxd-education-1981",
+            "title": "ИИ говорит, что его смысл существования…"
+          },
+          {
+            "id": "auto-tg-lxd-education-1985",
+            "title": "Название вакансии: ИИ-маркетолог (EdTec…"
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-259",
+            "title": "Trump Cards - лучшая (the best 🙃) игра …"
+          }
+        ],
+        "failed": [
+          {
+            "what": "gh-project-nomad-offline",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-learn-when-build-ai",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "gh-500-ai-agents-education",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-daughter-ai-learning",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-petoicamp-opencat-quadruped-robot",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-furkangozukara-stable-diffusion",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-ai-infra-curriculum-ai-infra-engineer-le",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          }
+        ],
+        "rejected": [],
+        "verification": [],
+        "searched": [
+          {
+            "platform": "GitHub",
+            "query": "저장소 10곳",
+            "found": 10
+          },
+          {
+            "platform": "X",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Telegram",
+            "query": "글감 수치 재관측",
+            "found": 11
+          },
+          {
+            "platform": "Threads",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Hacker News",
+            "query": "AI tutor / AI education / ChatGPT students / AI teachers classroom / AI homework",
+            "found": 0
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 90일 추천 100점 이상",
+            "found": 0
+          },
+          {
+            "platform": "Telegram",
+            "query": "확장: Telegram 공개 채널 최근 글",
+            "found": 3
+          },
+          {
+            "platform": "dev.to",
+            "query": "확장: dev.to 최근 30일 인기 글",
+            "found": 0
+          },
+          {
+            "platform": "GitHub",
+            "query": "확장: GitHub 최근 활동한 AI 교육 저장소",
+            "found": 0
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 1년 추천 50점 이상",
+            "found": 4
+          }
+        ],
+        "github": [
+          {
+            "id": "x-jane-street",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15289,
+              "to": 16312
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-nigeria-rct",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15289,
+              "to": 16312
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-ai-homework-exam-study",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15289,
+              "to": 16312
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "dv-daughter-ai-learning",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15289,
+              "to": 16312
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "tg-english-teachers",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27986,
+              "to": 28022
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-elara-trap",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27986,
+              "to": 28022
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-professor-joke",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27986,
+              "to": 28022
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "name": "NVIDIA-NeMo/Guardrails",
+            "stars": {
+              "from": 7632,
+              "to": 7638
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-python-ai",
+            "name": "TheAlgorithms/Python",
+            "stars": {
+              "from": 226630,
+              "to": 226645
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "name": "HKUDS/DeepTutor",
+            "stars": {
+              "from": 65426,
+              "to": 65709
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-google-school-search",
+            "name": "open-policy-agent/opa",
+            "stars": {
+              "from": 12562,
+              "to": 12565
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-project-nomad-offline",
+            "name": "Crosstalk-Solutions/project-nomad",
+            "stars": {
+              "from": 44892,
+              "to": 44960
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-500-ai-agents-education",
+            "name": "ashishpatel26/500-AI-Agents-Projects",
+            "stars": {
+              "from": 40957,
+              "to": 41022
+            },
+            "license": null,
+            "archived": null
+          }
+        ],
+        "candidatesAdded": [
+          {
+            "id": "hn-46657719",
+            "title": "The Risks of AI in Schools Outweigh the Benefits, Report Says",
+            "points": 92
+          },
+          {
+            "id": "tg-lxd-education-2009",
+            "title": "Привет всем Мы с коллегами собрали классные каналы с пользой для тех, кто интересуется ИИ/IT 📁 СОХРАНИ СЕБЕ, ЧТОБЫ НЕ П",
+            "points": 670
+          }
+        ],
+        "candidatesChanged": [],
+        "promoted": [],
+        "autoAdded": [
+          {
+            "id": "auto-hn-46657719",
+            "title": "The Risks of AI in Schools Outweigh the…",
+            "points": 92
+          },
+          {
+            "id": "auto-tg-lxd-education-2009",
+            "title": "Привет всем Мы с коллегами собрали клас…",
+            "points": 670
+          }
+        ],
+        "upgraded": [],
+        "note": "앱 \"조사 실행\" 결과. X 조회수·Threads 수치는 공개 자료에 없어 읽지 않았습니다. 경고 7건."
+      },
       {
         "id": "u-20261204011313-e5dc01",
         "at": "2026-12-04T01:13:13.121Z",
@@ -11892,6 +13605,330 @@
         "foundRun": "u-20261204011313-e5dc01",
         "status": "글감으로 자동 추가(미작성)",
         "promotedSeedId": "auto-tg-lxd-education-2008"
+      },
+      {
+        "id": "hn-46657719",
+        "platform": "Hacker News",
+        "title": "The Risks of AI in Schools Outweigh the Benefits, Report Says",
+        "url": "https://news.ycombinator.com/item?id=46657719",
+        "sourceUrl": "https://www.npr.org/2026/01/14/nx-s1-5674741/ai-schools-education",
+        "author": "backpackerBMW",
+        "date": "2026-01-17",
+        "metrics": {
+          "points": 92,
+          "comments": 94,
+          "label": null,
+          "observedAt": "2026-12-05T13:10:19.423Z"
+        },
+        "topPick": true,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:10:19.423Z",
+            "points": 92,
+            "comments": 94
+          }
+        ],
+        "foundAt": "2026-12-05T13:09:26.172Z",
+        "foundRun": "u-20261205130926-f03c41",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-46657719"
+      },
+      {
+        "id": "tg-lxd-education-2009",
+        "platform": "Telegram",
+        "title": "Привет всем Мы с коллегами собрали классные каналы с пользой для тех, кто интересуется ИИ/IT 📁 СОХРАНИ СЕБЕ, ЧТОБЫ НЕ П",
+        "url": "https://t.me/LXD_education/2009",
+        "sourceUrl": null,
+        "author": "@LXD_education",
+        "date": "2026-12-03",
+        "metrics": {
+          "points": 670,
+          "comments": null,
+          "label": "Telegram 조회",
+          "observedAt": "2026-12-05T13:10:16.376Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:10:16.376Z",
+            "points": 670,
+            "comments": null
+          }
+        ],
+        "foundAt": "2026-12-05T13:09:26.172Z",
+        "foundRun": "u-20261205130926-f03c41",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-tg-lxd-education-2009"
+      },
+      {
+        "id": "hn-50609685",
+        "platform": "Hacker News",
+        "title": "GLM-5.4: Toward generalized coding with our first loop transformer",
+        "url": "https://news.ycombinator.com/item?id=50609685",
+        "sourceUrl": "https://z.ai/blog/glm-5.4",
+        "author": "foohis",
+        "date": "2026-11-23",
+        "metrics": {
+          "points": 1191,
+          "comments": 387,
+          "label": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "points": 1191,
+            "comments": 387
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-50609685"
+      },
+      {
+        "id": "hn-50484658",
+        "platform": "Hacker News",
+        "title": "Jonathan Blow – If AI solved coding, why is my software still the same? [video]",
+        "url": "https://news.ycombinator.com/item?id=50484658",
+        "sourceUrl": "https://www.youtube.com/watch?v=IRK8h67ol7Q",
+        "author": "helloplanets",
+        "date": "2026-11-13",
+        "metrics": {
+          "points": 499,
+          "comments": 757,
+          "label": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "points": 499,
+            "comments": 757
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-50484658"
+      },
+      {
+        "id": "hn-50443812",
+        "platform": "Hacker News",
+        "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+        "url": "https://news.ycombinator.com/item?id=50443812",
+        "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance",
+        "author": "paulirish",
+        "date": "2026-11-10",
+        "metrics": {
+          "points": 449,
+          "comments": 146,
+          "label": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "points": 449,
+            "comments": 146
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-50443812"
+      },
+      {
+        "id": "hn-50538303",
+        "platform": "Hacker News",
+        "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+        "url": "https://news.ycombinator.com/item?id=50538303",
+        "sourceUrl": "https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/",
+        "author": "judahmeek",
+        "date": "2026-11-17",
+        "metrics": {
+          "points": 334,
+          "comments": 471,
+          "label": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "points": 334,
+            "comments": 471
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-50538303"
+      },
+      {
+        "id": "hn-50763084",
+        "platform": "Hacker News",
+        "title": "The spectrum between coding and vibe coding",
+        "url": "https://news.ycombinator.com/item?id=50763084",
+        "sourceUrl": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+        "author": "dimonomid",
+        "date": "2026-12-04",
+        "metrics": {
+          "points": 220,
+          "comments": 124,
+          "label": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "points": 220,
+            "comments": 124
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-50763084"
+      },
+      {
+        "id": "hn-50586292",
+        "platform": "Hacker News",
+        "title": "ClawDOS – An AI coding agent for DOS",
+        "url": "https://news.ycombinator.com/item?id=50586292",
+        "sourceUrl": null,
+        "author": "Ricapar",
+        "date": "2026-11-21",
+        "metrics": {
+          "points": 176,
+          "comments": 53,
+          "label": null,
+          "observedAt": "2026-12-05T13:36:09.653Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:09.653Z",
+            "points": 176,
+            "comments": 53
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-50586292"
+      },
+      {
+        "id": "hn-47460525",
+        "platform": "Hacker News",
+        "title": "OpenCode – Open source AI coding agent",
+        "url": "https://news.ycombinator.com/item?id=47460525",
+        "sourceUrl": "https://opencode.ai/",
+        "author": "rbanffy",
+        "date": "2026-03-20",
+        "metrics": {
+          "points": 1274,
+          "comments": 618,
+          "label": null,
+          "observedAt": "2026-12-05T13:36:20.676Z"
+        },
+        "topPick": true,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:20.676Z",
+            "points": 1274,
+            "comments": 618
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-47460525"
+      },
+      {
+        "id": "gh-tarrysingh-artificial-intelligence-deep-",
+        "platform": "GitHub",
+        "title": "TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials: Synapsa Commons: free, hands-on AI courses that run anywhere (Colab, Kaggle, Binder, Codespaces, Jupyter). EU AI Act confor",
+        "url": "https://github.com/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials",
+        "sourceUrl": null,
+        "author": "TarrySingh",
+        "date": "2026-12-04",
+        "metrics": {
+          "points": 4036,
+          "comments": null,
+          "label": "GitHub 별",
+          "observedAt": "2026-12-05T13:36:17.307Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:17.307Z",
+            "points": 4036,
+            "comments": null
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-gh-tarrysingh-artificial-intelligence-deep-"
+      },
+      {
+        "id": "dv-5060452",
+        "platform": "dev.to",
+        "title": "Is Coding with AI Actually Faster and Cheaper?",
+        "url": "https://dev.to/sylwia-lask/is-coding-with-ai-actually-faster-and-cheaper-2810",
+        "sourceUrl": null,
+        "author": "sylwia-lask",
+        "date": "2026-11-18",
+        "metrics": {
+          "points": 257,
+          "comments": 256,
+          "label": "dev.to 반응",
+          "observedAt": "2026-12-05T13:36:16.342Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:16.342Z",
+            "points": 257,
+            "comments": 256
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-dv-5060452"
+      },
+      {
+        "id": "tg-lxd-education-1989",
+        "platform": "Telegram",
+        "title": "Когда ответ есть у каждого: нейросети, ученики и учителя Продолжаем наблюдать, как разговоры об искусственном интеллекте",
+        "url": "https://t.me/LXD_education/1989",
+        "sourceUrl": null,
+        "author": "@LXD_education",
+        "date": "2026-09-17",
+        "metrics": {
+          "points": 2500,
+          "comments": null,
+          "label": "Telegram 조회",
+          "observedAt": "2026-12-05T13:36:15.835Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-05T13:36:15.835Z",
+            "points": 2500,
+            "comments": null
+          }
+        ],
+        "foundAt": "2026-12-05T13:35:06.182Z",
+        "foundRun": "u-20261205133506-374f93",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-tg-lxd-education-1989"
       }
     ]
   },

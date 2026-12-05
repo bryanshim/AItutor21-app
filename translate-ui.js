@@ -22,7 +22,7 @@ function glTrSchedule(){if(glTrTimer)return;glTrTimer=setTimeout(function(){glTr
 /* 제목 한 줄: 외국어면 번역(없으면 원문을 두고 번역을 요청) */
 function glShowTitle(s){var t=s.hookTitle;if(!glForeign(t))return t;var src=s.sourceTitle||t,ko=glKoMap[glTrKey(src)];if(ko)return glKoCut(ko,44);glTrPend.push(src);glTrSchedule();return t;}
 function glKoOf(t){return glKoMap[glTrKey(t)]||null;}
-function glReadStrings(r){if(!r||!r.ok)return [];var o=[];(r.quotes||[]).forEach(function(q){o.push(q.t);});if(r.desc)o.push(r.desc);(r.paras||[]).forEach(function(p){o.push(p);});if(r.text)o.push(r.text);return o;}
+function glReadStrings(r){if(!r||!r.ok)return [];var o=[];if(r.article){if(r.article.desc)o.push(r.article.desc);(r.article.paras||[]).slice(0,3).forEach(function(p){o.push(p);});}(r.quotes||[]).forEach(function(q){o.push(q.t);});if(r.desc)o.push(r.desc);(r.paras||[]).forEach(function(p){o.push(p);});if(r.text)o.push(r.text);return o;}
 /* 읽은 원문을 초안용 사실·설명으로 바꾼다. 번역이 있으면 번역을 쓰고 "기계 번역"이라고 밝힌다. */
 function glReadFacts(s){
  var r=glRead[s.id];if(!r||!r.ok)return null;
@@ -30,6 +30,9 @@ function glReadFacts(s){
  function L(t,orig){return glKoOf(t)?'기계 번역':orig;}
  var mt='번역은 기계 번역이라 어색할 수 있어요.';
  function Mo(t,from,n){var ko=glKoOf(t);if(!ko)return '';var a=Array.from(ko);if(a.length<=from+12)return '';return '“'+glKoCut(a.slice(from).join(''),n)+'”';}
+ /* 원문 기사를 읽었으면 기사 내용을 앞세운다(앞부분만 읽은 것임을 밝힌다) */
+ var A=r.article;if(A&&(A.desc||(A.paras||[]).length)){var p0=A.desc||A.paras[0],p1=(A.paras||[]).filter(function(x){return x!==p0;});
+  return {fact:'원문 기사 요지('+L(p0,'영어 원문')+'): '+Q(p0,120),lines:p1.slice(0,2).map(function(x){return '본문('+L(x,'영어 원문')+'): '+Q(x,110);}),explain:'원문 기사 요지('+L(p0,'영어 원문')+'): '+Q(p0,150)+' 기사 앞부분만 읽었고 전체를 확인한 것은 아니에요.',article:true};}
  if(r.kind==='hn'){var k=(r.quotes||[])[0];return {fact:'해외 커뮤니티에서 이 글에 달린 상위 댓글('+(k?L(k.t,'영어 원문'):'없음')+'): '+(k?Q(k.t,110):'없음'),lines:(r.quotes||[]).slice(1,3).map(function(x){return '다른 댓글('+L(x.t,'영어 원문')+'): '+Q(x.t,110);}),explain:'기사 본문은 읽지 못했고 해외 커뮤니티 댓글 일부를 한국어로 옮겼어요. 댓글은 개인 의견이라 사실로 단정하지 않아요. '+mt};}
  if(r.kind==='gh'){return {fact:'저장소 설명('+L(r.desc,'영어 원문')+'): '+Q(r.desc,130)+(r.stars!=null?' 별 '+glNum(r.stars)+'개':'')+(r.license?', '+r.license:'')+(r.pushedAt?', 마지막 푸시 '+r.pushedAt:'')+'.',lines:[],explain:'저장소 설명만 읽어 한국어로 옮겼어요. README와 설치 과정은 읽지 않았고 직접 써 보지 않았어요. '+mt};}
  if(r.kind==='dv'){var d0=r.desc||(r.paras||[])[0]||'';return {fact:'dev.to 글 설명('+L(d0,'영어 원문')+'): '+Q(d0,130)+(r.minutes?' (읽는 데 '+r.minutes+'분)':''),lines:(r.paras||[]).slice(0,1).filter(function(x){return x!==d0;}).map(function(x){return '앞부분('+L(x,'영어 원문')+'): '+Q(x,120);}),explain:(Mo((r.paras||[])[0],0,100)&&(r.paras||[])[0]!==d0?'앞부분 요지(기계 번역): '+Mo((r.paras||[])[0],0,100)+' ':'')+'글 설명과 앞부분만 읽었어요. 저자의 의견이며 연구 결과가 아니에요. '+mt};}

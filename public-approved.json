@@ -3,7 +3,7 @@
   "appName": "AItutor21 AI교육 스튜디오",
   "mode": "public-readonly-snapshot",
   "publicReadOnly": true,
-  "updatedAt": "2026-11-15T16:30:31.842Z",
+  "updatedAt": "2026-12-04T01:18:00.097Z",
   "account": {
     "handle": "bryanaiphd_",
     "url": "https://www.threads.com/@bryanaiphd_"
@@ -2910,7 +2910,7 @@
     ]
   },
   "globalTopic": {
-    "observedAt": "2026-11-15T16:29:32.366Z",
+    "observedAt": "2026-12-04T01:13:13.121Z",
     "method": "X는 로그인된 X 세션의 검색(Top, 영어, 최소 좋아요 필터)으로 조회수 순 확인. 각 글의 사실은 원자료로 따로 대조했다. 조회수는 관측 시점의 누적값이다. 텔레그램은 공개 웹 미리보기(t.me/s)에서 조회수를 읽었다. Threads는 로그인된 브라우저로 영어 글을 열어 확인했으며 수치는 한국어 표기 근사값이다.",
     "limits": [
       "좋아요·조회수는 해당 글의 확산 규모이며 내용이 맞다는 증거가 아니다.",
@@ -2926,11 +2926,11 @@
         "url": "https://x.com/RoundtableSpace/status/2119380660288999692",
         "date": "2026-11-08",
         "metrics": {
-          "likes": 7517,
+          "likes": 7508,
           "reposts": 405,
-          "replies": 159,
+          "replies": 162,
           "views": 916873,
-          "observedAt": "2026-11-15T15:41:11.966Z"
+          "observedAt": "2026-12-04T01:13:20.994Z"
         },
         "paraphrase": "Jane Street가 GitHub에 소크라테스식 튜터 스킬을 공개했다는 소개. 정답을 주지 않고 진단, 0~5단계 스킬맵, 질문 하나씩, 복습, 최종 평가로 가르친다.",
         "tags": [
@@ -2960,11 +2960,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "공식 원본(해당 스킬). 우리 앱이나 Aside 공식 구현이 아님",
           "observed": {
-            "stars": 8862,
+            "stars": 15289,
             "license": "MIT",
-            "pushedAt": "2026-11-03",
+            "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:33.046Z",
+            "checkedOn": "2026-12-04T01:13:13.852Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3061,6 +3061,30 @@
               "pushedAt": "2026-11-03",
               "archived": false,
               "checkedOn": "2026-11-15T16:29:33.046Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 10194,
+              "license": "MIT",
+              "pushedAt": "2026-11-17",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:07.397Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15276,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:03.246Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15289,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:13.852Z",
               "source": "GitHub API"
             }
           ]
@@ -3127,10 +3151,34 @@
             "reposts": 405,
             "replies": 159,
             "source": "X 공개 API"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:14.140Z",
+            "views": 916873,
+            "likes": 7513,
+            "reposts": 405,
+            "replies": 161,
+            "source": "X 공개 API"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:10.384Z",
+            "views": 916873,
+            "likes": 7507,
+            "reposts": 405,
+            "replies": 162,
+            "source": "X 공개 API"
+          },
+          {
+            "observedAt": "2026-12-04T01:13:20.994Z",
+            "views": 916873,
+            "likes": 7508,
+            "reposts": 405,
+            "replies": 162,
+            "source": "X 공개 API"
           }
         ],
         "addedAt": "2026-11-14T18:40:00+09:00",
-        "lastCheckedAt": "2026-11-15T16:29:39.574Z"
+        "lastCheckedAt": "2026-12-04T01:13:20.994Z"
       },
       {
         "id": "x-nigeria-rct",
@@ -3139,11 +3187,11 @@
         "url": "https://x.com/emollick/status/1879633485004165375",
         "date": "2025-01-15",
         "metrics": {
-          "likes": 11328,
+          "likes": 11317,
           "reposts": 3093,
           "replies": 351,
           "views": 4262789,
-          "observedAt": "2026-11-15T13:36:31.543Z"
+          "observedAt": "2026-12-04T00:09:11.053Z"
         },
         "paraphrase": "나이지리아에서 GPT-4 방과후 튜터링을 6주 쓴 무작위 대조 시험 결과를 소개. 일반 학습 2년치에 맞먹고 다른 교육 개입의 80%보다 낫다고 요약.",
         "tags": [
@@ -3175,11 +3223,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "대체 도구. 이 시험의 프로그램(Copilot 튜터링)이 아니라, AI를 개인 과외선생처럼 쓰게 하는 오픈소스 스킬. 시험 결과와는 무관",
           "observed": {
-            "stars": 8862,
+            "stars": 15289,
             "license": "MIT",
-            "pushedAt": "2026-11-03",
+            "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:33.046Z",
+            "checkedOn": "2026-12-04T01:13:13.852Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3277,6 +3325,30 @@
               "archived": false,
               "checkedOn": "2026-11-15T16:29:33.046Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 10194,
+              "license": "MIT",
+              "pushedAt": "2026-11-17",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:07.397Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15276,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:03.246Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15289,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:13.852Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -3342,10 +3414,26 @@
             "reposts": 3093,
             "replies": 351,
             "source": "X 공개 API"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:14.731Z",
+            "views": 4262789,
+            "likes": 11324,
+            "reposts": 3093,
+            "replies": 352,
+            "source": "X 공개 API"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:11.053Z",
+            "views": 4262789,
+            "likes": 11317,
+            "reposts": 3093,
+            "replies": 351,
+            "source": "X 공개 API"
           }
         ],
         "addedAt": "2026-11-14T18:40:00+09:00",
-        "lastCheckedAt": "2026-11-15T16:29:40.124Z"
+        "lastCheckedAt": "2026-12-04T01:13:21.693Z"
       },
       {
         "id": "tg-english-teachers",
@@ -3382,11 +3470,11 @@
           "url": "https://github.com/promptfoo/promptfoo",
           "relation": "대체 도구. 채널이 말한 서비스의 구현이 아니라 AI 출력을 점검하는 오픈소스",
           "observed": {
-            "stars": 27228,
+            "stars": 27986,
             "license": "MIT",
-            "pushedAt": "2026-11-15",
+            "pushedAt": "2026-12-03",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:33.724Z",
+            "checkedOn": "2026-12-04T01:13:14.548Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3484,6 +3572,30 @@
               "archived": false,
               "checkedOn": "2026-11-15T16:29:33.724Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 27453,
+              "license": "MIT",
+              "pushedAt": "2026-11-19",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:08.145Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 27984,
+              "license": "MIT",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:03.981Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 27986,
+              "license": "MIT",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:14.548Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -3519,7 +3631,7 @@
           }
         ],
         "addedAt": "2026-11-14T19:10:00+09:00",
-        "lastCheckedAt": "2026-11-15T16:29:41.345Z"
+        "lastCheckedAt": "2026-12-04T01:13:22.918Z"
       },
       {
         "id": "tg-univ-ai-review",
@@ -3555,11 +3667,11 @@
           "url": "https://github.com/NVIDIA-NeMo/Guardrails",
           "relation": "대체 도구. 대학 사례의 구현이 아니라 AI에 규칙을 코드로 거는 오픈소스(라이선스 표기는 저장소에서 확인 필요)",
           "observed": {
-            "stars": 7501,
+            "stars": 7632,
             "license": "NOASSERTION",
-            "pushedAt": "2026-11-14",
+            "pushedAt": "2026-12-03",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:34.336Z",
+            "checkedOn": "2026-12-04T01:13:15.278Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3601,6 +3713,22 @@
               "archived": false,
               "checkedOn": "2026-11-15T15:41:06.847Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 7531,
+              "license": "NOASSERTION",
+              "pushedAt": "2026-11-19",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:08.797Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 7632,
+              "license": "NOASSERTION",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:04.639Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -3636,7 +3764,7 @@
           }
         ],
         "addedAt": "2026-11-14T19:10:00+09:00",
-        "lastCheckedAt": "2026-11-15T16:29:42.005Z"
+        "lastCheckedAt": "2026-12-04T01:13:23.614Z"
       },
       {
         "id": "th-elara-trap",
@@ -3676,11 +3804,11 @@
           "url": "https://github.com/promptfoo/promptfoo",
           "relation": "대체 도구. 이야기의 구현이 아니라 AI가 지시를 지켰는지 검사하는 오픈소스",
           "observed": {
-            "stars": 27228,
+            "stars": 27986,
             "license": "MIT",
-            "pushedAt": "2026-11-15",
+            "pushedAt": "2026-12-03",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:33.724Z",
+            "checkedOn": "2026-12-04T01:13:14.548Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3777,6 +3905,30 @@
               "pushedAt": "2026-11-15",
               "archived": false,
               "checkedOn": "2026-11-15T16:29:33.724Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 27453,
+              "license": "MIT",
+              "pushedAt": "2026-11-19",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:08.145Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 27984,
+              "license": "MIT",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:03.981Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 27986,
+              "license": "MIT",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:14.548Z",
               "source": "GitHub API"
             }
           ]
@@ -3852,11 +4004,11 @@
           "url": "https://github.com/TheAlgorithms/Python",
           "relation": "대체 자료. 원글의 구현이 아니라 파이썬 코드를 읽고 고쳐보는 연습용 오픈소스",
           "observed": {
-            "stars": 226137,
+            "stars": 226630,
             "license": "MIT",
             "pushedAt": "2026-11-13",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:34.977Z",
+            "checkedOn": "2026-12-04T01:13:15.987Z",
             "source": "GitHub API"
           },
           "history": [
@@ -3938,6 +4090,22 @@
               "archived": false,
               "checkedOn": "2026-11-15T16:29:34.977Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 226293,
+              "license": "MIT",
+              "pushedAt": "2026-11-13",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:09.459Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 226630,
+              "license": "MIT",
+              "pushedAt": "2026-11-13",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:05.304Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -4012,11 +4180,11 @@
           "url": "https://github.com/promptfoo/promptfoo",
           "relation": "대체 도구. 글의 구현이 아니라 AI 출력을 비교·평가하는 오픈소스",
           "observed": {
-            "stars": 27228,
+            "stars": 27986,
             "license": "MIT",
-            "pushedAt": "2026-11-15",
+            "pushedAt": "2026-12-03",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:33.724Z",
+            "checkedOn": "2026-12-04T01:13:14.548Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4114,6 +4282,30 @@
               "archived": false,
               "checkedOn": "2026-11-15T16:29:33.724Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 27453,
+              "license": "MIT",
+              "pushedAt": "2026-11-19",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:08.145Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 27984,
+              "license": "MIT",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:03.981Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 27986,
+              "license": "MIT",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:14.548Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -4158,9 +4350,9 @@
         "url": "https://x.com/RoundtableSpace/status/2116239965541769467",
         "date": "2026-10-31",
         "metrics": {
-          "observedAt": "2026-11-14T13:02:43.606Z",
+          "observedAt": "2026-12-04T00:09:17.253Z",
           "views": 58795,
-          "likes": 159,
+          "likes": 157,
           "reposts": 16,
           "replies": 9,
           "source": "원글 화면 accessibility group exact counts; 게시일은 한국 시간 화면 기준"
@@ -4204,11 +4396,11 @@
           "url": "https://github.com/HKUDS/DeepTutor",
           "relation": "원글이 직접 연결한 공식 원본 저장소. 아래 복습 카드 코드는 우리 자체 예제이며 저장소 구현이 아님",
           "observed": {
-            "stars": 59427,
+            "stars": 65426,
             "license": "Apache-2.0",
-            "pushedAt": "2026-11-07",
+            "pushedAt": "2026-12-03",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:35.613Z",
+            "checkedOn": "2026-12-04T01:13:16.692Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4322,6 +4514,30 @@
               "archived": false,
               "checkedOn": "2026-11-15T16:29:35.613Z",
               "source": "GitHub API"
+            },
+            {
+              "stars": 60695,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-11-18",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:10.166Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 65415,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:05.965Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 65426,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:16.692Z",
+              "source": "GitHub API"
             }
           ]
         },
@@ -4340,11 +4556,27 @@
             "reposts": 16,
             "replies": 9,
             "source": "최초 조사"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:20.298Z",
+            "views": 58795,
+            "likes": 158,
+            "reposts": 16,
+            "replies": 9,
+            "source": "X 공개 API"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:17.253Z",
+            "views": 58795,
+            "likes": 157,
+            "reposts": 16,
+            "replies": 9,
+            "source": "X 공개 API"
           }
         ],
         "addedAt": "2026-11-14T13:04:43.036Z",
         "addedRun": "u-20261114130443-7b832f",
-        "lastCheckedAt": "2026-11-15T16:29:45.771Z"
+        "lastCheckedAt": "2026-12-04T01:13:28.638Z"
       },
       {
         "id": "hn-google-school-search",
@@ -4393,11 +4625,11 @@
           "url": "https://github.com/open-policy-agent/opa",
           "relation": "대체 도구. 구글 설정과 무관한 오픈소스 정책 엔진으로, 기본 거부(켜기 전에는 꺼짐) 규칙을 코드로 쓸 때 쓴다",
           "observed": {
-            "stars": 12473,
+            "stars": 12562,
             "license": "Apache-2.0",
-            "pushedAt": "2026-11-14",
+            "pushedAt": "2026-12-03",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:36.288Z",
+            "checkedOn": "2026-12-04T01:13:17.384Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4431,6 +4663,22 @@
               "pushedAt": "2026-11-14",
               "archived": false,
               "checkedOn": "2026-11-15T11:42:16.524Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 12494,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-11-19",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:10.866Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 12562,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:06.631Z",
               "source": "GitHub API"
             }
           ]
@@ -4533,13 +4781,31 @@
           "url": "https://github.com/jupyter/nbgrader",
           "relation": "대체 도구. 교수 사례와 무관한 오픈소스로, Jupyter 과제의 제출과 채점을 관리할 때 쓴다",
           "observed": {
-            "stars": 1370,
+            "stars": 1372,
             "license": "BSD-3-Clause",
-            "pushedAt": "2026-11-03",
+            "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:36.946Z",
+            "checkedOn": "2026-12-04T01:13:18.079Z",
             "source": "GitHub API"
-          }
+          },
+          "history": [
+            {
+              "stars": 1370,
+              "license": "BSD-3-Clause",
+              "pushedAt": "2026-11-03",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:11.511Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 1372,
+              "license": "BSD-3-Clause",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:07.326Z",
+              "source": "GitHub API"
+            }
+          ]
         },
         "hookTitle": "숙제 채점이 의미 없다는 필즈상 교수",
         "hookKo": "AI가 풀어온 숙제를 채점할 이유가 있을까?\n버클리의 수학 교수는 이제 제출했는지만 본다고 한다.",
@@ -4632,11 +4898,11 @@
           "url": "https://github.com/Crosstalk-Solutions/project-nomad",
           "relation": "이 글의 주인공 저장소(원글과 같은 곳). 설치와 교육 효과는 직접 확인하지 않음",
           "observed": {
-            "stars": 43575,
+            "stars": 44892,
             "license": "Apache-2.0",
-            "pushedAt": "2026-11-13",
+            "pushedAt": "2026-12-03",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:37.603Z",
+            "checkedOn": "2026-12-04T01:13:18.731Z",
             "source": "GitHub API"
           },
           "history": [
@@ -4678,6 +4944,30 @@
               "pushedAt": "2026-11-13",
               "archived": false,
               "checkedOn": "2026-11-15T16:29:37.603Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 43991,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-11-18",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:12.166Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 44893,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:08.042Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 44892,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-12-03",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:18.731Z",
               "source": "GitHub API"
             }
           ]
@@ -4778,13 +5068,31 @@
           "url": "https://github.com/jupyter/nbgrader",
           "relation": "대체 도구. 이 사건과 무관한 오픈소스로, Jupyter 과제의 제출과 채점을 관리할 때 쓴다",
           "observed": {
-            "stars": 1370,
+            "stars": 1372,
             "license": "BSD-3-Clause",
-            "pushedAt": "2026-11-03",
+            "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:36.946Z",
+            "checkedOn": "2026-12-04T01:13:18.079Z",
             "source": "GitHub API"
-          }
+          },
+          "history": [
+            {
+              "stars": 1370,
+              "license": "BSD-3-Clause",
+              "pushedAt": "2026-11-03",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:11.511Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 1372,
+              "license": "BSD-3-Clause",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:07.326Z",
+              "source": "GitHub API"
+            }
+          ]
         },
         "hookTitle": "집에서 푼 시험, 대면으로 바꾸니 평균 48점",
         "hookKo": "집에서 푸는 시험에서 50명이 AI를 썼다는 교수가 있다.\n대면으로 바꾼 기말 평균은 48점이었다고 한다.",
@@ -4859,11 +5167,11 @@
           "Telegram Telegram 조회 2870 (관측 2026-11-14)"
         ],
         "metrics": {
-          "views": 2870,
+          "views": 2930,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-11-14T17:37:27.949Z"
+          "observedAt": "2026-12-04T00:09:24.206Z"
         },
         "hn": {
           "points": 2870,
@@ -4895,11 +5203,27 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:27.146Z",
+            "views": 2880,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:24.206Z",
+            "views": 2930,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-14T15:57:16.733Z",
         "addedRun": "u-20261114155716-463bab",
-        "lastCheckedAt": "2026-11-15T16:29:51.832Z"
+        "lastCheckedAt": "2026-12-04T01:13:35.389Z"
       },
       {
         "metrics": {
@@ -4942,13 +5266,31 @@
           "url": "https://github.com/pinkpixel-dev/slate",
           "relation": "글쓴이가 만들고 있다고 언급한 텍스트 편집기. 글의 저장 처리 사례가 나온 곳이며 별 수는 적다",
           "observed": {
-            "stars": 6,
+            "stars": 8,
             "license": "Apache-2.0",
             "pushedAt": "2026-11-02",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:38.249Z",
+            "checkedOn": "2026-12-04T01:13:19.384Z",
             "source": "GitHub API"
-          }
+          },
+          "history": [
+            {
+              "stars": 6,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-11-02",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:12.840Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 8,
+              "license": "Apache-2.0",
+              "pushedAt": "2026-11-02",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:08.736Z",
+              "source": "GitHub API"
+            }
+          ]
         },
         "hookTitle": "AI 설명은 이해했는데 3일 뒤 낯설었다",
         "hookKo": "AI가 설명해 준 코드를 분명 이해했는데\n3일 뒤 고치려니 처음 보는 코드 같았다.",
@@ -5042,11 +5384,11 @@
           "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
           "relation": "이 글의 주인공 저장소(원글과 같은 곳). 개별 프로젝트는 실행해 보지 않음",
           "observed": {
-            "stars": 39910,
+            "stars": 40957,
             "license": "MIT",
-            "pushedAt": "2026-11-06",
+            "pushedAt": "2026-11-24",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:38.894Z",
+            "checkedOn": "2026-12-04T01:13:20.036Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5088,6 +5430,30 @@
               "pushedAt": "2026-11-06",
               "archived": false,
               "checkedOn": "2026-11-15T16:29:38.894Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 40104,
+              "license": "MIT",
+              "pushedAt": "2026-11-06",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:13.479Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 40956,
+              "license": "MIT",
+              "pushedAt": "2026-11-24",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:09.403Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 40957,
+              "license": "MIT",
+              "pushedAt": "2026-11-24",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:20.036Z",
               "source": "GitHub API"
             }
           ]
@@ -5188,11 +5554,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "대체 도구. 이 연구와 무관하게, AI를 개인 과외선생처럼 쓰게 하는 오픈소스 스킬이 들어 있다",
           "observed": {
-            "stars": 8862,
+            "stars": 15289,
             "license": "MIT",
-            "pushedAt": "2026-11-03",
+            "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:33.046Z",
+            "checkedOn": "2026-12-04T01:13:13.852Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5234,6 +5600,30 @@
               "pushedAt": "2026-11-03",
               "archived": false,
               "checkedOn": "2026-11-15T16:29:33.046Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 10194,
+              "license": "MIT",
+              "pushedAt": "2026-11-17",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:07.397Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15276,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:03.246Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15289,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:13.852Z",
               "source": "GitHub API"
             }
           ]
@@ -5311,11 +5701,11 @@
           "Telegram Telegram 조회 2570 (관측 2026-11-14)"
         ],
         "metrics": {
-          "views": 2570,
+          "views": 2620,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-11-15T11:42:34.291Z"
+          "observedAt": "2026-12-04T00:09:26.367Z"
         },
         "hn": {
           "points": 2570,
@@ -5347,11 +5737,27 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:30.095Z",
+            "views": 2580,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:26.367Z",
+            "views": 2620,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-14T17:37:09.553Z",
         "addedRun": "u-20261114173709-be8311",
-        "lastCheckedAt": "2026-11-15T16:29:54.038Z"
+        "lastCheckedAt": "2026-12-04T01:13:37.851Z"
       },
       {
         "metrics": {
@@ -5395,11 +5801,11 @@
           "url": "https://github.com/janestreet/agent_skills",
           "relation": "대체 도구. 이 글과 무관하게, AI를 개인 과외선생처럼 쓰게 하는 오픈소스 스킬이 들어 있다",
           "observed": {
-            "stars": 8862,
+            "stars": 15289,
             "license": "MIT",
-            "pushedAt": "2026-11-03",
+            "pushedAt": "2026-11-30",
             "archived": false,
-            "checkedOn": "2026-11-15T16:29:33.046Z",
+            "checkedOn": "2026-12-04T01:13:13.852Z",
             "source": "GitHub API"
           },
           "history": [
@@ -5441,6 +5847,30 @@
               "pushedAt": "2026-11-03",
               "archived": false,
               "checkedOn": "2026-11-15T16:29:33.046Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 10194,
+              "license": "MIT",
+              "pushedAt": "2026-11-17",
+              "archived": false,
+              "checkedOn": "2026-11-19T12:51:07.397Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15276,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T00:09:03.246Z",
+              "source": "GitHub API"
+            },
+            {
+              "stars": 15289,
+              "license": "MIT",
+              "pushedAt": "2026-11-30",
+              "archived": false,
+              "checkedOn": "2026-12-04T01:13:13.852Z",
               "source": "GitHub API"
             }
           ]
@@ -5629,11 +6059,11 @@
           "Telegram Telegram 조회 1790 (관측 2026-11-15)"
         ],
         "metrics": {
-          "views": 1790,
+          "views": 2130,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-11-15T13:36:52.696Z"
+          "observedAt": "2026-12-04T00:09:28.463Z"
         },
         "hn": {
           "points": 1790,
@@ -5665,11 +6095,27 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:32.028Z",
+            "views": 1820,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:28.463Z",
+            "views": 2130,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-15T11:42:12.675Z",
         "addedRun": "u-20261115114212-2640c0",
-        "lastCheckedAt": "2026-11-15T16:29:55.981Z"
+        "lastCheckedAt": "2026-12-04T01:13:39.698Z"
       },
       {
         "id": "auto-gh-furkangozukara-stable-diffusion",
@@ -5803,11 +6249,11 @@
           "Telegram Telegram 조회 997 (관측 2026-11-15)"
         ],
         "metrics": {
-          "views": 1000,
+          "views": 1100,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-11-15T16:29:57.758Z"
+          "observedAt": "2026-11-19T12:51:33.756Z"
         },
         "hn": {
           "points": 997,
@@ -5847,11 +6293,19 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:33.756Z",
+            "views": 1100,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-15T13:36:23.441Z",
         "addedRun": "u-20261115133623-79d507",
-        "lastCheckedAt": "2026-11-15T16:29:57.758Z"
+        "lastCheckedAt": "2026-11-19T12:51:33.756Z"
       },
       {
         "id": "auto-gh-ai-infra-curriculum-ai-infra-engineer-le",
@@ -5985,11 +6439,11 @@
           "Telegram Telegram 조회 566 (관측 2026-11-15)"
         ],
         "metrics": {
-          "views": 566,
+          "views": 580,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-11-15T16:29:59.450Z"
+          "observedAt": "2026-12-04T00:09:32.189Z"
         },
         "hn": {
           "points": 566,
@@ -6021,11 +6475,27 @@
             "reposts": null,
             "replies": null,
             "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:35.341Z",
+            "views": 568,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:32.189Z",
+            "views": 580,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-15T15:41:04.771Z",
         "addedRun": "u-20261115154104-6abf94",
-        "lastCheckedAt": "2026-11-15T16:29:59.450Z"
+        "lastCheckedAt": "2026-12-04T01:13:43.004Z"
       },
       {
         "id": "auto-hn-48852199",
@@ -6104,11 +6574,11 @@
           "Telegram Telegram 조회 522 (관측 2026-11-15)"
         ],
         "metrics": {
-          "views": null,
+          "views": 558,
           "likes": null,
           "reposts": null,
           "replies": null,
-          "observedAt": "2026-11-15T16:30:19.908Z"
+          "observedAt": "2026-12-04T00:09:34.620Z"
         },
         "hn": {
           "points": 522,
@@ -6132,14 +6602,1602 @@
             "reposts": null,
             "replies": null,
             "source": "자동 수집(HN 목록)"
+          },
+          {
+            "observedAt": "2026-11-19T12:51:37.998Z",
+            "views": 527,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:34.620Z",
+            "views": 558,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
           }
         ],
         "addedAt": "2026-11-15T16:29:32.366Z",
         "addedRun": "u-20261115162932-04f483",
-        "lastCheckedAt": "2026-11-15T16:30:19.908Z"
+        "lastCheckedAt": "2026-12-04T01:13:45.347Z"
+      },
+      {
+        "id": "auto-hn-49024980",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "jjwiseman",
+        "url": "https://news.ycombinator.com/item?id=49024980",
+        "sourceUrl": "https://www.law.uchicago.edu/news/ai-strategy-statement",
+        "date": "2026-07-23",
+        "sourceTitle": "Rethinking legal education in the AI era",
+        "hookTitle": "Rethinking legal education in the AI era",
+        "paraphrase": "원문 제목(영어, 번역 전): Rethinking legal education in the AI era. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 154점, 댓글 94개 (관측 2026-11-19)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-11-19T12:51:51.165Z"
+        },
+        "hn": {
+          "points": 154,
+          "comments": 94,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=49024980",
+            "https://www.law.uchicago.edu/news/ai-strategy-statement"
+          ]
+        },
+        "topPick": true,
+        "candidateId": "hn-49024980",
+        "history": [
+          {
+            "observedAt": "2026-11-19T12:51:51.165Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-11-19T12:51:06.622Z",
+        "addedRun": "u-20261119125106-79fb2b",
+        "lastCheckedAt": "2026-11-19T12:51:51.165Z"
+      },
+      {
+        "id": "auto-tg-ai-for-english-teachers-270",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Telegram",
+        "author": "@ai_for_english_teachers",
+        "url": "https://t.me/ai_for_english_teachers/270",
+        "sourceUrl": null,
+        "date": "2026-10-14",
+        "sourceTitle": "Эра кастомных ботов заканчивается. Что будет с нашими GPT-помощниками в чате GPT и Gems в Gemini? Один помощник проверяе",
+        "hookTitle": "Эра кастомных ботов заканчивается. Что …",
+        "paraphrase": "원문 제목(영어, 번역 전): Эра кастомных ботов заканчивается. Что будет с нашими GPT-помощниками в чате GPT и Gems в Gemini? Один помощник проверяе. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Telegram Telegram 조회 468 (관측 2026-11-19)"
+        ],
+        "metrics": {
+          "views": 522,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-04T00:09:37.372Z"
+        },
+        "hn": {
+          "points": 468,
+          "comments": null,
+          "label": "Telegram 조회"
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Telegram 목록에서 제목, Telegram 조회, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://t.me/ai_for_english_teachers/270"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "tg-ai-for-english-teachers-270",
+        "history": [
+          {
+            "observedAt": "2026-11-19T12:51:47.061Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          },
+          {
+            "observedAt": "2026-12-04T00:09:37.372Z",
+            "views": 522,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          }
+        ],
+        "addedAt": "2026-11-19T12:51:06.622Z",
+        "addedRun": "u-20261119125106-79fb2b",
+        "lastCheckedAt": "2026-12-04T01:13:47.172Z"
+      },
+      {
+        "id": "auto-hn-49831690",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "theanonymousone",
+        "url": "https://news.ycombinator.com/item?id=49831690",
+        "sourceUrl": "https://www.afr.com/policy/health-and-education/tutoring-company-tell-parents-to-save-their-money-and-use-ai-instead-20260923-p60z0r",
+        "date": "2026-09-24",
+        "sourceTitle": "Tutoring company tells parents to save their money and 'use AI instead'",
+        "hookTitle": "Tutoring company tells parents to save …",
+        "paraphrase": "원문 제목(영어, 번역 전): Tutoring company tells parents to save their money and 'use AI instead'. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 142점, 댓글 233개 (관측 2026-12-04)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-04T00:09:41.901Z"
+        },
+        "hn": {
+          "points": 142,
+          "comments": 233,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=49831690",
+            "https://www.afr.com/policy/health-and-education/tutoring-company-tell-parents-to-save-their-money-and-use-ai-instead-20260923-p60z0r"
+          ]
+        },
+        "topPick": true,
+        "candidateId": "hn-49831690",
+        "history": [
+          {
+            "observedAt": "2026-12-04T00:09:41.901Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-04T00:09:02.787Z",
+        "addedRun": "u-20261204000902-4c4e2a",
+        "lastCheckedAt": "2026-12-04T00:09:41.901Z"
+      },
+      {
+        "id": "auto-tg-lxd-education-2007",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Telegram",
+        "author": "@LXD_education",
+        "url": "https://t.me/LXD_education/2007",
+        "sourceUrl": null,
+        "date": "2026-11-24",
+        "sourceTitle": "Как говорить об ИИ в школе без хайпа: что обсуждали на первой форсайт-конференции «Просвета» 🎙 21 ноября в Москве прошл",
+        "hookTitle": "Как говорить об ИИ в школе без хайпа: ч…",
+        "paraphrase": "원문 제목(영어, 번역 전): Как говорить об ИИ в школе без хайпа: что обсуждали на первой форсайт-конференции «Просвета» 🎙 21 ноября в Москве прошл. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Telegram Telegram 조회 1420 (관측 2026-12-04)"
+        ],
+        "metrics": {
+          "views": 1420,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-04T01:13:49.242Z"
+        },
+        "hn": {
+          "points": 1420,
+          "comments": null,
+          "label": "Telegram 조회"
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Telegram 목록에서 제목, Telegram 조회, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://t.me/LXD_education/2007"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "tg-lxd-education-2007",
+        "history": [
+          {
+            "observedAt": "2026-12-04T00:09:47.474Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          },
+          {
+            "observedAt": "2026-12-04T01:13:49.242Z",
+            "views": 1420,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "Telegram 임베드(표기 반올림)"
+          }
+        ],
+        "addedAt": "2026-12-04T00:09:02.787Z",
+        "addedRun": "u-20261204000902-4c4e2a",
+        "lastCheckedAt": "2026-12-04T01:13:49.242Z"
+      },
+      {
+        "id": "auto-hn-48981136",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Hacker News",
+        "author": "alexsouthmayd",
+        "url": "https://news.ycombinator.com/item?id=48981136",
+        "sourceUrl": null,
+        "date": "2026-07-20",
+        "sourceTitle": "Launch HN: Bloomy (YC S26) – AI-powered mastery learning for K-12",
+        "hookTitle": "Launch HN: Bloomy (YC S26) – AI-powered…",
+        "paraphrase": "원문 제목(영어, 번역 전): Launch HN: Bloomy (YC S26) – AI-powered mastery learning for K-12. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Hacker News HN 추천 102점, 댓글 107개 (관측 2026-12-04)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-04T01:14:01.997Z"
+        },
+        "hn": {
+          "points": 102,
+          "comments": 107,
+          "label": null
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Hacker News 목록에서 제목, HN 추천, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://news.ycombinator.com/item?id=48981136"
+          ]
+        },
+        "topPick": true,
+        "candidateId": "hn-48981136",
+        "history": [
+          {
+            "observedAt": "2026-12-04T01:14:01.997Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-04T01:13:13.121Z",
+        "addedRun": "u-20261204011313-e5dc01",
+        "lastCheckedAt": "2026-12-04T01:14:01.997Z"
+      },
+      {
+        "id": "auto-tg-lxd-education-2008",
+        "auto": true,
+        "stage": "수집됨(미작성)",
+        "platform": "Telegram",
+        "author": "@LXD_education",
+        "url": "https://t.me/LXD_education/2008",
+        "sourceUrl": null,
+        "date": "2026-12-01",
+        "sourceTitle": "Переломный момент в экспансии человечества SpaceX и NVIDIA анонсировали совместный проект Kyber Galaxy. Как говорится, з",
+        "hookTitle": "Переломный момент в экспансии человечес…",
+        "paraphrase": "원문 제목(영어, 번역 전): Переломный момент в экспансии человечества SpaceX и NVIDIA анонсировали совместный проект Kyber Galaxy. Как говорится, з. 본문은 읽지 않았습니다.",
+        "tags": [
+          "자동수집",
+          "ai",
+          "교육"
+        ],
+        "factLines": [
+          "Telegram Telegram 조회 946 (관측 2026-12-04)"
+        ],
+        "metrics": {
+          "views": null,
+          "likes": null,
+          "reposts": null,
+          "replies": null,
+          "observedAt": "2026-12-04T01:13:59.555Z"
+        },
+        "hn": {
+          "points": 946,
+          "comments": null,
+          "label": "Telegram 조회"
+        },
+        "verification": {
+          "status": "자동 수집, 내용 미확인",
+          "note": "앱이 Telegram 목록에서 제목, Telegram 조회, 주소만 읽었습니다. 글 본문은 읽지 않았고 한국어 훅, 쉬운 설명, GitHub 출처, 실습 코드는 아직 없습니다.",
+          "sources": [
+            "https://t.me/LXD_education/2008"
+          ]
+        },
+        "topPick": false,
+        "candidateId": "tg-lxd-education-2008",
+        "history": [
+          {
+            "observedAt": "2026-12-04T01:13:59.555Z",
+            "views": null,
+            "likes": null,
+            "reposts": null,
+            "replies": null,
+            "source": "자동 수집(HN 목록)"
+          }
+        ],
+        "addedAt": "2026-12-04T01:13:13.121Z",
+        "addedRun": "u-20261204011313-e5dc01",
+        "lastCheckedAt": "2026-12-04T01:13:59.555Z"
       }
     ],
     "updates": [
+      {
+        "id": "u-20261204011313-e5dc01",
+        "at": "2026-12-04T01:13:13.121Z",
+        "from": "앱 조사 실행",
+        "requestId": null,
+        "query": "AI tutor, AI education, ChatGPT students, AI teachers classroom, AI homework",
+        "added": [],
+        "changed": [
+          {
+            "id": "x-jane-street",
+            "title": "정답을 안 알려주는 AI 과외선생",
+            "views": {
+              "from": 916873,
+              "to": 916873
+            },
+            "likes": {
+              "from": 7507,
+              "to": 7508
+            },
+            "replies": {
+              "from": 162,
+              "to": 162
+            },
+            "reposts": {
+              "from": 405,
+              "to": 405
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-2007",
+            "title": "Как говорить об ИИ в школе без хайпа: ч…",
+            "views": {
+              "from": null,
+              "to": 1420
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          }
+        ],
+        "unchanged": [
+          {
+            "id": "x-nigeria-rct",
+            "title": "AI 과외 6주가 1.5~2년치 공부?"
+          },
+          {
+            "id": "tg-english-teachers",
+            "title": "AI가 만든 연습문제, 정답이 틀렸다면"
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "title": "대학은 AI 규칙부터 만들고 있다"
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "title": "AI 과외를 받으랬더니 설정이 숙제"
+          },
+          {
+            "id": "auto-tg-lxd-education-1981",
+            "title": "ИИ говорит, что его смысл существования…"
+          },
+          {
+            "id": "auto-tg-lxd-education-1985",
+            "title": "Название вакансии: ИИ-маркетолог (EdTec…"
+          },
+          {
+            "id": "auto-tg-lxd-education-1995",
+            "title": "Вышла моя статья на Геткурс - про внедр…"
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-259",
+            "title": "Trump Cards - лучшая (the best 🙃) игра …"
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-267",
+            "title": "Я уже рассказывала, что для видео часто…"
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-270",
+            "title": "Эра кастомных ботов заканчивается. Что …"
+          }
+        ],
+        "failed": [
+          {
+            "what": "gh-project-nomad-offline",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-learn-when-build-ai",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "gh-500-ai-agents-education",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-daughter-ai-learning",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-petoicamp-opencat-quadruped-robot",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-furkangozukara-stable-diffusion",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-ai-infra-curriculum-ai-infra-engineer-le",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          }
+        ],
+        "rejected": [],
+        "verification": [],
+        "searched": [
+          {
+            "platform": "GitHub",
+            "query": "저장소 10곳",
+            "found": 10
+          },
+          {
+            "platform": "X",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Telegram",
+            "query": "글감 수치 재관측",
+            "found": 10
+          },
+          {
+            "platform": "Threads",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Hacker News",
+            "query": "AI tutor / AI education / ChatGPT students / AI teachers classroom / AI homework",
+            "found": 0
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 90일 추천 100점 이상",
+            "found": 0
+          },
+          {
+            "platform": "Telegram",
+            "query": "확장: Telegram 공개 채널 최근 글",
+            "found": 4
+          },
+          {
+            "platform": "dev.to",
+            "query": "확장: dev.to 최근 30일 인기 글",
+            "found": 0
+          },
+          {
+            "platform": "GitHub",
+            "query": "확장: GitHub 최근 활동한 AI 교육 저장소",
+            "found": 0
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 1년 추천 50점 이상",
+            "found": 5
+          }
+        ],
+        "github": [
+          {
+            "id": "x-jane-street",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15276,
+              "to": 15289
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-nigeria-rct",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15276,
+              "to": 15289
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-ai-homework-exam-study",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15276,
+              "to": 15289
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "dv-daughter-ai-learning",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 15276,
+              "to": 15289
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "tg-english-teachers",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27984,
+              "to": 27986
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-elara-trap",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27984,
+              "to": 27986
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-professor-joke",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27984,
+              "to": 27986
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "name": "HKUDS/DeepTutor",
+            "stars": {
+              "from": 65415,
+              "to": 65426
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-project-nomad-offline",
+            "name": "Crosstalk-Solutions/project-nomad",
+            "stars": {
+              "from": 44893,
+              "to": 44892
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-500-ai-agents-education",
+            "name": "ashishpatel26/500-AI-Agents-Projects",
+            "stars": {
+              "from": 40956,
+              "to": 40957
+            },
+            "license": null,
+            "archived": null
+          }
+        ],
+        "candidatesAdded": [
+          {
+            "id": "hn-48981136",
+            "title": "Launch HN: Bloomy (YC S26) – AI-powered mastery learning for K-12",
+            "points": 102
+          },
+          {
+            "id": "tg-lxd-education-2008",
+            "title": "Переломный момент в экспансии человечества SpaceX и NVIDIA анонсировали совместный проект Kyber Galaxy. Как говорится, з",
+            "points": 946
+          }
+        ],
+        "candidatesChanged": [],
+        "promoted": [],
+        "autoAdded": [
+          {
+            "id": "auto-hn-48981136",
+            "title": "Launch HN: Bloomy (YC S26) – AI-powered…",
+            "points": 102
+          },
+          {
+            "id": "auto-tg-lxd-education-2008",
+            "title": "Переломный момент в экспансии человечес…",
+            "points": 946
+          }
+        ],
+        "upgraded": [],
+        "note": "앱 \"조사 실행\" 결과. X 조회수·Threads 수치는 공개 자료에 없어 읽지 않았습니다. 경고 7건."
+      },
+      {
+        "id": "u-20261204000902-4c4e2a",
+        "at": "2026-12-04T00:09:02.787Z",
+        "from": "앱 조사 실행",
+        "requestId": null,
+        "query": "AI tutor, AI education, ChatGPT students, AI teachers classroom, AI homework",
+        "added": [],
+        "changed": [
+          {
+            "id": "x-jane-street",
+            "title": "정답을 안 알려주는 AI 과외선생",
+            "views": {
+              "from": 916873,
+              "to": 916873
+            },
+            "likes": {
+              "from": 7513,
+              "to": 7507
+            },
+            "replies": {
+              "from": 161,
+              "to": 162
+            },
+            "reposts": {
+              "from": 405,
+              "to": 405
+            }
+          },
+          {
+            "id": "x-nigeria-rct",
+            "title": "AI 과외 6주가 1.5~2년치 공부?",
+            "views": {
+              "from": 4262789,
+              "to": 4262789
+            },
+            "likes": {
+              "from": 11324,
+              "to": 11317
+            },
+            "replies": {
+              "from": 352,
+              "to": 351
+            },
+            "reposts": {
+              "from": 3093,
+              "to": 3093
+            }
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "title": "AI 과외를 받으랬더니 설정이 숙제",
+            "views": {
+              "from": 58795,
+              "to": 58795
+            },
+            "likes": {
+              "from": 158,
+              "to": 157
+            },
+            "replies": {
+              "from": 9,
+              "to": 9
+            },
+            "reposts": {
+              "from": 16,
+              "to": 16
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-1981",
+            "title": "ИИ говорит, что его смысл существования…",
+            "views": {
+              "from": 2880,
+              "to": 2930
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-1985",
+            "title": "Название вакансии: ИИ-маркетолог (EdTec…",
+            "views": {
+              "from": 2580,
+              "to": 2620
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-1995",
+            "title": "Вышла моя статья на Геткурс - про внедр…",
+            "views": {
+              "from": 1820,
+              "to": 2130
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-259",
+            "title": "Trump Cards - лучшая (the best 🙃) игра …",
+            "views": {
+              "from": 568,
+              "to": 580
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-267",
+            "title": "Я уже рассказывала, что для видео часто…",
+            "views": {
+              "from": 527,
+              "to": 558
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-270",
+            "title": "Эра кастомных ботов заканчивается. Что …",
+            "views": {
+              "from": null,
+              "to": 522
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          }
+        ],
+        "unchanged": [
+          {
+            "id": "tg-english-teachers",
+            "title": "AI가 만든 연습문제, 정답이 틀렸다면"
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "title": "대학은 AI 규칙부터 만들고 있다"
+          }
+        ],
+        "failed": [
+          {
+            "what": "gh-project-nomad-offline",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-learn-when-build-ai",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "gh-500-ai-agents-education",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-daughter-ai-learning",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-petoicamp-opencat-quadruped-robot",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-furkangozukara-stable-diffusion",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-ai-infra-curriculum-ai-infra-engineer-le",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          }
+        ],
+        "rejected": [],
+        "verification": [],
+        "searched": [
+          {
+            "platform": "GitHub",
+            "query": "저장소 10곳",
+            "found": 10
+          },
+          {
+            "platform": "X",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Telegram",
+            "query": "글감 수치 재관측",
+            "found": 9
+          },
+          {
+            "platform": "Threads",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Hacker News",
+            "query": "AI tutor / AI education / ChatGPT students / AI teachers classroom / AI homework",
+            "found": 0
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 90일 추천 100점 이상",
+            "found": 1
+          },
+          {
+            "platform": "Telegram",
+            "query": "확장: Telegram 공개 채널 최근 글",
+            "found": 5
+          },
+          {
+            "platform": "dev.to",
+            "query": "확장: dev.to 최근 30일 인기 글",
+            "found": 0
+          },
+          {
+            "platform": "GitHub",
+            "query": "확장: GitHub 최근 활동한 AI 교육 저장소",
+            "found": 0
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 1년 추천 50점 이상",
+            "found": 5
+          }
+        ],
+        "github": [
+          {
+            "id": "x-jane-street",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 10194,
+              "to": 15276
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-nigeria-rct",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 10194,
+              "to": 15276
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-ai-homework-exam-study",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 10194,
+              "to": 15276
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "dv-daughter-ai-learning",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 10194,
+              "to": 15276
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "tg-english-teachers",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27453,
+              "to": 27984
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-elara-trap",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27453,
+              "to": 27984
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-professor-joke",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27453,
+              "to": 27984
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "name": "NVIDIA-NeMo/Guardrails",
+            "stars": {
+              "from": 7531,
+              "to": 7632
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-python-ai",
+            "name": "TheAlgorithms/Python",
+            "stars": {
+              "from": 226293,
+              "to": 226630
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "name": "HKUDS/DeepTutor",
+            "stars": {
+              "from": 60695,
+              "to": 65415
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-google-school-search",
+            "name": "open-policy-agent/opa",
+            "stars": {
+              "from": 12494,
+              "to": 12562
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-berkeley-grading",
+            "name": "jupyter/nbgrader",
+            "stars": {
+              "from": 1370,
+              "to": 1372
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-brown-ai-exam-fraud",
+            "name": "jupyter/nbgrader",
+            "stars": {
+              "from": 1370,
+              "to": 1372
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-project-nomad-offline",
+            "name": "Crosstalk-Solutions/project-nomad",
+            "stars": {
+              "from": 43991,
+              "to": 44893
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "dv-learn-when-build-ai",
+            "name": "pinkpixel-dev/slate",
+            "stars": {
+              "from": 6,
+              "to": 8
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-500-ai-agents-education",
+            "name": "ashishpatel26/500-AI-Agents-Projects",
+            "stars": {
+              "from": 40104,
+              "to": 40956
+            },
+            "license": null,
+            "archived": null
+          }
+        ],
+        "candidatesAdded": [
+          {
+            "id": "hn-49831690",
+            "title": "Tutoring company tells parents to save their money and 'use AI instead'",
+            "points": 142
+          },
+          {
+            "id": "tg-lxd-education-2007",
+            "title": "Как говорить об ИИ в школе без хайпа: что обсуждали на первой форсайт-конференции «Просвета» 🎙 21 ноября в Москве прошл",
+            "points": 1420
+          }
+        ],
+        "candidatesChanged": [],
+        "promoted": [],
+        "autoAdded": [
+          {
+            "id": "auto-hn-49831690",
+            "title": "Tutoring company tells parents to save …",
+            "points": 142
+          },
+          {
+            "id": "auto-tg-lxd-education-2007",
+            "title": "Как говорить об ИИ в школе без хайпа: ч…",
+            "points": 1420
+          }
+        ],
+        "upgraded": [],
+        "note": "앱 \"조사 실행\" 결과. X 조회수·Threads 수치는 공개 자료에 없어 읽지 않았습니다. 경고 7건."
+      },
+      {
+        "id": "u-20261119125106-79fb2b",
+        "at": "2026-11-19T12:51:06.622Z",
+        "from": "앱 조사 실행",
+        "requestId": null,
+        "query": "AI tutor, AI education, ChatGPT students, AI teachers classroom, AI homework",
+        "added": [],
+        "changed": [
+          {
+            "id": "x-jane-street",
+            "title": "정답을 안 알려주는 AI 과외선생",
+            "views": {
+              "from": 916873,
+              "to": 916873
+            },
+            "likes": {
+              "from": 7517,
+              "to": 7513
+            },
+            "replies": {
+              "from": 159,
+              "to": 161
+            },
+            "reposts": {
+              "from": 405,
+              "to": 405
+            }
+          },
+          {
+            "id": "x-nigeria-rct",
+            "title": "AI 과외 6주가 1.5~2년치 공부?",
+            "views": {
+              "from": 4262789,
+              "to": 4262789
+            },
+            "likes": {
+              "from": 11328,
+              "to": 11324
+            },
+            "replies": {
+              "from": 351,
+              "to": 352
+            },
+            "reposts": {
+              "from": 3093,
+              "to": 3093
+            }
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "title": "AI 과외를 받으랬더니 설정이 숙제",
+            "views": {
+              "from": 58795,
+              "to": 58795
+            },
+            "likes": {
+              "from": 159,
+              "to": 158
+            },
+            "replies": {
+              "from": 9,
+              "to": 9
+            },
+            "reposts": {
+              "from": 16,
+              "to": 16
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-1981",
+            "title": "ИИ говорит, что его смысл существования…",
+            "views": {
+              "from": 2870,
+              "to": 2880
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-1985",
+            "title": "Название вакансии: ИИ-маркетолог (EdTec…",
+            "views": {
+              "from": 2570,
+              "to": 2580
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-1995",
+            "title": "Вышла моя статья на Геткурс - про внедр…",
+            "views": {
+              "from": 1790,
+              "to": 1820
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-lxd-education-2004",
+            "title": "У Kai-Fu Lee вышла книга AI native: man…",
+            "views": {
+              "from": 1000,
+              "to": 1100
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-259",
+            "title": "Trump Cards - лучшая (the best 🙃) игра …",
+            "views": {
+              "from": 566,
+              "to": 568
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-267",
+            "title": "Я уже рассказывала, что для видео часто…",
+            "views": {
+              "from": null,
+              "to": 527
+            },
+            "likes": {
+              "from": null,
+              "to": null
+            },
+            "replies": {
+              "from": null,
+              "to": null
+            },
+            "reposts": {
+              "from": null,
+              "to": null
+            }
+          }
+        ],
+        "unchanged": [
+          {
+            "id": "tg-english-teachers",
+            "title": "AI가 만든 연습문제, 정답이 틀렸다면"
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "title": "대학은 AI 규칙부터 만들고 있다"
+          }
+        ],
+        "failed": [
+          {
+            "what": "gh-project-nomad-offline",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-learn-when-build-ai",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "gh-500-ai-agents-education",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "dv-daughter-ai-learning",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-petoicamp-opencat-quadruped-robot",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-furkangozukara-stable-diffusion",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          },
+          {
+            "what": "auto-gh-ai-infra-curriculum-ai-infra-engineer-le",
+            "reason": "이 주소 형식은 자동 확인 대상이 아님"
+          }
+        ],
+        "rejected": [],
+        "verification": [],
+        "searched": [
+          {
+            "platform": "GitHub",
+            "query": "저장소 10곳",
+            "found": 10
+          },
+          {
+            "platform": "X",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Telegram",
+            "query": "글감 수치 재관측",
+            "found": 8
+          },
+          {
+            "platform": "Threads",
+            "query": "글감 수치 재관측",
+            "found": 3
+          },
+          {
+            "platform": "Hacker News",
+            "query": "AI tutor / AI education / ChatGPT students / AI teachers classroom / AI homework",
+            "found": 2
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 90일 추천 100점 이상",
+            "found": 1
+          },
+          {
+            "platform": "Telegram",
+            "query": "확장: Telegram 공개 채널 최근 글",
+            "found": 3
+          },
+          {
+            "platform": "dev.to",
+            "query": "확장: dev.to 최근 30일 인기 글",
+            "found": 0
+          },
+          {
+            "platform": "GitHub",
+            "query": "확장: GitHub 최근 활동한 AI 교육 저장소",
+            "found": 0
+          },
+          {
+            "platform": "Hacker",
+            "query": "확장: Hacker News 최근 1년 추천 50점 이상",
+            "found": 7
+          }
+        ],
+        "github": [
+          {
+            "id": "x-jane-street",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 8862,
+              "to": 10194
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-nigeria-rct",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 8862,
+              "to": 10194
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-ai-homework-exam-study",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 8862,
+              "to": 10194
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "dv-daughter-ai-learning",
+            "name": "janestreet/agent_skills",
+            "stars": {
+              "from": 8862,
+              "to": 10194
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "tg-english-teachers",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27228,
+              "to": 27453
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-elara-trap",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27228,
+              "to": 27453
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-professor-joke",
+            "name": "promptfoo/promptfoo",
+            "stars": {
+              "from": 27228,
+              "to": 27453
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "tg-univ-ai-review",
+            "name": "NVIDIA-NeMo/Guardrails",
+            "stars": {
+              "from": 7501,
+              "to": 7531
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "th-python-ai",
+            "name": "TheAlgorithms/Python",
+            "stars": {
+              "from": 226137,
+              "to": 226293
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "x-deeptutor-roundtable",
+            "name": "HKUDS/DeepTutor",
+            "stars": {
+              "from": 59427,
+              "to": 60695
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "hn-google-school-search",
+            "name": "open-policy-agent/opa",
+            "stars": {
+              "from": 12473,
+              "to": 12494
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-project-nomad-offline",
+            "name": "Crosstalk-Solutions/project-nomad",
+            "stars": {
+              "from": 43575,
+              "to": 43991
+            },
+            "license": null,
+            "archived": null
+          },
+          {
+            "id": "gh-500-ai-agents-education",
+            "name": "ashishpatel26/500-AI-Agents-Projects",
+            "stars": {
+              "from": 39910,
+              "to": 40104
+            },
+            "license": null,
+            "archived": null
+          }
+        ],
+        "candidatesAdded": [
+          {
+            "id": "hn-49024980",
+            "title": "Rethinking legal education in the AI era",
+            "points": 154
+          },
+          {
+            "id": "tg-ai-for-english-teachers-270",
+            "title": "Эра кастомных ботов заканчивается. Что будет с нашими GPT-помощниками в чате GPT и Gems в Gemini? Один помощник проверяе",
+            "points": 468
+          }
+        ],
+        "candidatesChanged": [],
+        "promoted": [],
+        "autoAdded": [
+          {
+            "id": "auto-hn-49024980",
+            "title": "Rethinking legal education in the AI era",
+            "points": 154
+          },
+          {
+            "id": "auto-tg-ai-for-english-teachers-270",
+            "title": "Эра кастомных ботов заканчивается. Что …",
+            "points": 468
+          }
+        ],
+        "upgraded": [],
+        "note": "앱 \"조사 실행\" 결과. X 조회수·Threads 수치는 공개 자료에 없어 읽지 않았습니다. 경고 7건."
+      },
       {
         "id": "u-20261115162932-04f483",
         "at": "2026-11-15T16:29:32.366Z",
@@ -9672,10 +11730,224 @@
         "foundRun": "u-20261115162932-04f483",
         "status": "글감으로 자동 추가(미작성)",
         "promotedSeedId": "auto-tg-ai-for-english-teachers-267"
+      },
+      {
+        "id": "hn-49024980",
+        "platform": "Hacker News",
+        "title": "Rethinking legal education in the AI era",
+        "url": "https://news.ycombinator.com/item?id=49024980",
+        "sourceUrl": "https://www.law.uchicago.edu/news/ai-strategy-statement",
+        "author": "jjwiseman",
+        "date": "2026-07-23",
+        "metrics": {
+          "points": 154,
+          "comments": 94,
+          "label": null,
+          "observedAt": "2026-11-19T12:51:51.165Z"
+        },
+        "topPick": true,
+        "history": [
+          {
+            "observedAt": "2026-11-19T12:51:51.165Z",
+            "points": 154,
+            "comments": 94
+          }
+        ],
+        "foundAt": "2026-11-19T12:51:06.622Z",
+        "foundRun": "u-20261119125106-79fb2b",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-49024980"
+      },
+      {
+        "id": "tg-ai-for-english-teachers-270",
+        "platform": "Telegram",
+        "title": "Эра кастомных ботов заканчивается. Что будет с нашими GPT-помощниками в чате GPT и Gems в Gemini? Один помощник проверяе",
+        "url": "https://t.me/ai_for_english_teachers/270",
+        "sourceUrl": null,
+        "author": "@ai_for_english_teachers",
+        "date": "2026-10-14",
+        "metrics": {
+          "points": 468,
+          "comments": null,
+          "label": "Telegram 조회",
+          "observedAt": "2026-11-19T12:51:47.061Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-11-19T12:51:47.061Z",
+            "points": 468,
+            "comments": null
+          }
+        ],
+        "foundAt": "2026-11-19T12:51:06.622Z",
+        "foundRun": "u-20261119125106-79fb2b",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-tg-ai-for-english-teachers-270"
+      },
+      {
+        "id": "hn-49831690",
+        "platform": "Hacker News",
+        "title": "Tutoring company tells parents to save their money and 'use AI instead'",
+        "url": "https://news.ycombinator.com/item?id=49831690",
+        "sourceUrl": "https://www.afr.com/policy/health-and-education/tutoring-company-tell-parents-to-save-their-money-and-use-ai-instead-20260923-p60z0r",
+        "author": "theanonymousone",
+        "date": "2026-09-24",
+        "metrics": {
+          "points": 142,
+          "comments": 233,
+          "label": null,
+          "observedAt": "2026-12-04T00:09:41.901Z"
+        },
+        "topPick": true,
+        "history": [
+          {
+            "observedAt": "2026-12-04T00:09:41.901Z",
+            "points": 142,
+            "comments": 233
+          }
+        ],
+        "foundAt": "2026-12-04T00:09:02.787Z",
+        "foundRun": "u-20261204000902-4c4e2a",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-49831690"
+      },
+      {
+        "id": "tg-lxd-education-2007",
+        "platform": "Telegram",
+        "title": "Как говорить об ИИ в школе без хайпа: что обсуждали на первой форсайт-конференции «Просвета» 🎙 21 ноября в Москве прошл",
+        "url": "https://t.me/LXD_education/2007",
+        "sourceUrl": null,
+        "author": "@LXD_education",
+        "date": "2026-11-24",
+        "metrics": {
+          "points": 1420,
+          "comments": null,
+          "label": "Telegram 조회",
+          "observedAt": "2026-12-04T00:09:47.474Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-04T00:09:47.474Z",
+            "points": 1420,
+            "comments": null
+          }
+        ],
+        "foundAt": "2026-12-04T00:09:02.787Z",
+        "foundRun": "u-20261204000902-4c4e2a",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-tg-lxd-education-2007"
+      },
+      {
+        "id": "hn-48981136",
+        "platform": "Hacker News",
+        "title": "Launch HN: Bloomy (YC S26) – AI-powered mastery learning for K-12",
+        "url": "https://news.ycombinator.com/item?id=48981136",
+        "sourceUrl": null,
+        "author": "alexsouthmayd",
+        "date": "2026-07-20",
+        "metrics": {
+          "points": 102,
+          "comments": 107,
+          "label": null,
+          "observedAt": "2026-12-04T01:14:01.997Z"
+        },
+        "topPick": true,
+        "history": [
+          {
+            "observedAt": "2026-12-04T01:14:01.997Z",
+            "points": 102,
+            "comments": 107
+          }
+        ],
+        "foundAt": "2026-12-04T01:13:13.121Z",
+        "foundRun": "u-20261204011313-e5dc01",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-hn-48981136"
+      },
+      {
+        "id": "tg-lxd-education-2008",
+        "platform": "Telegram",
+        "title": "Переломный момент в экспансии человечества SpaceX и NVIDIA анонсировали совместный проект Kyber Galaxy. Как говорится, з",
+        "url": "https://t.me/LXD_education/2008",
+        "sourceUrl": null,
+        "author": "@LXD_education",
+        "date": "2026-12-01",
+        "metrics": {
+          "points": 946,
+          "comments": null,
+          "label": "Telegram 조회",
+          "observedAt": "2026-12-04T01:13:59.555Z"
+        },
+        "topPick": false,
+        "history": [
+          {
+            "observedAt": "2026-12-04T01:13:59.555Z",
+            "points": 946,
+            "comments": null
+          }
+        ],
+        "foundAt": "2026-12-04T01:13:13.121Z",
+        "foundRun": "u-20261204011313-e5dc01",
+        "status": "글감으로 자동 추가(미작성)",
+        "promotedSeedId": "auto-tg-lxd-education-2008"
       }
     ]
   },
   "mineUpdates": [
+    {
+      "id": "m-20261204011800-a63c6d",
+      "at": "2026-12-04T01:18:00.086Z",
+      "from": "앱 확인 실행",
+      "requestId": null,
+      "added": [],
+      "changed": [],
+      "unchanged": [],
+      "failed": [],
+      "rejected": [],
+      "account": null,
+      "note": "공개 페이지 확인: 존재 36건. 조회수는 읽지 않음(로그인 필요)."
+    },
+    {
+      "id": "m-20261204001134-fa83c3",
+      "at": "2026-12-04T00:11:34.469Z",
+      "from": "앱 확인 실행",
+      "requestId": null,
+      "added": [],
+      "changed": [],
+      "unchanged": [],
+      "failed": [],
+      "rejected": [],
+      "account": null,
+      "note": "공개 페이지 확인: 존재 36건. 조회수는 읽지 않음(로그인 필요)."
+    },
+    {
+      "id": "m-20261119125352-a6c2b0",
+      "at": "2026-11-19T12:53:52.836Z",
+      "from": "앱 확인 실행",
+      "requestId": null,
+      "added": [],
+      "changed": [],
+      "unchanged": [],
+      "failed": [],
+      "rejected": [],
+      "account": null,
+      "note": "공개 페이지 확인: 존재 36건. 조회수는 읽지 않음(로그인 필요)."
+    },
+    {
+      "id": "m-20261116040242-4d0d01",
+      "at": "2026-11-16T04:02:42.010Z",
+      "from": "앱 확인 실행",
+      "requestId": null,
+      "added": [],
+      "changed": [],
+      "unchanged": [],
+      "failed": [],
+      "rejected": [],
+      "account": null,
+      "note": "공개 페이지 확인: 존재 36건. 조회수는 읽지 않음(로그인 필요)."
+    },
     {
       "id": "m-20261115155301-1d9e52",
       "at": "2026-11-15T15:53:01.043Z",

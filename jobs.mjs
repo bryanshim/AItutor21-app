@@ -7,6 +7,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
+import dns from 'node:dns/promises';
+import net from 'node:net';
 import {createRequire} from 'node:module';
 const MA=createRequire(import.meta.url)('./mine-analysis.js');
 import {applyToRoot} from './apply-research.mjs';
@@ -28,14 +30,31 @@ export function threadsRef(url){const m=/^https:\/\/www\.threads\.(?:com|net)\/@
 export function parseViews(txt){const m=/^\s*([\d.,]+)\s*([KMB]?)\s*$/i.exec(String(txt||''));if(!m)return null;const n=parseFloat(m[1].replace(/,/g,''));if(!Number.isFinite(n))return null;const mult={'':1,K:1e3,M:1e6,B:1e9}[m[2].toUpperCase()];return Math.round(n*mult);}
 const fmtN=n=>n==null?'미확인':Number(n).toLocaleString('ko-KR');
 
+/* ---------- 원문 기사 읽기(임의 주소). 공개 https 주소만 허용하고 내부망·로컬 주소는 막는다. ---------- */
+const privIp=ip=>{if(net.isIPv4(ip)){const p=ip.split('.').map(Number);return p[0]===10||p[0]===127||p[0]===0||(p[0]===169&&p[1]===254)||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)||(p[0]===100&&p[1]>=64&&p[1]<=127)||p[0]>=224;}const s=ip.toLowerCase();return s==='::1'||s==='::'||/^f[cd]/.test(s)||/^fe[89ab]/.test(s)||s.startsWith('::ffff:')||s.startsWith('64:ff9b:');};
+export async function publicHttps(url,lookup=dns.lookup){let u;try{u=new URL(String(url));}catch{return null;}if(u.protocol!=='https:'||u.username||u.password||(u.port&&u.port!=='443'))return null;const h=u.hostname.replace(/^\[|\]$/g,'');if(net.isIP(h))return privIp(h)?null:u;if(!/\./.test(h)||/\.(local|internal|localhost|lan|home|corp)$/i.test(h))return null;try{const a=await lookup(h,{all:true});if(!a.length||a.some(x=>privIp(x.address)))return null;}catch{return null;}return u;}
+const ent=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/&#x([0-9a-f]{1,6});/gi,(m,x)=>{try{return String.fromCodePoint(parseInt(x,16));}catch{return ' ';}}).replace(/&#(\d{1,7});/g,(m,d)=>{try{return String.fromCodePoint(Number(d));}catch{return ' ';}}).replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&[lr]squo;/g,"'").replace(/&[lr]dquo;/g,'"').replace(/&[mn]dash;/g,'-').replace(/&hellip;/g,'...').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+export function extractArticle(html){
+ const raw=String(html||'');
+ const s=raw.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|template|iframe|figure)\b[\s\S]*?<\/\1>/gi,' ');
+ const meta=n=>{const m=new RegExp('<meta[^>]+(?:name|property)=["\']'+n+'["\'][^>]*content=["\']([^"\']{1,800})["\']','i').exec(raw)||new RegExp('<meta[^>]+content=["\']([^"\']{1,800})["\'][^>]*(?:name|property)=["\']'+n+'["\']','i').exec(raw);return m?ent(m[1]):'';};
+ const title=meta('og:title')||ent((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(raw)||[])[1]);
+ const desc=meta('og:description')||meta('description');
+ const scope=(/<article\b[\s\S]*<\/article>/i.exec(s)||/<main\b[\s\S]*<\/main>/i.exec(s)||[s])[0];
+ const paras=[];const re=/<p\b[^>]*>([\s\S]*?)<\/p>/gi;let m;while((m=re.exec(scope))&&paras.length<60){const t=ent(m[1]);if(t.length>=80&&!paras.includes(t))paras.push(t);}
+ return {title,desc,paras};
+}
+
 async function readLimited(res,limit){const reader=res.body.getReader();const chunks=[];let size=0;for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){try{await reader.cancel();}catch{}break;}chunks.push(value);}return Buffer.concat(chunks.map(c=>Buffer.from(c))).toString('utf8');}
 
-export function createJobs({root,upstream=upstreamFor(process.env),rateMs=350,fetchImpl=fetch}){
+export function createJobs({root,upstream=upstreamFor(process.env),rateMs=350,fetchImpl=fetch,articleFetch=null}){
  const dir=path.join(root,'jobs'),jobs=new Map();
  const ready=(async()=>{await fs.mkdir(dir,{recursive:true});for(const f of await fs.readdir(dir)){if(!/^[a-f0-9-]{36}\.json$/.test(f))continue;try{const j=JSON.parse(await fs.readFile(path.join(dir,f),'utf8'));if(j.status==='running'){j.status='failed';j.finishedAt=new Date().toISOString();j.steps.push({at:j.finishedAt,level:'err',text:'서버가 다시 시작되어 이 작업은 중간에 끊겼습니다.'});await fs.writeFile(path.join(dir,f),JSON.stringify(j,null,2));}}catch{}}})();
  async function trim(){const fs0=(await fs.readdir(dir)).filter(f=>/^[a-f0-9-]{36}\.json$/.test(f));if(fs0.length<=40)return;const withT=await Promise.all(fs0.map(async f=>({f,t:(await fs.stat(path.join(dir,f))).mtimeMs})));withT.sort((a,b)=>a.t-b.t);for(const x of withT.slice(0,fs0.length-40))await fs.rm(path.join(dir,x.f),{force:true});}
  const pub=j=>({id:j.id,kind:j.kind,status:j.status,startedAt:j.startedAt,finishedAt:j.finishedAt||null,progress:j.progress,steps:j.steps,result:j.result||null});
- const save=j=>fs.writeFile(path.join(dir,j.id+'.json'),JSON.stringify(pub(j),null,2)).catch(()=>{});
+ /* 같은 파일에 쓰기가 겹치면 내용이 깨지므로 한 줄로 세워 차례로 쓴다 */
+ let saveQ=Promise.resolve();
+ const save=j=>{const body=JSON.stringify(pub(j),null,2),f=path.join(dir,j.id+'.json');saveQ=saveQ.then(()=>fs.writeFile(f,body)).catch(()=>{});return saveQ;};
  function log(j,level,text){if(j.steps.length>=500)return;j.steps.push({at:new Date().toISOString(),level,text});save(j);}
  function prog(j,done,total){if(total!=null)j.progress.total=total;j.progress.done=done;}
  async function http(j,url){await sleep(rateMs,j.ac.signal);const sig=AbortSignal.any([j.ac.signal,AbortSignal.timeout(12000)]);const r=await fetchImpl(url,{headers:{'user-agent':UA,accept:'*/*'},signal:sig,redirect:'follow'});const text=await readLimited(r,1500000);return {status:r.status,text,headers:r.headers};}
@@ -216,11 +235,30 @@ export function createJobs({root,upstream=upstreamFor(process.env),rateMs=350,fe
  /* ---------- 본문 읽기: 제목·수치만 있는 자동 수집 글감의 원문 일부를 공개 주소에서 읽는다(읽기만, 기록은 바꾸지 않음) ---------- */
  const clean=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/&#x27;|&#39;/g,"'").replace(/&quot;/g,'"').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/&#x2F;/g,'/').replace(/\s+/g,' ').trim();
  const cut=(t,n)=>{const a=[...String(t)];return a.length>n?a.slice(0,n-1).join('')+'…':a.join('');};
+ /* 원문 기사: 실제 운영에서만 읽는다(시험은 가짜 상위 서버만 쓰므로 건너뜀). 리다이렉트는 3번까지, 매번 주소를 다시 검사한다. */
+ const liveNet=upstream.hn===REAL.hn||!!articleFetch;
+ async function readArticle(j,url){
+  if(!liveNet)return {ok:false,note:'시험 환경이라 기사 본문은 읽지 않음'};
+  let cur=String(url||'');
+  for(let hop=0;hop<4;hop++){
+   const u=articleFetch?new URL(cur):await publicHttps(cur);if(!u)return {ok:false,note:'읽을 수 없는 주소(https 공개 주소만 읽음)'};
+   await sleep(rateMs,j.ac.signal);const sig=AbortSignal.any([j.ac.signal,AbortSignal.timeout(12000)]);
+   let r;try{r=await (articleFetch||fetchImpl)(u.href,{headers:{'user-agent':UA,accept:'text/html,application/xhtml+xml'},signal:sig,redirect:'manual'});}catch(e){if(j.ac.signal.aborted)throw new Error('중단됨');return {ok:false,note:'사이트에 연결하지 못함('+String(e.name==='TimeoutError'?'12초 시간 초과':e.message).slice(0,40)+')'};}
+   if(r.status>=300&&r.status<400){const loc=r.headers.get('location');try{await r.body?.cancel();}catch{}if(!loc)return {ok:false,note:'이동 주소 없음'};try{cur=new URL(loc,u).href;}catch{return {ok:false,note:'이동 주소 형식 오류'};}continue;}
+   if(r.status!==200){try{await r.body?.cancel();}catch{}return {ok:false,note:'사이트 응답 '+r.status+(r.status===403||r.status===429?' (자동 읽기를 막는 사이트)':'')};}
+   if(!/text\/html|application\/xhtml/i.test(String(r.headers.get('content-type')||''))){try{await r.body?.cancel();}catch{}return {ok:false,note:'웹 문서가 아님(PDF나 영상 등)'};}
+   const a=extractArticle(await readLimited(r,1500000));
+   if(!a.paras.length&&!a.desc)return {ok:false,note:'본문 문단을 찾지 못함(화면을 스크립트로 그리는 사이트일 수 있음)'};
+   return {ok:true,url:u.href,title:cut(a.title,140),desc:cut(a.desc,300),paras:a.paras.slice(0,5).map(p=>cut(p,280)),total:a.paras.length};
+  }
+  return {ok:false,note:'이동이 너무 많음'};
+ }
  async function readSeed(j,s){
   const hn=hnId(s.url),tg=tgRef(s.url),dv=devtoRef(s.url),gh=/^https:\/\/github\.com\/([^/]+\/[^/]+)\/?$/.exec(String(s.url||''));
   if(hn){const r=await http(j,upstream.hn+'/api/v1/items/'+hn);if(r.status!==200)return {ok:false,note:'Hacker News 응답 '+r.status};let d;try{d=JSON.parse(r.text);}catch{return {ok:false,note:'해석 실패'};}
    const kids=(d.children||[]).filter(c=>c.text).map(c=>({a:String(c.author||''),t:cut(clean(c.text),200)})).filter(c=>c.t.length>40).slice(0,3);
-   return {ok:true,kind:'hn',title:cut(clean(d.title),140),quotes:kids,points:isNum(d.points)?d.points:null,comments:Array.isArray(d.children)?d.children.length:null,outUrl:/^https:\/\//.test(String(d.url||''))?String(d.url):null,note:'Hacker News 제목과 댓글 '+kids.length+'개 읽음'+(d.url?' (원문 기사 본문은 읽지 않음)':'')};}
+   const outUrl=/^https:\/\//.test(String(d.url||''))?String(d.url):null;const art=outUrl?await readArticle(j,outUrl):null;
+   return {ok:true,kind:'hn',title:cut(clean(d.title),140),quotes:kids,points:isNum(d.points)?d.points:null,comments:Array.isArray(d.children)?d.children.length:null,outUrl,article:art&&art.ok?art:null,articleNote:art?(art.ok?'':art.note):'연결된 기사 없음',note:'Hacker News 제목과 댓글 '+kids.length+'개 읽음'+(art?(art.ok?' · 원문 기사 '+art.paras.length+'문단 읽음(전체 '+art.total+'문단 중 앞부분)':' · 원문 기사는 읽지 못함: '+art.note):'')};}
   if(gh){const n=repoName(gh[1]);if(!n)return {ok:false,note:'저장소 이름 형식 오류'};const r=await http(j,upstream.github+'/repos/'+n);if(r.status!==200)return {ok:false,note:'GitHub 응답 '+r.status};let d;try{d=JSON.parse(r.text);}catch{return {ok:false,note:'해석 실패'};}
    return {ok:true,kind:'gh',desc:cut(clean(d.description),220),stars:isNum(d.stargazers_count)?d.stargazers_count:null,license:(d.license&&d.license.spdx_id)||null,pushedAt:d.pushed_at?String(d.pushed_at).slice(0,10):null,topics:(d.topics||[]).slice(0,6),note:'GitHub 저장소 설명 읽음(README는 읽지 않음)'};}
   if(dv){const r=await http(j,upstream.devto+'/api/articles/'+dv.user+'/'+dv.slug);if(r.status!==200)return {ok:false,note:'dev.to 응답 '+r.status};let d;try{d=JSON.parse(r.text);}catch{return {ok:false,note:'해석 실패'};}
@@ -228,7 +266,8 @@ export function createJobs({root,upstream=upstreamFor(process.env),rateMs=350,fe
    return {ok:true,kind:'dv',desc:cut(clean(d.description),200),paras,minutes:isNum(d.reading_time_minutes)?d.reading_time_minutes:null,tags:String(d.tags||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5),note:'dev.to 글 설명과 앞부분 '+paras.length+'문단 읽음'};}
   if(tg){const r=await http(j,upstream.tg+'/'+tg.ch+'/'+tg.id+'?embed=1&mode=tme');if(r.status!==200)return {ok:false,note:'Telegram 응답 '+r.status};const m=/tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/.exec(r.text);const txt=m?cut(clean(m[1]),320):'';
    return txt?{ok:true,kind:'tg',text:txt,note:'Telegram 글 앞부분 읽음'}:{ok:false,note:'글 본문을 찾지 못함'};}
-  return {ok:false,note:'이 주소 형식은 읽기 대상이 아님'};
+  if(/^https:\/\//.test(String(s.url||''))&&!xId(s.url)&&!threadsRef(s.url)){const art=await readArticle(j,s.url);if(art.ok)return {ok:true,kind:'web',article:art,note:'원문 '+art.paras.length+'문단 읽음(전체 '+art.total+'문단 중 앞부분)'};return {ok:false,note:'원문을 읽지 못함: '+art.note};}
+  return {ok:false,note:xId(s.url)||threadsRef(s.url)?'X와 Threads 글 본문은 로그인 없이는 읽을 수 없음':'이 주소 형식은 읽기 대상이 아님'};
  }
  async function runRead(j,payload){
   const st=JSON.parse(await fs.readFile(path.join(root,'state.json'),'utf8')),ids=Array.isArray(payload&&payload.seedIds)?payload.seedIds.slice(0,6).map(String):[];

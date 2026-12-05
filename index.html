@@ -221,8 +221,8 @@ input[type=file]{max-width:100%}
 (function(){
 var NS="http://www.w3.org/2000/svg";
 var S=null, tab="office", selAgent=null, selNode={kg:null,cg:null}, lastFetch=null, srcMode="", fetchErr=null, inboxItems=null, inboxErr=null, decoOn=false, strategyText="", strategyNotice="", strategyNoticeError=false;
-var NEWTABS=["att","meet","ref","decide","analysis","writing","global","mine","jevsec","jevbiz","jevai","jevcase","jevonto","jevpack","jevtodo","arch","lkd","jevhub","sns"],D={att:null,meet:null,ref:null},E={att:null,meet:null,ref:null},MAPK={att:"attachments",meet:"meetings",ref:"references"},APIU={att:"/api/attachments",meet:"/api/meetings",ref:"/api/references"},viewSig=null,forceView=false,lastPub=null,mSel={},mNote={};
-var TABS=[["office","오피스"],["sns","분석 결과 한눈에"],["jevhub","Jev AI"],["lkd","링크드인 성과 분석"],["arch","시스템 구조"],["jevpack","공모전 자료팩"],["jevtodo","오늘 지시 목록"],["jevcase","보안 사례"],["jevonto","온톨로지 그래프"],["jevsec","보안 공부"],["jevbiz","사업계획서 공부"],["jevai","AI 공부"],["mine","2. 내 스레드 글 분석"],["global","1. 해외 인기글 분석"],["quality","점검·자기평가"],["writing","3. 스레드 글 자동화"],["decide","보고·결정·결과"],["analysis","분석·제안 기록"],["perf","기존 성과 분석"],["att","첨부 조회수 분석"],["meet","임원회의"],["management","운영 원칙"],["ref","레퍼런스"],["flow","업무플로우"],["kg","지식그래프"],["cg","컨텍스트그래프"],["strategy","전략지시"],["posts","게시물"],["conn","연결상태"]];
+var NEWTABS=["att","meet","ref","decide","analysis","writing","global","mine","jevsec","jevbiz","jevai","jevcase","jevonto","jevpack","jevtodo","arch","lkd","jevhub","sns","follow","sales"],D={att:null,meet:null,ref:null},E={att:null,meet:null,ref:null},MAPK={att:"attachments",meet:"meetings",ref:"references"},APIU={att:"/api/attachments",meet:"/api/meetings",ref:"/api/references"},viewSig=null,forceView=false,lastPub=null,mSel={},mNote={};
+var TABS=[["office","오피스"],["sales","5. 유료 강의 판매"],["follow","3. 팔로워 늘리기 분석"],["sns","분석 결과 한눈에"],["jevhub","Jev AI"],["lkd","링크드인 성과 분석"],["arch","시스템 구조"],["jevpack","공모전 자료팩"],["jevtodo","지시 목록·자기평가"],["jevcase","보안 사례"],["jevonto","온톨로지 그래프"],["jevsec","보안 공부"],["jevbiz","사업계획서 공부"],["jevai","AI 공부"],["mine","2. 내 글 반응 분석"],["global","1. 해외 인기글 조사"],["quality","점검·자기평가"],["writing","4. 스레드 자동화"],["decide","보고·결정·결과"],["analysis","분석·제안 기록"],["perf","기존 성과 분석"],["att","첨부 조회수 분석"],["meet","임원회의"],["management","운영 원칙"],["ref","레퍼런스"],["flow","업무플로우"],["kg","지식그래프"],["cg","컨텍스트그래프"],["strategy","전략지시"],["posts","게시물"],["conn","연결상태"]];
 var STATUS_KO={analysed:"분석 완료",analyzed:"분석 완료",reviewed:"AI 검토 완료","revised-awaiting-approval":"검토 의견 반영·임원 승인 대기",idle:"대기",running:"실행 중",completed:"완료",blocked:"막힘",pending:"대기",scheduled:"예약됨",processed:"처리 완료","needs-human":"사람 검토","reviewed-not-posted":"검토 완료·미게시",observed:"관측됨",verified:"검증됨",proposal:"제안","published-observed":"게시 관측"};
 
 function h(tag,attrs,kids){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else if(k==="on")for(var ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k]);}add(e,kids);return e;}
@@ -285,8 +285,8 @@ function render(skipView){
     viewSig=sg;forceView=false;
   } else viewSig=null;
   view.textContent="";
-  var fn={sns:vSnsHub,jevhub:vJevHub,lkd:vLkd,arch:vArch,jevpack:vJevPack,jevtodo:vJevToday,jevcase:vJevCase,jevonto:vJevOnto,jevsec:vJevSec,jevbiz:vJevBiz,jevai:vJevAi,mine:vMine,global:vGlobal,quality:vQuality,writing:vWritingPlus,decide:vDecisionWorkbench,analysis:vAnalysisProposals,att:vAtt,meet:vMeet,management:vManagement,ref:vRefPlus,office:vOffice,perf:vPerf,flow:vFlow,kg:function(){return vGraph("kg");},cg:function(){return vGraph("cg");},strategy:vStrategy,posts:vPosts,conn:vConn}[tab];
-  var _pv=fn();try{if(typeof pgVerdictCard==='function'){var _vc=pgVerdictCard(tab);if(_vc)_pv.insertBefore(_vc,_pv.children[1]||null);}}catch(e){}view.appendChild(_pv);try{pgFixScroll(view);}catch(e){}
+  var fn={sales:vSales,follow:vFollower,sns:vSnsHub,jevhub:vJevHub,lkd:vLkd,arch:vArch,jevpack:vJevPack,jevtodo:vJevToday,jevcase:vJevCase,jevonto:vJevOnto,jevsec:vJevSec,jevbiz:vJevBiz,jevai:vJevAi,mine:vMine,global:vGlobal,quality:vQuality,writing:vWritingPlus,decide:vDecisionWorkbench,analysis:vAnalysisProposals,att:vAtt,meet:vMeet,management:vManagement,ref:vRefPlus,office:vOffice,perf:vPerf,flow:vFlow,kg:function(){return vGraph("kg");},cg:function(){return vGraph("cg");},strategy:vStrategy,posts:vPosts,conn:vConn}[tab];
+  var _pv=fn();try{if(typeof pgVerdictCard==='function'){var _vc=pgVerdictCard(tab);if(_vc)_pv.insertBefore(_vc,_pv.children[1]||null);}}catch(e){}try{if(typeof pgCollapse==="function")pgCollapse(_pv,tab);}catch(e){}view.appendChild(_pv);try{pgFixScroll(view);}catch(e){}
   if(tab==="office")updateOffice();
 }
 
@@ -1900,7 +1900,7 @@ function glWrite(angle,topic,seed){
  return {title:title,body:title+'\n\n'+lines.join('\n')};
 }
 function glComment(seed){
- if(seed.auto||seed.tmp)return ['참고 (원글)','해외 원글: '+seed.url,'확인 상태: '+((seed.verification||{}).status||'미확인'),'본문은 아직 읽지 않았고, GitHub 출처와 실습 코드는 글 세트를 만든 뒤에 붙습니다.'].join('\n');
+ if(seed.auto||seed.tmp)return ['참고 (원글)','해외 원글: '+seed.url,'확인 상태: '+((seed.verification||{}).status||'미확인'),((glRead[seed.id]&&glRead[seed.id].article)?'원문 기사: '+glRead[seed.id].article.url+'\n원문 기사 앞부분만 읽었고(기계 번역), ':'본문은 아직 읽지 않았고, ')+'GitHub 출처와 실습 코드는 글 세트를 만든 뒤에 붙습니다.'].join('\n');
  var g=seed.github||((glSeeds().filter(function(s){return s.github;})[0]||{}).github),l=['참고 (GitHub)'];
  if(g){l.push(g.url);l.push(g.relation+'.');}
  l.push('');l.push('해외 원글: '+seed.url);l.push('확인 상태: '+((seed.verification||{}).status||'미확인'));
@@ -2062,7 +2062,7 @@ function glResPaint(){
 }
 function glResSend(){
  if(glRes.busy)return;glRes.busy=true;glRes.msg='저장하는 중…';glResPaint();
- var ids=glSeeds().map(function(s){return s.id;}),text='[글감 조사 요청]\n요청 시각: '+new Date().toISOString()+'\n조사 범위: X, Threads, Telegram의 AI 교육 관련 해외 인기글\n현재 글감 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-research.md (기존 글은 지우지 않고 추가·갱신만)';
+ var ids=glSeeds().map(function(s){return s.id;}),text='[글감 조사 요청]\n요청 시각: '+new Date().toISOString()+'\n조사 범위: X, Threads, Telegram의 AI 교육 관련 해외 인기글\n현재 글감 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-research.md (기존 글은 지우지 않고 추가·갱신만)'+((typeof fgStepText==='function'&&fgStepText(1))?'\n\n'+fgStepText(1):'');
  fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(j){glRes.busy=false;glRes.msg='조사 요청을 저장했습니다 (ID '+j.id+'). 처리되면 아래 게시판과 갱신 기록에 자동으로 반영됩니다.';glResLoad();}).catch(function(e){glRes.busy=false;glRes.msg='저장하지 못했습니다: '+e.message;glResPaint();});
 }
 function glResearchCard(){
@@ -2090,13 +2090,13 @@ function glAutoCard(){
 }
 function glCandSend(c,btn){
  if(btn){btn.disabled=true;btn.textContent='저장하는 중…';}
- var text='[글감 작성 요청]\n후보 ID: '+c.id+'\n제목: '+c.title+'\n주소: '+c.url+'\n점수: '+((c.metrics||{}).points)+' / 댓글: '+((c.metrics||{}).comments)+'\n처리 지침: routine-research.md의 "후보를 글감으로" 절차 (확인된 사실만, 기존 글은 지우지 않음)';
+ var text='[글감 작성 요청]\n후보 ID: '+c.id+'\n제목: '+c.title+'\n주소: '+c.url+'\n점수: '+((c.metrics||{}).points)+' / 댓글: '+((c.metrics||{}).comments)+'\n처리 지침: routine-research.md의 "후보를 글감으로" 절차 (확인된 사실만, 기존 글은 지우지 않음)'+((typeof fgStepText==='function'&&fgStepText(1))?'\n\n'+fgStepText(1):'');
  fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(){if(btn)btn.textContent='요청 저장됨 (매시 정각 처리)';}).catch(function(e){if(btn){btn.disabled=false;btn.textContent='저장 실패: '+e.message;}});
 }
 setInterval(function(){if(!pub()&&typeof tab!=='undefined'&&tab==='global'&&document.getElementById('gl-res-status')&&document.visibilityState==='visible')glResLoad();},8000);
 function vGlobal(){
  var root=h('div',{'data-v':'global'}),seeds=glSortSeeds(glSeeds());
- root.appendChild(h('h1',null,'1단계 · 해외 인기글 분석'));
+ root.appendChild(h('h1',null,'1. 해외 인기글 조사'));
  root.appendChild(h('p',{class:'sub'},'조사한 해외 글 '+seeds.length+'건이 게시판처럼 쌓이고(글 세트가 있는 것 '+seeds.filter(glReady).length+'건), 글 세트가 있는 글은 바로 스레드에 붙여넣을 수 있는 세트로 준비돼 있습니다. 글, GitHub 댓글, 실습 코드 댓글, 그림 요청문을 버튼 하나로 복사할 수 있고, 3단계 글 자동화는 여기서 고른 글을 근거로 씁니다.'));
  root.appendChild(glStepper('global'));
  if(!seeds.length){root.appendChild(h('div',{class:'card'},'조사한 해외 글이 아직 없습니다.'));return root;}
@@ -2122,15 +2122,49 @@ var WS_DEFAULT='해외 인기글 참조해서 AI 교육 관련된 인기 끌만�
 var WS_DEFAULT_TOPIC='AI 교육';
 var wsExtra=[];
 var wsUI={autoImage:true,autostart:false,verify:null,verifyAt:null,prompt:WS_DEFAULT,msg:'',run:null,booted:false,queue:[],queueErr:''};
-(function(){if(document.getElementById('ws-style'))return;var st=document.createElement('style');st.id='ws-style';st.textContent='.app .ws-steps{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.app .ws-steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff}.app .ws-steps li i{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#22c55e;color:#fff;font-style:normal;font-size:12px;line-height:20px;text-align:center}.app .ws-steps li.wait i{background:#f59e0b}.app .ws-steps li.off i{background:#94a3b8}.app .ws-chk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.app .ws-chk span{font-size:12px;border:1px solid #cbd5e1;border-radius:99px;padding:1px 10px;background:#fff}.app .ws-chk span.ok{border-color:#86efac;background:#f0fdf4;color:#166534}.app .ws-chk span.warn{border-color:#fde68a;background:#fffbeb;color:#92400e}.app textarea.ws-prompt{min-height:96px}.app .ws-draft textarea{min-height:240px}.app .ws-sec{border-top:1px solid #e2e8f0;margin-top:14px;padding-top:12px}.app .ws-sec h4{margin:0 0 6px;font-size:14px}.app .ws-zone{border:2px dashed #94a3b8;border-radius:10px;padding:16px;text-align:center;color:#475569;background:#f8fafc;cursor:pointer}.app .ws-zone:focus{outline:2px solid #3b82f6;border-color:#3b82f6;background:#eff6ff}.app .ws-img{display:block;max-width:100%;max-height:360px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px}.app .ws-appr{border:1px solid #fde68a;background:#fffbeb;border-radius:10px;padding:12px}.app .ws-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:10px;margin:8px 0}.app .ws-imgrow{flex:1 1 100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.app .ws-imgstat.wait{color:#92400e;font-weight:600}.app .ws-imgstat.ok{color:#166534;font-weight:600}.app .ws-appr label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0}';document.head.appendChild(st);})();
+(function(){if(document.getElementById('ws-style'))return;var st=document.createElement('style');st.id='ws-style';st.textContent='.app .ws-steps{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.app .ws-steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff}.app .ws-steps li i{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#22c55e;color:#fff;font-style:normal;font-size:12px;line-height:20px;text-align:center}.app .ws-steps li.wait i{background:#f59e0b}.app .ws-steps li.off i{background:#94a3b8}.app .ws-chk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.app .ws-chk span{font-size:12px;border:1px solid #cbd5e1;border-radius:99px;padding:1px 10px;background:#fff}.app .ws-chk span.ok{border-color:#86efac;background:#f0fdf4;color:#166534}.app .ws-chk span.warn{border-color:#fde68a;background:#fffbeb;color:#92400e}.app textarea.ws-prompt{min-height:170px}.app .ws-draft textarea{min-height:240px}.app .ws-sec{border-top:1px solid #e2e8f0;margin-top:14px;padding-top:12px}.app .ws-sec h4{margin:0 0 6px;font-size:14px}.app .ws-zone{border:2px dashed #94a3b8;border-radius:10px;padding:16px;text-align:center;color:#475569;background:#f8fafc;cursor:pointer}.app .ws-zone:focus{outline:2px solid #3b82f6;border-color:#3b82f6;background:#eff6ff}.app .ws-img{display:block;max-width:100%;max-height:360px;border:1px solid #e2e8f0;border-radius:10px;margin-top:8px}.app .ws-appr{border:1px solid #fde68a;background:#fffbeb;border-radius:10px;padding:12px}.app .ws-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:10px;margin:8px 0}.app .ws-imgrow{flex:1 1 100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.app .ws-imgstat.wait{color:#92400e;font-weight:600}.app .ws-imgstat.ok{color:#166534;font-weight:600}.app .ws-appr label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0}';document.head.appendChild(st);})();
 function wsAllDrafts(){return (wsUI.run?wsUI.run.drafts:[]).concat(wsExtra);}
 function wsRefresh(){forceView=true;viewSig=null;render();}
 var WS_DIR=/(설명|추가|넣어|넣고|넣기|고쳐|바꿔|수정|없어|없네|없음|부족|쉽게|짧게|길게|자세히|간단히|해줘|해라$|하세요$|해$|하게|말고|써$|만들어|그냥|복붙|붙여|좀$|더$|줘$|주세요$)/;
-function wsMainText(p){return String(p||'').split('\n').filter(function(l){return !/^\s*주제\s*[:：]/.test(l);}).join(' ');}
+/* 프롬프트 구조: 첫 줄은 지시문, 그 아래 "[참고할 글]" 묶음은 고른 글의 제목·출처·내용이다. 글을 고르면 묶음이 자동으로 채워지고,
+ * 사용자가 묶음을 고치거나 지시문 아래에 글을 붙여 넣으면 그 내용으로 초안을 만든다(프롬프트 기반 자동화). */
+var WS_REF='[참고할 글]';
+function wsHead(p){p=String(p||'');var i=p.indexOf(WS_REF);return (i>=0?p.slice(0,i):p).trim();}
+function wsInstr(p){var h0=wsHead(p).split('\n');return h0[0]+(h0.slice(1).filter(function(l){return /^\s*주제\s*[:：]/.test(l);})[0]?'\n'+h0.slice(1).filter(function(l){return /^\s*주제\s*[:：]/.test(l);})[0]:'');}
+function wsRefBlock(s){
+ if(!s)return '';var r=glRead[s.id],ko=function(t){return (typeof glKoOf==='function'&&glKoOf(t))||t;},body='';
+ if(r&&r.article)body=ko(r.article.desc||(r.article.paras||[])[0]||'');else if(r&&r.text)body=ko(r.text);else if(r&&r.desc)body=ko(r.desc);else body=s.paraphrase||s.factOne||'';
+ return WS_REF+'\n제목: '+wsSelTitle(s)+'\n출처: '+s.platform+' '+(s.author||'')+' · '+s.url+'\n내용: '+(String(body).replace(/\s+/g,' ').trim()||'(아직 읽지 않음. 글 자동화를 누르면 원문을 읽습니다)');
+}
+/* 고른 글을 프롬프트에 반영한다. force가 아니면 사용자가 묶음을 고친 경우 덮어쓰지 않는다. */
+function wsSyncPrompt(force){
+ var p=String(wsUI.prompt||''),i=p.indexOf(WS_REF),cur=i>=0?p.slice(i).trim():'';
+ if(!force&&cur&&cur!==String(wsUI.refAuto||'').trim())return;
+ /* 지시문 아래에 직접 붙여 넣은 글이 있으면 고른 글 묶음을 자동으로 덧붙이지 않는다 */
+ if(!force&&!cur&&wsHead(p).split('\n').slice(1).filter(function(l){return !/^\s*주제\s*[:：]/.test(l);}).join('').trim().length>=40)return;
+ var s=glSelSeed(),blk=s?wsRefBlock(s):'';wsUI.prompt=(wsHead(p)||WS_DEFAULT)+(blk?'\n\n'+blk:'');wsUI.refAuto=blk;
+}
+/* 사용자가 프롬프트에 직접 적은 재료(고친 묶음, 또는 지시문 아래에 붙여 넣은 글) */
+function wsMaterial(p){
+ p=String(p||'');var i=p.indexOf(WS_REF),extra=wsHead(p).split('\n').slice(1).filter(function(l){return !/^\s*주제\s*[:：]/.test(l);}).join('\n').trim(),o={title:null,text:''};
+ if(i>=0){var blk=p.slice(i).trim();if(blk!==String(wsUI.refAuto||'').trim()){var mt=blk.match(/제목\s*[:：]\s*([^\n]+)/),mb=blk.match(/내용\s*[:：]\s*([\s\S]+)$/);o.title=mt?mt[1].trim():null;o.text=mb?mb[1].trim():'';}}
+ if(extra.length>=40){o.text=extra+(o.text?'\n'+o.text:'');o.own=true;}
+ return (o.text||o.title)?o:null;
+}
+function wsSeedFromPrompt(seed,mat){
+ var t=String(mat.text||'').replace(/[*#|]+/g,' ').replace(/\s+/g,' ').trim(),m=t.match(/^(.{8,90}?[.!?]|.{8,60}?[다요]\.?)\s/),first=m?m[1].trim():awCut(t,70),rest=t.slice(first.length).trim();
+ var o=Object.assign({},seed,{promptBased:true});
+ if(mat.title)o.hookTitle=awCut(mat.title,36);
+ /* 고른 글 없이 직접 붙여 넣은 글이면 제목·출처·수치를 고른 해외 글에서 가져오지 않는다 */
+ if(mat.own){o.hookTitle=awCut(first.replace(/[.!?]+$/,''),36);o.platform='프롬프트에 붙여 넣은 글';o.author='';o.metrics={};o.hn=null;o.id='prompt-'+wsHash(t);}
+ if(t){o.hookKo='“'+awCut(first,80)+'”';o.explain=awCut(rest||t,190);o.factOne=awCut(t,110);}
+ return o;
+}
+function wsMainText(p){return wsHead(p).split('\n')[0]||'';}
 function wsDirectives(p){return wsMainText(p).split(/\s+/).filter(function(x){return x&&WS_DIR.test(x)&&!/^(써줘|써|줘|써줘\.)$/.test(x);});}
 function wsNoLeak(w,id){var dirs=wsDirectives(wsUI.prompt),phrase=dirs.join(' '),p=String(wsUI.prompt||'').trim();var tl=String(w.title||'');if(dirs.some(function(x){return tl.indexOf(x)>=0;}))return false;if(phrase.length>=4&&w.body.indexOf(phrase)>=0)return false;if(p.length>8&&w.body.indexOf(p)>=0)return false;return true;}
 function wsTopic(p){
- var m=String(p||'').match(/주제\s*[:：]\s*([^\n]+)/);
+ p=wsInstr(p);var m=String(p||'').match(/주제\s*[:：]\s*([^\n]+)/);
  if(m){var e=glClean(m[1]);if(e)return e;}
  var t=String(p||'').replace(/[“”"'`]/g,' ');
  ['해외 인기글','인기글','해외','참조해서','참고해서','참조','참고','기반으로','관련된','관련','인기 끌만한','끌만한','인기','재미있는','재밌는','웃긴','스레드','Threads','threads','써 줘','써줘','작성해줘','만들어줘','올릴','주제로','주제는','주제','AI 교육','ai 교육','교육','같이','글을','글'].forEach(function(w){t=t.split(w).join(' ');});
@@ -2152,7 +2186,20 @@ function wsApplyCard(){
  kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn'+(wsUI.stale?'':' alt'),type:'button',on:{click:function(){wsUI.run=wsBuild(wsUI.prompt);wsUI.stale=false;wsUI.rebuilt=false;wsRefresh();}}},'1·2단계 결과로 초안 다시 만들기')]));
  return h('div',{class:'card',id:'ws-apply-card'},kids);
 }
-function wsCtx(){return {an:(typeof maAnalyze==='function')?maAnalyze(stPosts()):null,ga:(typeof gaAnalyze==='function')?gaAnalyze(glSeeds()):null,posts:stPosts()};}
+function wsCtx(){return {an:(typeof maAnalyze==='function')?maAnalyze(stPosts()):null,ga:(typeof gaAnalyze==='function')?gaAnalyze(glSeeds()):null,posts:stPosts(),fg:wsFollowCtx()};}
+/* 팔로워 성장 반영: 내 글의 방문·팔로우 관측이 있거나 후속 글 후보를 골랐을 때만 "다음에 얻을 것" 한 줄을 만든다. */
+function wsFollowCtx(){
+ if(typeof fgRows!=='function')return null;
+ var rows=[];try{rows=fgRows();}catch(e){rows=[];}
+ var best=rows.filter(function(r){return r.followsPer10k!=null;})[0],big=rows.filter(function(r){return r.views!=null&&r.followsPer10k!=null;}).sort(function(a,b){return b.views-a.views;})[0];
+ var p=(typeof fgUI!=='undefined'&&fgUI)?fgUI.pick:null;
+ if(!p&&!best)return null;
+ var LINES={'유입형':'다음 글에서는 이 상황을 바로 푸는 방법 한 가지를 다룹니다.','전문성형':'다음 글에서는 이걸 내 일에 적용하는 순서를 다룹니다.','연재형':'다음 편에서는 여기서 생기는 다음 질문을 다룹니다.'};
+ var line=LINES[p?p.type:'전문성형'];
+ var why=(best&&big&&best.postId!==big.postId)?'내 글 기록에서 조회가 가장 큰 글은 조회 1만 회당 팔로우가 '+fgPer10kText(big.followsPer10k)+'명, 가장 높은 글은 '+fgPer10kText(best.followsPer10k)+'명이었습니다. 조회만으로는 팔로우가 늘지 않아, 이 계정을 다시 볼 이유를 한 줄 넣습니다(효과는 가설이며 다음 글을 실제로 올려야 합니다)':'팔로워 성장 기준으로 이 계정을 다시 볼 이유를 한 줄 넣습니다(효과는 가설이며 다음 글을 실제로 올려야 합니다)';
+ if(p)why='팔로워 성장에서 고른 '+p.type+' 후보를 반영했습니다. '+why;
+ return {line:line,why:why,type:p?p.type:null};
+}
 function wsChangeSummary(run){var s1=0,s2=0,drops=0;run.drafts.forEach(function(d){(d.changes||[]).forEach(function(c){if(c.src==='1단계')s1++;else s2++;});drops+=(d.dropped||[]).length;});return (s1+s2)?'초안 '+run.drafts.length+'개에 1단계 결과 '+s1+'건, 2단계 결과 '+s2+'건을 반영해 문장을 바꿨습니다. 각 카드의 "1·2단계로 바뀐 점"에서 무엇이 왜 바뀌었는지 보고, 변화 전 초안으로 되돌릴 수 있습니다.'+(drops?' (500자를 넘어 빼낸 변화 '+drops+'건)':''):'바꿀 근거가 없어 1·2단계 결과로 바뀐 문장이 없습니다. 2단계에서 "내 글 확인 실행"을 눌러 분석을 쌓으면 바뀝니다.';}
 function wsChangeBox(d,ta,upd){
  if(!d.changes)return null;
@@ -2164,7 +2211,7 @@ function wsChangeBox(d,ta,upd){
  return h('div',{class:'st-basis'},kids);
 }
 function wsDraft(topic,a){
- var seed=glSeedFor(topic,a.id),w=glWriteAdaptive(a.id,topic,seed,wsCtx()),c=glComment(seed),code=glCode(seed),pr=glPrompt(a.id,topic,seed,w.body),n=[...w.body].length,sv=(seed.verification||{}).status||'',nc=[...c].length,nk=[...code].length;
+ var seed=glSeedFor(topic,a.id),__mat=wsMaterial(wsUI.prompt);if(__mat&&seed)seed=wsSeedFromPrompt(seed,__mat);var w=glWriteAdaptive(a.id,topic,seed,wsCtx());var __ai=(wsUI.ai&&wsUI.ai.key===wsAIKey())?wsUI.ai:null;if(__ai){w.ruleBody=w.body;w.title=__ai.title;w.body=__ai.title+'\n\n'+__ai.body;}var c=glComment(seed),code=glCode(seed),pr=glPrompt(a.id,topic,seed,w.body),n=[...w.body].length,sv=(seed.verification||{}).status||'',nc=[...c].length,nk=[...code].length;
  return {angle:a,seed:seed,title:w.title,body:w.body,adaptBody:w.body,changes:w.changes,baseBody:w.base.body,dropped:w.dropped,comment:c,code:code,prompt:pr,img:null,approval:null,ui:{},checks:[
   {ok:n<=500,t:'본문 '+n+'/500자'},
   {ok:true,t:'1·2단계 반영 '+w.changes.length+'건'+(w.changes.length?': '+w.changes.map(function(x){return x.src;}).filter(function(v,i,s){return s.indexOf(v)===i;}).join('·'):' (바꿀 근거 없음)')},
@@ -2173,17 +2220,151 @@ function wsDraft(topic,a){
   {ok:!!code&&nk<=500,t:'실습 코드 댓글 '+nk+'/500자'},
   {ok:!!pr&&pr.indexOf(w.title.replace(/ \(by 메타\)$/,''))>=0&&pr.indexOf(glKey(w.body))>=0,t:'그림 요청문에 글 내용 포함'},
   {ok:/쉽게 말하면\n\S/.test(w.body)&&/해보기\n\S/.test(w.body),t:'글 설명(쉽게 말하면·해보기) 포함'},
-  {ok:wsNoLeak(w,a.id),t:'프롬프트 지시문이 글에 그대로 들어가지 않음'},
+  {ok:wsNoLeak(w,a.id),t:'프롬프트 지시문이 글에 그대로 들어가지 않음'}].concat(__ai?[{ok:true,warn:true,t:'AI가 프롬프트로 쓴 글('+__ai.model+'). 사실과 숫자는 원글과 대조해 직접 확인'}]:[]).concat(seed.promptBased?[{ok:true,warn:true,t:'프롬프트에 적은 내용으로 글을 만듦(앱이 사실 여부를 확인하지 않음)'}]:[]).concat(wsFollowerChecks(w,c)).concat([
   (function(){var dup=stTitleDup(w.title);return {ok:!dup,warn:!!dup,t:dup?'내 기존 글과 제목이 겹침: '+dup.title:'내 기존 글과 제목 겹침 없음 (2단계 기록 '+stPosts().length+'건과 비교)'};})(),
   {ok:glRank(seed)===1,warn:glRank(seed)!==1,t:'근거 확인 상태: '+(sv||'없음')+(glRank(seed)===1?'':' (사실로 단정하지 말 것)')},
-  {ok:glSelSeed()?true:glScore(seed,topic)>0,warn:glSelSeed()?false:glScore(seed,topic)===0,t:glSelSeed()?'직접 고른 근거 글 사용':glScore(seed,topic)>0?'주제와 맞는 근거 글':'주제와 직접 맞는 글 없음, 확인된 글로 대체'}]};
+  {ok:glSelSeed()?true:glScore(seed,topic)>0,warn:glSelSeed()?false:glScore(seed,topic)===0,t:glSelSeed()?'직접 고른 근거 글 사용':glScore(seed,topic)>0?'주제와 맞는 근거 글':'주제와 직접 맞는 글 없음, 확인된 글로 대체'}])};
+}
+/* 팔로워 성장 기준 검수: 제작 메모 유출은 막고, 팔로우 요청 반복과 "다음에 얻을 것" 누락은 권고로 알린다. */
+function wsFollowerChecks(w,comment){
+ if(typeof fgDraftChecks!=='function')return [];
+ var out=fgDraftChecks(w.title,w.body,comment).filter(function(x){return ['memo','beg','value','practice'].indexOf(x.key)>=0;}).map(function(x){return {ok:x.ok,warn:!!x.warn,t:x.t};});
+ var p=(typeof fgUI!=='undefined'&&fgUI)?fgUI.pick:null;
+ if(p)out.push({ok:true,t:'팔로워 성장 후보 반영('+p.type+'): 팔로우할 이유는 "'+p.followReason.slice(0,60)+'", 독자가 할 행동은 "'+p.nextAction+'"'});
+ return out;
 }
 function wsBuild(p){var __sig=wsSig();var topic=wsTopic(p),drafts=GL_ANGLES.filter(function(a){return a.id==='joke';}).map(function(a){return wsDraft(topic,a);});var sel=glSelSeed();
  var man=(typeof maAnalyze==='function')?maAnalyze(stPosts()):null;
  if(man&&man.ok){drafts.sort(function(a,b){return (b.angle.id===man.angle?1:0)-(a.angle.id===man.angle?1:0);});var rd=drafts.filter(function(d){return d.angle.id===man.angle;})[0];if(rd)rd.checks.push({ok:true,t:'내 인기 글 분석 반영: 이 방향을 먼저 권합니다 ('+man.angleWhy+')'});}return {at:new Date().toISOString(),topic:topic,prompt:p,seedId:sel?sel.id:null,seedTitle:sel?sel.hookTitle:null,drafts:drafts,queue:{state:'default'},sig:__sig};}
-function wsReadSel(){var sel=glSelSeed();if(!sel||!sel.auto||pub())return;var id=sel.id,tt=sel.sourceTitle||sel.hookTitle;var redo=function(){if(glSel===id){wsUI.run=wsBuild(wsUI.prompt);wsUI.msg='원문을 읽고 한국어로 옮겨 초안을 다시 만들었습니다(기계 번역).';wsRefresh();}};
+function wsReadSel(done){var sel=glSelSeed();if(!sel||!sel.auto||pub()){if(done)done();return;}var id=sel.id,tt=sel.sourceTitle||sel.hookTitle,__once=false;var fin=function(){if(!__once){__once=true;if(done)done();}};setTimeout(fin,20000);var redo=function(){fin();if(glSel===id){wsSyncPrompt(false);wsUI.run=wsBuild(wsUI.prompt);wsUI.msg='원문을 읽고 한국어로 옮겨 초안을 다시 만들었습니다(기계 번역).';wsRefresh();}};
  if(glRead[id]){glTrKick(glReadStrings(glRead[id]).concat([tt]),redo,true);return;}
- jobStart('read',{seedIds:[id]},function(job){var d=job&&job.result&&job.result.data;if(d&&d[id]&&d[id].ok){glRead[id]=d[id];glTrKick(glReadStrings(d[id]).concat([tt]),redo,true);}wsRefresh();});}
+ jobStart('read',{seedIds:[id]},function(job){var d=job&&job.result&&job.result.data;if(d&&d[id]&&d[id].ok){glRead[id]=d[id];wsSyncPrompt(false);glTrKick(glReadStrings(d[id]).concat([tt]),redo,true);}else if(d&&d[id])wsUI.msg='원문을 읽지 못했습니다: '+(d[id].note||'알 수 없는 이유')+'. 제목과 반응 수치만으로 만든 초안입니다.';if(!(d&&d[id]&&d[id].ok))fin();wsRefresh();});wsRefresh();}
+/* 고른 글의 한국어 제목, 원문 읽기 상태, AI에 붙여 넣을 전체 프롬프트 */
+function wsSelTitle(s){if(!s)return '자동 선택';var src=s.sourceTitle||s.hookTitle,ko=(typeof glKoOf==='function')?glKoOf(src):null;return String(ko||s.hookTitle||src||'');}
+function wsReadBusy(){try{var b=jb('read');return !!(b.busy||(b.job&&b.job.status==='running'));}catch(e){return false;}}
+function wsReadNote(){
+ var s=glSelSeed();if(!s)return '';
+ if(!s.auto)return '이 글은 설명, 실습, GitHub가 준비된 글감이라 원문을 다시 읽지 않습니다.';
+ if(wsReadBusy())return '원문을 읽는 중입니다.';
+ var r=glRead[s.id];if(!r)return '원문은 아직 읽지 않았습니다. "프롬프트로 글 자동화"를 누르면 읽습니다.';
+ if(r.article)return '원문 기사 '+r.article.paras.length+'문단을 읽어 초안에 넣었습니다(전체 '+r.article.total+'문단 중 앞부분, 기계 번역).';
+ if(r.kind==='tg')return 'Telegram 글 앞부분을 읽어 초안에 넣었습니다(기계 번역). 글쓴이의 주장이며 출처는 확인하지 않았습니다.';
+ if(r.kind==='gh')return 'GitHub 저장소 설명을 읽어 초안에 넣었습니다(README는 읽지 않음).';
+ if(r.kind==='dv')return 'dev.to 글의 설명과 앞부분을 읽어 초안에 넣었습니다(기계 번역).';
+ return '원문 기사는 읽지 못했습니다'+(r.articleNote?'('+r.articleNote+')':'')+'.'+(r.kind==='hn'?' 해외 커뮤니티 댓글만 읽어 넣었습니다.':'');
+}
+function wsFullPrompt(){
+ var s=glSelSeed(),r=s?glRead[s.id]:null,L=[wsHead(wsUI.prompt)||WS_DEFAULT,''],__m=wsMaterial(wsUI.prompt);if(__m&&__m.text&&String(wsUI.prompt).indexOf(WS_REF)>=0){L.push('[사용자가 프롬프트에 적은 내용]');L.push((__m.title?'제목: '+__m.title+'\n':'')+__m.text);L.push('');}
+ if(s){L.push('[고른 해외 글]');L.push('제목: '+(s.sourceTitle||s.hookTitle));L.push('주소: '+s.url);
+  if(r&&r.article){L.push('원문 기사: '+r.article.url);if(r.article.desc)L.push('요약: '+r.article.desc);r.article.paras.forEach(function(p,i){L.push('본문 '+(i+1)+': '+p);});}
+  else if(s.paraphrase)L.push('내용: '+s.paraphrase);
+  ((r&&r.quotes)||[]).forEach(function(q){L.push('해외 커뮤니티 댓글(개인 의견): '+q.t);});
+  if(s.github&&s.github.url)L.push('GitHub: '+s.github.url+' ('+(s.github.relation||'')+')');
+  L.push('');}
+ try{if(typeof fgWritingPrompt==='function'){L.push('[글쓰기 기준]');L.push(fgWritingPrompt(fgCtx()));}}catch(e){}
+ return L.join('\n');
+}
+/* 다른 글을 고르면 이전 초안을 치운다(직접 고친 글이나 그림, 승인 요청이 있으면 남긴다). 새 초안은 버튼을 눌러야 만든다. */
+function wsClearRun(){var r=wsUI.run;if(!r)return;var touched=r.drafts.some(function(d){return d.img||d.approval||(d.adaptBody!=null&&d.body!==d.adaptBody);});if(!touched){wsUI.run=null;wsUI.msg='';}}
+/* ---------- AI 글쓰기: 버튼을 누르면 프롬프트와 참고할 글을 글쓰기 AI에 보내 새 글을 받는다 ----------
+ * 보내는 것: 사용자가 적은 프롬프트, 고른 글의 제목·출처·읽은 내용, 글쓰기 규칙, 운영 방침. 계정 이름과 내 성과 수치는 보내지 않는다. */
+/* 1·2·3번에서 조사한 것을 한데 모은다(글쓰기 AI에 함께 보낸다). 계정 이름은 넣지 않는다.
+ * 1 해외 인기글의 공통점과 상위 글, 2 내 글 중 반응·팔로우가 좋았던 글과 특징, 3 팔로워 목표·결론·할 일·운영 방침, 메뉴별 프롬프트와 최근 분석 글 요약. */
+function wsResearch(){
+ var L=[],cut=function(t,n){return awCut(String(t||'').replace(/\s+/g,' ').trim(),n);};
+ try{var ga=gaAnalyze(glSeeds());L.push('[1 해외 인기글 조사]');
+  if(ga&&ga.ok){L.push('해외 글 '+ga.n+'건 중 반응 상위 '+ga.k+'건: '+ga.top.slice(0,4).map(function(x){return '"'+cut(x.title,40)+'"('+x.platform+')';}).join(', '));(ga.takeaways||[]).slice(0,3).forEach(function(t){L.push('- '+cut(t,160));});}
+  else L.push('- '+cut((ga&&ga.reason)||'분석할 글이 부족함',120));
+  var pr=(typeof plRun==='function')?plRun():null,rs=pr&&pr.recommended?glSeeds().filter(function(x){return x.id===pr.recommended;})[0]:null;if(rs)L.push('- 앱이 추천한 글감 1순위: "'+cut(wsSelTitle(rs),50)+'"');}catch(e){}
+ try{var an=maAnalyze(stPosts());L.push('');L.push('[2 내 글 반응 분석]');
+  if(an&&an.ok){L.push('내 글 '+an.n+'건 중 조회 상위: '+an.top.slice(0,4).map(function(x){return '"'+cut(x.title,30)+'"';}).join(', '));(an.takeaways||[]).slice(0,3).forEach(function(t){L.push('- '+cut(t,160));});if(an.angleWhy)L.push('- '+cut(an.angleWhy,160));}
+  var rows=(typeof fgRows==='function')?fgRows():[],byF=rows.filter(function(r){return r.followsPer10k!=null;});
+  if(byF.length){L.push('팔로우로 잘 이어진 글(조회 1만 회당 팔로우 높은 순): '+byF.slice(0,3).map(function(r){return '"'+cut(r.title,30)+'" '+fgPer10kText(r.followsPer10k)+'명';}).join(', '));
+   var big=byF.slice().sort(function(a,b){return (b.views||0)-(a.views||0);})[0];if(big)L.push('조회가 가장 큰 글 "'+cut(big.title,30)+'"은 조회 1만 회당 팔로우 '+fgPer10kText(big.followsPer10k)+'명. 조회가 크다고 팔로우가 느는 것은 아니었음(상관, 인과 아님).');}}catch(e){}
+ try{var ctx=fgCtx();L.push('');L.push('[3 팔로워 늘리기 분석]');L.push('결론: '+cut(ctx.conclusion.conclusion,300));
+  (ctx.conclusion.implications||[]).slice(0,4).forEach(function(x){L.push('- 할 일: '+cut(x.action,150));});
+  if(ctx.pick)L.push('고른 후속 글 방향('+ctx.pick.type+'): 팔로우할 이유 "'+cut(ctx.pick.followReason,100)+'", 독자가 할 행동 "'+cut(ctx.pick.nextAction,80)+'"');
+  var ds=(ctx.directives||[]).map(function(d){return typeof d==='string'?d:d.text;});if(ds.length){L.push('운영 방침:');ds.forEach(function(d){L.push('- '+cut(d,170));});}
+  var mp=ctx.menuPrompts||{};[1,2,3,5].forEach(function(m){if(mp[m]&&mp[m].text)L.push('메뉴 '+m+'에 저장한 프롬프트: '+cut(mp[m].text,200));});
+  var reps=((fgUI.store&&fgUI.store.reports)||[]).slice().sort(function(a,b){return Date.parse(b.savedAt)-Date.parse(a.savedAt);}).slice(0,3);
+  if(reps.length){L.push('');L.push('[분석 게시판 최근 글]');reps.forEach(function(r){L.push('- '+cut(r.title,70)+': '+cut(r.body.replace(/#+/g,' '),380));});}}catch(e){}
+ return L.join('\n');
+}
+function wsAIKey(){var s=glSelSeed();return (s?s.id:'-')+'|'+wsHash(wsHead(wsUI.prompt));}
+function wsAIPrompt(){
+ var s=glSelSeed(),r=s?glRead[s.id]:null,mat=wsMaterial(wsUI.prompt),ko=function(t){return (typeof glKoOf==='function'&&glKoOf(t))||t;},L=[];
+ L.push('너는 한국어 Threads 글을 쓰는 작가다. 아래 [지시]와 [참고할 글]만 근거로 Threads 글 1개를 새로 쓴다.');
+ L.push('');L.push('[지시]');L.push(wsHead(wsUI.prompt).split('\n').filter(function(l,i){return i===0||/^\s*주제\s*[:：]/.test(l);}).join('\n')||WS_DEFAULT);
+ L.push('');L.push('[참고할 글]');
+ if(mat&&mat.text){if(mat.title)L.push('제목: '+mat.title);L.push('내용: '+String(mat.text).slice(0,3000));}
+ if(s&&!(mat&&mat.own)){L.push('제목: '+(s.sourceTitle||s.hookTitle)+(wsSelTitle(s)!==(s.sourceTitle||s.hookTitle)?' (한국어: '+wsSelTitle(s)+')':''));L.push('출처: '+s.platform+' '+(s.author||''));
+  if(r&&r.article){if(r.article.desc)L.push('요약: '+r.article.desc);(r.article.paras||[]).slice(0,4).forEach(function(p,i){L.push('본문 '+(i+1)+': '+p);});}
+  else if(r&&r.text)L.push('내용: '+r.text);else if(r&&r.desc)L.push('내용: '+r.desc);
+  if(s.paraphrase)L.push('정리: '+s.paraphrase);if(s.factOne)L.push('확인된 사실: '+s.factOne);(s.factLines||[]).slice(0,3).forEach(function(x){L.push('- '+x);});
+  ((r&&r.quotes)||[]).slice(0,2).forEach(function(q){L.push('해외 커뮤니티 댓글(개인 의견): '+q.t);});
+  if(s.practiceShort&&!s.auto)L.push('준비된 실습: '+s.practiceShort);}
+ var __rs=wsResearch();if(__rs){L.push('');L.push('[조사 결과: 1·2·3번에서 가져온 것. 글에 숫자나 문장을 그대로 옮기지 말고 주제 선택, 글투, 구성에 반영한다]');L.push(__rs);}
+ L.push('');L.push('[형식]');
+ L.push('- JSON 한 개만 출력한다. 다른 말은 쓰지 않는다: {"title":"...","body":"..."}');
+ L.push('- title: 34자 이내. 끝에 (by 메타)를 붙이지 않는다(앱이 붙인다).');
+ L.push('- body: 380자 이내, 줄바꿈은 \\n. 순서: 첫 두세 줄은 장면·대화·반전(유머), 빈 줄, "쉽게 말하면" 한 줄 뒤에 참고할 글의 내용을 쉬운 말로 푼 설명 한 단락, 빈 줄, "해보기" 한 줄 뒤에 독자가 1분 안에 할 수 있는 행동 하나와 "…하면 완료" 기준, 빈 줄, 마지막 줄은 다음 글에서 얻을 구체적인 것 한 줄.');
+ L.push('');L.push('[규칙]');
+ ['참고할 글에 없는 숫자, 사실, 인용, 링크를 만들지 않는다. 참고할 글의 내용은 한 사례나 주장으로 쓰고 일반 사실로 단정하지 않는다.','링크, GitHub 주소, 코드는 본문에 넣지 않는다(댓글에 따로 들어간다).','"팔로우하세요" 같은 요청, 강의 판매·가격·할인 언급을 넣지 않는다.','지시문이나 제작 메모("바이럴", "인기 끌만한" 등)를 글에 그대로 쓰지 않는다.','창작한 상황극을 실제 사건처럼 쓰지 않는다. 이모지는 쓰지 않는다.','가장 중요한 것은 재미다. 읽다가 피식 웃게 되는 구체적인 상황, 반전, 말맛으로 쓰고 설명문처럼 쓰지 않는다. 자연스러운 한국어 구어체로 쓴다.','내 계정의 조회, 팔로워 같은 성과 숫자와 목표는 글에 쓰지 않는다.'].forEach(function(x,i){L.push((i+1)+') '+x);});
+ return L.join('\n').slice(0,11500);
+}
+function wsAIParse(text){
+ var m=String(text||'').match(/\{[\s\S]*\}/);if(!m)return null;var j=null;try{j=JSON.parse(m[0]);}catch(e){return null;}
+ if(!j||typeof j.title!=='string'||typeof j.body!=='string')return null;
+ var title=j.title.replace(/\s*\(by 메타\)\s*$/,'').replace(/\s+/g,' ').trim(),body=j.body.replace(/\r\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ if(title.length<2||body.length<40)return null;
+ title=awCut(title,40)+' (by 메타)';var room=500-[...title].length-2;if([...body].length>room)body=awCut(body,room);
+ return {title:title,body:body};
+}
+function wsAIWrite(){
+ if(pub())return;var key=wsAIKey();wsUI.aiState={s:'writing',key:key,at:Date.now()};wsRefresh();
+ fetch('/api/write',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:wsAIPrompt()})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(j){
+  if(wsAIKey()!==key){wsUI.aiState=null;wsRefresh();return;}
+  var w=wsAIParse(j.text);if(!w)throw new Error('AI가 보낸 글의 형식을 읽지 못했습니다');
+  wsUI.ai={key:key,title:w.title,body:w.body,model:j.model,usage:j.usage||null,at:new Date().toISOString()};wsUI.aiState={s:'done',key:key};
+  var keepQ=wsUI.run&&wsUI.run.queue;wsUI.run=wsBuild(wsUI.prompt);wsUI.run.queue=keepQ&&keepQ.state!=='default'?keepQ:{state:'ready'};wsRefresh();
+ }).catch(function(e){wsUI.aiState={s:'failed',key:key,err:String(e.message||e)};wsRefresh();});
+}
+function wsAINote(){
+ var a=wsUI.aiState;if(!a)return null;
+ if(a.s==='writing')return h('p',{class:'small',role:'status',style:'font-weight:700;color:#1d4ed8'},'AI가 프롬프트로 글을 쓰는 중입니다(보통 10~40초). 그동안 아래에는 규칙으로 조립한 임시 초안이 보입니다.');
+ if(a.s==='done'&&wsUI.ai)return h('p',{class:'small ok',role:'status'},'AI가 프롬프트로 쓴 글이 아래에 들어갔습니다(모델 '+wsUI.ai.model+(wsUI.ai.usage&&wsUI.ai.usage.prompt_tokens!=null?', 입력 '+wsUI.ai.usage.prompt_tokens+'·출력 '+wsUI.ai.usage.completion_tokens+' 토큰':'')+'). 다시 누르면 새로 씁니다.');
+ if(a.s==='failed')return h('p',{class:'err',role:'alert'},'AI 글쓰기에 실패했습니다: '+a.err+'. 아래는 규칙으로 조립한 초안입니다. 자동으로 다시 보내지 않으니 버튼을 다시 눌러 주세요.');
+ return null;
+}
+function wsMake(){wsUI.pickStarted=(glSelSeed()||{}).hookTitle||null;wsUI.ai=null;wsStart();wsReadSel(function(){wsAIWrite();});setTimeout(function(){var d=document.querySelector('.ws-draft');if(d&&d.scrollIntoView)d.scrollIntoView({block:'start',behavior:'smooth'});},150);}
+function wsMakeCard(ta){
+ var sel=glSelSeed(),list=glPickList(),pick=h('select',{id:'ws-pick','aria-label':'글감으로 쓸 해외 글',style:'width:100%;max-width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px'});
+ list.forEach(function(s){var pop=(s.hn?glPopText(s):((s.metrics||{}).views!=null?'조회 '+glNum(s.metrics.views):'')),t=Array.from(wsSelTitle(s));var o=h('option',{value:s.id},(t.length>56?t.slice(0,55).join('')+'…':t.join(''))+' · '+s.platform+(pop?' · '+pop:'')+(s.auto?'':' · 준비됨'));if(sel&&sel.id===s.id)o.selected=true;pick.appendChild(o);});
+ pick.addEventListener('change',function(){glAutoPick=false;glSel=pick.value;wsUI.pickStarted=null;wsUI.prompt=ta.value;wsSyncPrompt(true);wsClearRun();wsUI.aiState=null;wsRefresh();});
+ var u=sel?safeUrl(sel.url):null,note=h('span',{class:'small',style:'margin-left:8px'});
+ var an=(typeof maAnalyze==='function')?maAnalyze(stPosts()):null,fc=wsFollowCtx(),cut=function(t,n){var a=Array.from(String(t||''));return a.length>n?a.slice(0,n-1).join('')+'…':a.join('');};
+ var CH=[['AI 교육 기본',''],['AI 과외선생','AI 과외선생'],['파이썬 공부','파이썬 공부'],['영어 연습문제','영어 연습문제'],['대학 AI 규정','대학 AI 규정'],['숙제 대신 시키는 AI','숙제 대신 시키는 AI']];
+ var chips=h('div',{class:'gl-row','aria-label':'예시 프롬프트'},CH.map(function(c){var txt=c[1]?WS_DEFAULT+'\n주제: '+c[1]:WS_DEFAULT;return h('button',{class:'gl-chip',type:'button',on:{click:function(){ta.value=txt;wsUI.prompt=txt;ta.focus();}}},c[0]);}));
+ var cb=h('input',{type:'checkbox',id:'ws-auto-img'});cb.checked=wsUI.autoImage!==false;cb.addEventListener('change',function(){wsUI.autoImage=cb.checked;});
+ var busy=wsReadBusy();
+ return h('div',{class:'card',id:'ws-start','data-keep':'1',style:'border:2px solid #2563eb'},[
+  h('h2',null,'글 만들기'),
+  h('label',{class:'small',for:'ws-pick',style:'display:block'},h('b',null,'① 해외 글 고르기 (최근 조사한 순서, '+list.length+'건). 고르면 아래 프롬프트에 제목·출처·내용이 들어갑니다')),pick,
+  h('div',{class:'gl-row'},[h('button',{class:'btn alt',type:'button',on:{click:function(){var pr=(typeof plRun==='function')?plRun():null;if(pr&&pr.recommended){glAutoPick=false;glSel=pr.recommended;wsUI.pickStarted=null;wsUI.prompt=ta.value;wsSyncPrompt(true);wsClearRun();wsUI.aiState=null;wsRefresh();}}}},'추천 글 고르기'),u?h('a',{class:'btn alt',href:u,target:'_blank',rel:'noopener noreferrer'},'원글 열기'):null]),
+  h('label',{class:'small',for:'ws-prompt',style:'display:block;margin-top:10px'},h('b',null,'② 프롬프트 (고른 글이 자동으로 들어갑니다. 내용을 고치거나 다른 글을 붙여 넣으면 그 내용으로 글을 만듭니다)')),ta,
+  h('details',null,[h('summary',{class:'small',style:'cursor:pointer'},'예시 프롬프트'),chips]),
+  h('div',{class:'gl-row',style:'margin-top:12px'},[(function(){var b=h('button',{class:'btn',type:'button',style:'font-size:15px;padding:10px 18px',on:{click:function(){wsUI.prompt=ta.value;wsMake();}}},busy?'원문 읽는 중…':'③ 프롬프트로 글 자동화 (Ctrl+Enter)');return b;})(),
+   h('button',{class:'btn alt',type:'button',on:{click:function(){wsUI.prompt=ta.value;var t=wsFullPrompt();try{navigator.clipboard.writeText(t).then(function(){note.textContent='복사했습니다('+Array.from(t).length+'자). ChatGPT나 Claude에 붙여 넣으면 AI가 글을 씁니다.';},function(){note.textContent='자동 복사가 막혔습니다.';});}catch(e){note.textContent='자동 복사가 막혔습니다.';}}}},'AI에 붙여 넣을 프롬프트 복사'),note]),
+  h('label',{class:'small',for:'ws-auto-img'},[cb,' 글을 만들 때 그림 요청도 시작 (ChatGPT가 새 탭으로 열립니다)']),
+  wsAINote(),
+  wsUI.msg?(/못|없|입력하세요/.test(wsUI.msg)?h('p',{class:'err',role:'alert'},wsUI.msg):h('p',{class:'small ok'},wsUI.msg)):null,
+  h('p',{class:'small',role:'status',style:'margin-top:8px'},[h('b',null,'원문 읽기: '),wsReadNote()]),
+  h('div',{class:'st-basis'},[h('b',null,'이 글에 반영되는 것 (글 자동화를 누르면 1·2·3번 조사 결과 '+Array.from(wsResearch()).length+'자가 AI에 함께 전달됩니다)'),h('ul',{class:'pl-sig'},[
+   h('li',null,[h('b',null,'1 해외 인기글 조사: '),sel?'"'+cut(wsSelTitle(sel),50)+'"'+(sel.hn?' ('+glPopText(sel)+')':''):'글감 없음']),
+   h('li',null,[h('b',null,'2 내 글 반응 분석: '),an&&an.ok?cut((an.takeaways||[])[0]||an.angleWhy||'뚜렷한 특징 없음',110):cut((an&&an.reason)||'분석 전',110)]),
+   h('li',null,[h('b',null,'3 팔로워 늘리기 분석: '),fc?'끝에 넣는 한 줄 "'+fc.line+'"':'관측값이 없어 반영할 것이 없습니다'])])])
+ ]);
+}
 function wsStart(){
  var p=String(wsUI.prompt||'').trim();
  if(!p){wsUI.msg='프롬프트를 입력하세요.';wsRefresh();return;}
@@ -2195,7 +2376,7 @@ function wsSeedIds(run){var o=[];(run||{drafts:[]}).drafts.forEach(function(d){i
 function wsVerify(run){jobStart('verify',{seedIds:wsSeedIds(run)},wsVerifyDone);}
 function wsVerifyDone(job){wsUI.verify=(job&&job.result&&job.result.data)||null;wsUI.verifyAt=new Date().toISOString();wsRefresh();}
 function wsVerChip(d){
- if(d.kind)return h('div',{class:'ws-chk'},[h('span',{class:'ok'},'수치는 앱 화면의 관측값 · GitHub '+d.seed.github.name+' 존재는 2026-11-14 GitHub API로 확인')]);
+ if(d.kind)return h('div',{class:'ws-chk'},[h('span',{class:'ok'},'수치는 앱 화면의 관측값 · GitHub '+d.seed.github.name+' 존재는 '+(d.ghOn||'2026-11-14')+' GitHub API로 확인')]);
  var v=wsUI.verify,g=d.seed.github,cls='',t;
  if(!v)t='근거 확인 전 · 프롬프트를 보내면 자동으로 확인합니다 (위 "근거 실시간 확인" 패널)';
  else{var r=g&&v.repos[g.name],src=v.sources[d.seed.id];var x=r?(r.ok?'GitHub '+g.name+' ★'+glNum(r.stars)+' 확인':'GitHub '+g.name+' 확인 실패: '+r.note):'GitHub 정보 없음',y=src?(src.ok?'원글 주소 응답 확인':'원글 확인 실패: '+src.note):'원글 미확인';cls=(r&&r.ok&&src&&src.ok)?'ok':'warn';t=(cls==='ok'?'✓ ':'! ')+x+' · '+y+(wsUI.verifyAt?' ('+dt(wsUI.verifyAt)+')':'');}
@@ -2205,6 +2386,8 @@ function wsQueueAI(){
  var run=wsUI.run;if(!run||pub())return;run.queue={state:'sending'};wsRefresh();
  var p=run.prompt,drafts=run.drafts,topic=run.topic;
  var text='[글쓰기 요청]\n원본 프롬프트: '+p+'\n추출 주제: '+topic+'\n선택한 근거 글: '+(run.seedId?run.seedId+' ('+run.seedTitle+')':'자동 선택')+'\n글쓰기 지시문(글에 그대로 쓰지 말고 반영): '+(wsDirectives(p).join(' ')||'없음')+'\n\n[앱이 만든 규칙 기반 초안: '+drafts[0].angle.label+']\n'+drafts[0].body+'\n\n[그림 요청문]\n'+drafts[0].prompt;
+ /* 팔로워 성장 기준을 AI 다듬기 요청에 넣는다. 지시함 글자 수 제한(4,900자) 안에 들어가도록 앞쪽에 둔다. */
+ try{if(typeof fgStepText==='function'){var fb=fgStepText(3);if(fb)text=text.replace('\n\n[앱이 만든 규칙 기반 초안','\n\n'+fb+'\n\n[앱이 만든 규칙 기반 초안');}}catch(e){}
  fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text.slice(0,4900)})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(j){run.queue={state:'queued',id:j.id};wsRefresh();wsLoadQueue();}).catch(function(e){run.queue={state:'failed',err:e.message};wsRefresh();});
 }
 /* ---------- 그림: 붙여넣기, 복사, 다운로드 ---------- */
@@ -2344,21 +2527,20 @@ function wsSteps(run){
 }
 function vWritingPlus(){
  var root=vWriting();
- var h1=root.querySelector('h1');if(h1)h1.textContent='3단계 · 스레드 글 자동화';var sub=root.querySelector('.sub');if(sub)sub.textContent='1단계 해외 글과 2단계 내 글 기록을 근거로 글, 댓글, 그림, 승인까지 만듭니다. 게시는 항상 승인 후에만 됩니다.';
- if(!wsUI.booted){wsUI.booted=true;if(glSeeds().length&&!wsUI.run)wsUI.run=wsBuild(wsUI.prompt);}
+ var h1=root.querySelector('h1');if(h1)h1.textContent='4. 스레드 자동화';var sub=root.querySelector('.sub');if(sub)sub.textContent='1 해외 글, 2 내 글 반응, 3 팔로워 분석의 결과로 글, 댓글, 그림 요청을 만듭니다. 게시는 항상 승인 후에만 됩니다.';
+ if(!wsUI.booted){wsUI.booted=true;if(glSeeds().length&&wsUI.prompt===WS_DEFAULT)wsSyncPrompt(true);}
  wsUI.rebuilt=false;wsUI.stale=false;
  if(wsUI.run&&wsUI.run.sig&&wsUI.run.sig!==wsSig()){var touched=wsUI.run.drafts.some(function(d){return d.img||d.approval||(d.adaptBody!=null&&d.body!==d.adaptBody);});if(!touched){wsUI.run=wsBuild(wsUI.prompt);wsUI.rebuilt=true;}else wsUI.stale=true;}
- if(wsUI.autostart){wsUI.autostart=false;setTimeout(function(){wsStart();},0);}
+ if(wsUI.autostart){wsUI.autostart=false;setTimeout(function(){wsStart();wsReadSel();},0);}
  var ta=h('textarea',{class:'ws-prompt',id:'ws-prompt','aria-label':'글쓰기 프롬프트',placeholder:'예: 해외 인기글 참고해서 AI 교육 글 써줘. 주제: 숙제 대신 시키는 AI'});ta.value=wsUI.prompt;ta.addEventListener('input',function(){wsUI.prompt=ta.value;});
- ta.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();wsUI.prompt=ta.value;wsStart();}});
- var CH=[['AI 교육 기본',''],['AI 과외선생','AI 과외선생'],['파이썬 공부','파이썬 공부'],['영어 연습문제','영어 연습문제'],['대학 AI 규정','대학 AI 규정'],['숙제 대신 시키는 AI','숙제 대신 시키는 AI']];
- var chips=h('div',{class:'gl-row','aria-label':'예시 프롬프트'},CH.map(function(c){var txt=c[1]?'해외 인기글 참조해서 AI 교육 관련된 인기 끌만한 재미있는 스레드 글 써줘\n주제: '+c[1]:WS_DEFAULT;return h('button',{class:'gl-chip',type:'button',on:{click:function(){ta.value=txt;wsUI.prompt=txt;ta.focus();}}},c[0]);}));
- var panel=h('div',{class:'card',id:'ws-start'},[h('h2',null,'프롬프트로 시작'),h('p',{class:'small'},'예시 버튼을 누르면 프롬프트가 입력됩니다. 고쳐 쓴 뒤 보내면 앱이 주제를 뽑아 해외 글감으로 올릴 글 1개(유머형)를 만들고 자동 점검까지 합니다. 글마다 GitHub 소스, 바로 해볼 실습 코드, ChatGPT 그림 요청이 함께 나옵니다. 근거로 쓸 해외 글은 아래 "근거 글 고르기"에서 직접 고를 수 있습니다. 게시는 항상 승인 후에만 됩니다.'),ta,h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){wsUI.prompt=ta.value;wsStart();}}},'프롬프트 보내기 (Ctrl+Enter)'),(function(){var cb=h('input',{type:'checkbox',id:'ws-auto-img'});cb.checked=wsUI.autoImage!==false;cb.addEventListener('change',function(){wsUI.autoImage=cb.checked;});return h('label',{class:'small',for:'ws-auto-img'},[cb,' 보내면 그림부터 시작 (첫 번째 글 기준, ChatGPT가 새 탭으로 열립니다. 그림이 오래 걸리니 그동안 글을 복사하세요)']);})()]),chips,wsUI.msg?h('p',{class:'err',role:'alert'},wsUI.msg):null]);
- var __sel=glSelSeed(),__ids=wsUI.run?wsSeedIds(wsUI.run):[],__same=__sel&&__ids.length===1&&__ids[0]===__sel.id,__selTitle=__sel?String(__sel.hookTitle||__sel.sourceTitle||'').slice(0,46):'자동 선택';
- var pickMsg=h('div',{class:'card gl-startrow',style:'position:sticky;bottom:8px;z-index:6;border:2px solid #2563eb;box-shadow:0 6px 20px rgba(15,23,42,.18)'},[h('b',null,'선택한 글: '+__selTitle+(__sel&&__sel.addedAt?'  (조사 '+dt(__sel.addedAt).slice(0,13)+')':'')),h('p',{class:'small'},'가장 최근에 조사한 글이 기본으로 골라져 있습니다. 다른 글을 고른 뒤 아래 버튼을 누르세요. 1단계 해외 인기글 분석과 2단계 내 글 분석 결과를 반영해 유머스러운 글 1개, 댓글, 그림 요청을 만들고 원글을 확인합니다. 오늘 올린 글 '+pkToday()+'건 · 권고 하루 1~2건.'),h('div',{class:'gl-row'},[h('button',{class:'btn alt',type:'button',on:{click:function(){var pr=(typeof plRun==='function')?plRun():null;if(pr&&pr.recommended){glAutoPick=false;glSel=pr.recommended;wsUI.pickStarted=null;wsRefresh();}}}},'인기 있을 만한 글 추천받기'),h('button',{class:'btn',type:'button',on:{click:function(){wsUI.pickStarted=__sel?__sel.hookTitle:null;wsStart();wsReadSel();setTimeout(function(){var d=document.querySelector('.ws-draft');if(d&&d.scrollIntoView)d.scrollIntoView({block:'start',behavior:'smooth'});},150);}}},'선택한 글로 글 만들기')]),wsUI.run&&!__same?h('p',{class:'small warn',role:'status'},'지금 보이는 초안은 다른 글(또는 기본 예시) 기준입니다. 버튼을 누르면 선택한 글로 다시 만듭니다.'):(wsUI.pickStarted?h('p',{class:'small ok',role:'status'},'선택한 글로 만들었습니다: 올릴 글 1개·댓글, 그림 요청 시작, 원글 확인, 1·2단계 반영, 발행 전 검수.'):null)]);
- var parts=[glStepper('writing'),glPicker(wsTopic(wsUI.prompt),function(){wsUI.pickStarted=null;var y=document.scrollingElement?document.scrollingElement.scrollTop:0;wsRefresh();setTimeout(function(){if(document.scrollingElement)document.scrollingElement.scrollTop=y;},0);}),pickMsg,wsApplyCard(),stBasis(),stPlanCard(),panel];
+ ta.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();wsUI.prompt=ta.value;wsMake();}});
+ var panel=wsMakeCard(ta);
+ var parts=[panel];if(!wsUI.run)parts.push(h('div',{class:'card','data-keep':'1',id:'ws-empty'},[h('h2',null,'올릴 글'),h('p',null,'아직 글을 만들지 않았습니다. 위에서 글을 고르고 프롬프트를 확인한 뒤 "③ 프롬프트로 글 자동화"를 누르면 그때부터 원문을 읽고 AI가 프롬프트대로 글을 써서 댓글, 그림 요청문과 함께 여기에 보여 줍니다.')]));
+ if(wsUI.run)wsUI.run.drafts.forEach(function(d){var c=wsDraftCard(d);c.setAttribute('data-keep','1');parts.push(c);});
+ if(typeof rpCard==='function'){try{var sq=rpCard('sequel');sq.setAttribute('data-keep','1');parts.push(sq);}catch(e){}}
+ parts=parts.concat([glStepper('writing'),glPicker(wsTopic(wsUI.prompt),function(){wsUI.pickStarted=null;wsSyncPrompt(true);wsClearRun();var y=document.scrollingElement?document.scrollingElement.scrollTop:0;wsRefresh();setTimeout(function(){if(document.scrollingElement)document.scrollingElement.scrollTop=y;},0);}),(typeof fgWritingCard==='function'?fgWritingCard():null),wsApplyCard(),stBasis(),stPlanCard()]);
  if(wsUI.run){var qb=null;if(!pub()&&['ready','failed','default'].indexOf((wsUI.run.queue||{}).state)>=0)qb=h('div',{class:'gl-row'},[h('button',{class:'btn alt',type:'button',on:{click:wsQueueAI}},'작업 세션에 AI 다듬기·ChatGPT 그림 맡기기 (선택)')]);
-  parts.push(h('div',{class:'card'},[h('h2',null,'진행 상태'),wsSteps(wsUI.run),qb]));{var __s=glSelSeed();if(__s&&__s.auto&&!pub())parts.push(jobPanel('read',{title:'원문 일부 읽기',desc:'글 세트가 없는 글을 골랐을 때, 서버가 원문의 공개 주소에서 설명·댓글·앞부분을 읽어 초안에 넣습니다(읽기만 하고 게시판 기록은 바꾸지 않음). 번역은 하지 않고 원문을 인용 표시합니다.',startLabel:'원문 읽기 실행',again:'다시 읽기',payload:function(){return {seedIds:[glSel]};},after:function(job){var d=job&&job.result&&job.result.data,id=glSel;if(d&&d[id]&&d[id].ok){glRead[id]=d[id];var __t=(glSelSeed()||{}).sourceTitle;glTrKick(glReadStrings(d[id]).concat([__t||'']),function(){wsUI.run=wsBuild(wsUI.prompt);wsRefresh();},true);wsUI.run=wsBuild(wsUI.prompt);}wsRefresh();}}));}parts.push(jobPanel('verify',{title:'근거 실시간 확인',desc:'글에 쓴 GitHub 저장소와 원글 주소가 지금도 살아 있는지 서버가 직접 확인합니다. 프롬프트를 보내면 자동으로 시작하고, 게시판 기록은 바꾸지 않습니다.',startLabel:'근거 확인 실행',again:'다시 확인',payload:function(){return {seedIds:wsSeedIds(wsUI.run)};},after:wsVerifyDone}));wsUI.run.drafts.forEach(function(d){parts.push(wsDraftCard(d));});}
+  parts.push(h('div',{class:'card'},[h('h2',null,'진행 상태'),wsSteps(wsUI.run),qb]));{var __s=glSelSeed();if(__s&&__s.auto&&!pub())parts.push(jobPanel('read',{title:'원문 일부 읽기',desc:'글 세트가 없는 글을 골랐을 때, 서버가 원문의 공개 주소에서 설명·댓글·앞부분을 읽어 초안에 넣습니다(읽기만 하고 게시판 기록은 바꾸지 않음). 번역은 하지 않고 원문을 인용 표시합니다.',startLabel:'원문 읽기 실행',again:'다시 읽기',payload:function(){return {seedIds:[glSel]};},after:function(job){var d=job&&job.result&&job.result.data,id=glSel;if(d&&d[id]&&d[id].ok){glRead[id]=d[id];var __t=(glSelSeed()||{}).sourceTitle;glTrKick(glReadStrings(d[id]).concat([__t||'']),function(){wsUI.run=wsBuild(wsUI.prompt);wsRefresh();},true);wsUI.run=wsBuild(wsUI.prompt);}wsRefresh();}}));}parts.push(jobPanel('verify',{title:'근거 실시간 확인',desc:'글에 쓴 GitHub 저장소와 원글 주소가 지금도 살아 있는지 서버가 직접 확인합니다. 프롬프트를 보내면 자동으로 시작하고, 게시판 기록은 바꾸지 않습니다.',startLabel:'근거 확인 실행',again:'다시 확인',payload:function(){return {seedIds:wsSeedIds(wsUI.run)};},after:wsVerifyDone}));}
  if(!pub())parts.push(h('div',{class:'card'},[h('h2',null,'AI 다듬기·게시 승인 대기열'),h('p',{class:'small'},'보낸 글쓰기 요청과 게시 승인 요청의 처리 상태입니다. 8초마다 새로 읽어옵니다.'),h('div',{id:'ws-queue'})]));
  var anchor=root.children[2]||null;parts.filter(Boolean).forEach(function(el){if(anchor)root.insertBefore(el,anchor);else root.appendChild(el);});
  root.appendChild(stNext('writing'));
@@ -2385,9 +2567,10 @@ function wsCommentSections(d,n2,n3){
 /* 3단계 작업: 1 해외 인기글 분석 -> 2 내 스레드 글 분석 -> 3 스레드 글 자동화.
  * 이 파일은 단계 표시줄, 2단계 화면, 3단계 근거 상자를 만든다. 화면은 읽기·요청만 하고 게시하지 않는다. */
 var STEPS=[
- {tab:'global',n:1,title:'해외 인기글 분석',desc:'조사한 해외 글을 게시판처럼 쌓고, 갱신하고, 근거로 고릅니다'},
- {tab:'mine',n:2,title:'내 스레드 글 분석',desc:'내가 올린 글의 관측 수치와 재측정 대기를 확인합니다'},
- {tab:'writing',n:3,title:'스레드 글 자동화',desc:'1·2단계 결과를 근거로 글, 댓글, 그림, 승인까지 만듭니다'}];
+ {tab:'global',n:1,title:'해외 인기글 조사',desc:'조사한 해외 글을 쌓고 글감으로 고릅니다'},
+ {tab:'mine',n:2,title:'내 글 반응 분석',desc:'내 글의 조회, 방문, 팔로우를 확인합니다'},
+ {tab:'follow',n:3,title:'팔로워 늘리기 분석',desc:'목표까지 남은 수와 병목, 후속 글 방향을 정합니다'},
+ {tab:'writing',n:4,title:'스레드 자동화',desc:'1·2·3의 결과로 글, 댓글, 그림 요청을 만듭니다'}];
 (function(){if(document.getElementById('st-style'))return;var st=document.createElement('style');st.id='st-style';st.textContent='.app .st-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 16px;padding:0;list-style:none}.app .st-bar li{display:block}.app .st-btn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:10px;align-items:flex-start;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;background:#fff}.app .st-btn:hover{border-color:#64748b}.app .st-btn:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}.app .st-btn.cur{border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe;background:#f8fbff}.app .st-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#94a3b8;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}.app .st-btn.cur .st-n{background:#2563eb}.app .st-btn.done .st-n{background:#16a34a}.app .st-btn b{display:block;font-size:14.5px}.app .st-btn .small{display:block;margin-top:2px}.app .st-next{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.app .st-basis{border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:12px 14px;margin:10px 0}.app .st-basis p{margin:4px 0}';document.head.appendChild(st);})();
 function stGo(t){tab=t;forceView=true;viewSig=null;render();window.scrollTo(0,0);}
 function stPosts(){return (typeof S!=='undefined'&&S&&S.posts)||[];}
@@ -2400,16 +2583,16 @@ function stStatus(){
   {done:!!(run&&run.queue&&run.queue.state!=='default'),text:run?(run.queue&&run.queue.state==='default'?'기본 예시 초안 '+run.drafts.length+'개 · 프롬프트를 보내면 시작':'초안 '+run.drafts.length+'개 작성'+(sel?' · 근거: 직접 고른 글':' · 근거: 자동 선택')):'아직 시작 전 · 1단계 글감과 2단계 기록을 씁니다'}];
 }
 function glStepper(cur){
- var sts=stStatus();
- return h('nav',{'aria-label':'3단계 작업 순서'},h('ol',{class:'st-bar'},STEPS.map(function(s,i){
+ var st3=stStatus(),sts=[st3[0],st3[1],{done:false,text:'목표와 후속 글 방향'},st3[2]];
+ return h('nav',{'aria-label':'작업 순서'},h('ol',{class:'st-bar'},STEPS.map(function(s,i){
   var props={type:'button',class:'st-btn'+(s.tab===cur?' cur':'')+(sts[i].done?' done':''),on:{click:function(){if(s.tab!==cur)stGo(s.tab);}}};if(s.tab===cur)props['aria-current']='step';
-  return h('li',null,h('button',props,[h('span',{class:'st-n','aria-hidden':'true'},sts[i].done?'✓':String(s.n)),h('span',null,[h('b',null,s.n+'단계 · '+s.title),h('span',{class:'small'},s.desc),h('span',{class:'small'},sts[i].text)])]));
+  return h('li',null,h('button',props,[h('span',{class:'st-n','aria-hidden':'true'},sts[i].done?'✓':String(s.n)),h('span',null,[h('b',null,s.n+'. '+s.title),h('span',{class:'small'},s.desc),h('span',{class:'small'},sts[i].text)])]));
  })));
 }
 function stNext(cur){
  var i=STEPS.findIndex(function(s){return s.tab===cur;}),kids=[];
- if(i>0)kids.push(h('button',{class:'btn alt',type:'button',on:{click:function(){stGo(STEPS[i-1].tab);}}},'← '+STEPS[i-1].n+'단계 '+STEPS[i-1].title));
- if(i<STEPS.length-1)kids.push(h('button',{class:'btn',type:'button',on:{click:function(){stGo(STEPS[i+1].tab);}}},'다음: '+STEPS[i+1].n+'단계 '+STEPS[i+1].title+' →'));
+ if(i>0)kids.push(h('button',{class:'btn alt',type:'button',on:{click:function(){stGo(STEPS[i-1].tab);}}},'← '+STEPS[i-1].n+'. '+STEPS[i-1].title));
+ if(i<STEPS.length-1)kids.push(h('button',{class:'btn',type:'button',on:{click:function(){stGo(STEPS[i+1].tab);}}},'다음: '+STEPS[i+1].n+'. '+STEPS[i+1].title+' →'));
  return h('div',{class:'st-next'},kids);
 }
 /* ---------- 2단계 계산 ---------- */
@@ -2440,7 +2623,7 @@ function mnPaint(){
 }
 function mnSend(){
  if(mnRes.busy)return;mnRes.busy=true;mnRes.msg='저장하는 중…';mnPaint();
- var ids=stPosts().map(function(p){return p.id;}),text='[내 글 분석 요청]\n요청 시각: '+new Date().toISOString()+'\n대상 계정: @bryanaiphd_ (다른 계정은 읽지 않음)\n현재 내 글 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-mine.md (추가·갱신만, 게시하지 않음)';
+ var ids=stPosts().map(function(p){return p.id;}),text='[내 글 분석 요청]\n요청 시각: '+new Date().toISOString()+'\n대상 계정: @bryanaiphd_ (다른 계정은 읽지 않음)\n현재 내 글 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-mine.md (추가·갱신만, 게시하지 않음)'+((typeof fgStepText==='function'&&fgStepText(2))?'\n\n'+fgStepText(2):'');
  fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(j){mnRes.busy=false;mnRes.msg='분석 요청을 저장했습니다 (ID '+j.id+'). 처리되면 아래 표와 갱신 기록에 자동으로 반영됩니다.';mnLoad();}).catch(function(e){mnRes.busy=false;mnRes.msg='저장하지 못했습니다: '+e.message;mnPaint();});
 }
 function mnLogEntry(u){
@@ -2481,9 +2664,10 @@ function maCard(){
 function vMine(){
  glPickStyle();
  var root=h('div',{'data-v':'mine'}),posts=stPosts().slice(),mu=((S&&S.mineUpdates)||[]),lu=mu[0];
- root.appendChild(h('h1',null,'2단계 · 내 스레드 글 분석'));
+ root.appendChild(h('h1',null,'2. 내 글 반응 분석'));
  root.appendChild(h('p',{class:'sub'},'내가 올린 글의 관측값만 보여줍니다. 조회, 반응, 팔로워, 프로필 클릭은 서로 다른 지표이고, 계정 30일 지표와 글 하나의 지표도 다릅니다.'));
  root.appendChild(glStepper('mine'));
+ try{if(typeof fgMineBanner==='function')root.appendChild(fgMineBanner());}catch(e){}
  var btn=h('button',{class:'btn alt',type:'button',id:'mn-res-btn',on:{click:mnSend}},'작업 세션에 인사이트 읽기 맡기기');if(pub())btn.disabled=true;
  root.appendChild(jobPanel('mine',{title:'내 글 확인 실행 (지금 바로)',desc:'누르면 바로 시작합니다. 내 글의 공개 페이지가 살아 있는지 확인하고, 24시간·72시간 재측정이 필요한 글을 계산해 갱신 기록에 남깁니다. 조회수·도달·프로필 클릭은 로그인된 Threads 인사이트에서만 보여서 앱이 직접 읽을 수 없습니다. 아래 "조회수 직접 입력"으로 바로 넣을 수 있습니다.',startLabel:'내 글 확인 실행',again:'다시 확인 실행',doneLink:{id:'mn-board-card',label:'내 글 게시판 보기'}}));
  root.appendChild(mnManualCard());
@@ -2760,7 +2944,8 @@ function mcConvCard(){
  var kids=[h('h2',null,'조회 다음 단계: 프로필 방문과 팔로우'),h('p',{class:'small'},'조회가 많은 글과 팔로우를 만든 글은 다릅니다. 아래는 Threads 인사이트에서 읽은 글별 누적값이고, 읽은 시점이 글마다 달라 서로의 우열을 가리는 용도가 아니라 참고용입니다.')];
  if(d.acc){var m=d.acc.metrics;kids.push(h('div',{class:'st-basis'},[h('b',null,'계정 30일 ('+d.acc.periodStart+' ~ '+d.acc.periodEnd+', 관측 '+new Date(d.acc.observedAt).toLocaleString('ko-KR')+')'),h('ul',{class:'pl-sig'},[h('li',null,'조회 '+glNum(m.views)+(m.viewers!=null?' · 조회한 사람 '+glNum(m.viewers):'')),h('li',null,'순 팔로워 +'+glNum(m.netFollowers)+(m.reactions!=null?' · 반응 '+glNum(m.reactions):'')+(m.profileClicks!=null?' · 홈페이지 링크 클릭 '+glNum(m.profileClicks)+'(구매·상담 아님)':'')),h('li',null,d.acc.note||'')])]));}
  if(d.rows.length){var tb=h('table',{class:'ap-table'},[]);tb.appendChild(h('tr',null,['글','조회','프로필 방문','방문/조회','팔로우','조회 1,000당 팔로우'].map(function(x){return h('th',null,x);})));
-  d.rows.forEach(function(r){tb.appendChild(h('tr',null,[h('td',null,r.title.slice(0,36)),h('td',null,glNum(r.views)),h('td',null,r.visits==null?'-':glNum(r.visits)),h('td',null,r.visitRate==null?'-':(r.visitRate*100).toFixed(1)+'%'),h('td',null,r.follows==null?'-':glNum(r.follows)),h('td',null,r.followPer1k==null?'-':r.followPer1k.toFixed(2))]));});kids.push(tb);}
+  /* 팔로워 성장 지침(2단계): 표는 조회 순이 아니라 조회 1,000당 팔로우가 높은 순서로 보여 준다(값이 없는 글은 아래). */
+  d.rows.slice().sort(function(a,b){if(a.followPer1k==null&&b.followPer1k==null)return b.views-a.views;if(a.followPer1k==null)return 1;if(b.followPer1k==null)return -1;return b.followPer1k-a.followPer1k;}).forEach(function(r){tb.appendChild(h('tr',null,[h('td',null,r.title.slice(0,36)),h('td',null,glNum(r.views)),h('td',null,r.visits==null?'-':glNum(r.visits)),h('td',null,r.visitRate==null?'-':(r.visitRate*100).toFixed(1)+'%'),h('td',null,r.follows==null?'-':glNum(r.follows)),h('td',null,r.followPer1k==null?'-':r.followPer1k.toFixed(2))]));});kids.push(tb);}
  kids.push(h('div',{class:'st-basis'},[h('b',null,'읽는 법'),h('ul',{class:'pl-sig'},[h('li',null,'유머 글은 조회가 크고 방문·팔로우가 작은 쪽, 온톨로지처럼 설명이 긴 글은 조회가 작아도 방문·팔로우가 큰 쪽으로 보입니다. 다만 올린 날과 유입 경로가 달라 원인으로 단정하지 않습니다.'),h('li',null,'붙여 주신 링크드인 수치(78건, 신규 팔로워 0)는 다른 플랫폼 값이라 이 표와 섞지 않습니다.'),h('li',null,'조회한 사람의 25~44세가 71%여서 50대 이상 소상공인 타깃은 이 자료로 확인되지 않습니다(가설).'),h('li',null,'다른 작업 세션이 보고한 인스타그램 유입 78%, GitHub 링크 클릭 223, 연구자 안내 글 링크 클릭 394는 이 앱이 직접 확인하지 않았습니다.')])]));
  var warn=[];d.dups.forEach(function(g){warn.push('제목이 같은 글 '+g.n+'건: "'+g.title.slice(0,36)+'" · 합계 조회 '+glNum(g.sum.views)+', 방문 '+glNum(g.sum.visits)+', 팔로우 '+glNum(g.sum.follows)+' (같은 글을 반복 올렸는지 확인)');});
  d.ai.forEach(function(a){warn.push('AI 답변 문구가 그대로 남은 것으로 보이는 글: '+a.id+' "'+a.title+'..." (수정·삭제 여부는 직접 판단)');});
@@ -2805,6 +2990,8 @@ function plPlan(o){
   if(hits>0){score+=Math.min(hits,3)*5;reasons.push('주제와 맞는 태그 '+hits+'개');}
   if(dup){score-=40;reasons.push('내 기존 글과 제목이 겹침: '+dup.title);}else if(posts.length){reasons.push('내 기존 글 '+posts.length+'건과 제목 겹침 없음');}
   if(an&&typeof maSeedBonus==='function'){var mb=maSeedBonus(s,an);if(mb.bonus>0){score+=mb.bonus;reasons.push('내 인기 글과 겹치는 주제어: '+mb.hits.join(', ')+' (+'+mb.bonus+')');}}
+  /* 팔로워 성장 지침(1단계): 실습과 GitHub 소스가 함께 있는 글감을 조금 우선한다. 해외 글의 팔로우 데이터가 아니라 "설명과 실습으로 이어질 수 있는가"만 본다. */
+  if(o.follower&&ready&&s.github&&s.github.url&&(s.practiceShort||s.howTo)){score+=5;reasons.push('팔로워 성장 지침: 실습과 GitHub 소스가 함께 있는 글감 (+5)');}
   var interest=(s.metrics&&s.metrics.views)||(s.hn&&s.hn.points)||0;if(interest>0)score+=Math.min(10,Math.log10(interest+1)*2);
   return {seed:s,ready:ready,isNew:isNew,dup:dup,ver:ver,score:Math.round(score*10)/10,reasons:reasons};
  });
@@ -2854,10 +3041,13 @@ function glWriteAdaptive(angle,topic,seed,ctx){
  if(toolF&&seed.github&&seed.github.name&&angle!=='joke'){parts.push({opt:2,lines:['도구: GitHub '+seed.github.name,''],ch:{src:'2단계',what:'GitHub 저장소 이름을 본문에 넣음: '+seed.github.name,why:'내 상위 글의 '+pct(toolF)+'가 GitHub·도구를 언급했습니다'}});}
  var qF=gf('question'),tail=angle==='adapt'?['',seed.closer]:angle==='challenge'?['','해보고 결과를 댓글로 알려주세요.']:['','(참고한 해외 글: '+(seed.platform||'')+' '+(seed.author||'')+')'];
  if(qF&&angle!=='joke'){parts.push({opt:1,lines:[],tailQ:true,ch:{src:'1단계',what:'끝에 질문 한 줄을 추가: "여러분 쪽은 어때요?"',why:'해외 반응 상위 '+ga.k+'건 중 '+qF.topCount+'건('+gp(qF)+')의 제목이 질문형이었습니다(표본이 작아 약한 신호)'}});}
+ /* 팔로워 성장: 독자가 이 계정을 다시 볼 이유(다음에 얻을 것)를 끝에 한 줄 넣는다. 모든 글 방향에 적용하고, 500자를 넘으면 다른 선택 항목보다 나중에 뺀다. */
+ var fg=ctx&&ctx.fg&&ctx.fg.line?ctx.fg:null;
+ if(fg)parts.push({opt:1,lines:[],tailF:String(fg.line),ch:{src:'팔로워 성장',what:'끝에 다음에 얻을 것 한 줄을 추가: "'+awCut(fg.line,44)+'"',why:String(fg.why||'')}});
  function hasQ(ps){return ps.some(function(p){return p.tailQ;});}
  function assemble(ps){var order=[],hookP=ps.filter(function(p){return p.lines.length&&p.req&&(p.first||(p.ch&&/후크/.test(p.ch.what)));}),hookKo=ps.filter(function(p){return p.opt===3&&p.lines[0]===seed.hookKo;}),leadP=ps.filter(function(p){return p.pos;}),rest=ps.filter(function(p){return hookP.indexOf(p)<0&&hookKo.indexOf(p)<0&&leadP.indexOf(p)<0&&p.lines.length;});
   var seq=[];if(angle==='challenge'){seq=[].concat(rest.filter(function(p){return p.ch&&/후크/.test(p.ch.what);}),leadP,rest.filter(function(p){return !(p.ch&&/후크/.test(p.ch.what));}));}else if(angle==='adapt'){seq=[].concat(hookP,hookKo,leadP,rest);}else{seq=[].concat(leadP,rest);}
-  var lines=[];seq.forEach(function(p){lines=lines.concat(p.lines);});var tl=tail.slice();if(hasQ(ps))tl=tl.concat(['','여러분 쪽은 어때요?']);return title+'\n\n'+lines.concat(ex,tl).join('\n');}
+  var lines=[];seq.forEach(function(p){lines=lines.concat(p.lines);});var tl=tail.slice();if(hasQ(ps))tl=tl.concat(['','여러분 쪽은 어때요?']);var fp=ps.filter(function(p){return p.tailF;})[0];if(fp)tl=tl.concat(['',fp.tailF]);return title+'\n\n'+lines.concat(ex,tl).join('\n');}
  var live=parts.slice();while(awLen(assemble(live))>500){var worst=-1,wo=0;live.forEach(function(p,i){if(p.opt&&p.opt>wo){wo=p.opt;worst=i;}});if(worst<0)break;live.splice(worst,1);}
  var changes=live.filter(function(p){return p.ch;}).map(function(p){return p.ch;});
  var dropped=parts.filter(function(p){return p.ch&&live.indexOf(p)<0;}).map(function(p){return p.ch.what;});
@@ -2866,7 +3056,7 @@ function glWriteAdaptive(angle,topic,seed,ctx){
 
 /* 3단계 글 계획 화면: 1단계 글감과 2단계 내 글 기록으로 만든 순위를 보여 주고, 버튼 한 번으로 3단계 글 만들기를 시작한다.
  * 1·2단계 화면에서도 "3단계로 바로 가기"를 제공한다. 게시는 하지 않는다(승인 절차는 3단계 카드). */
-function plRun(){return plPlan({seeds:glSeeds(),posts:stPosts(),updates:(S&&S.globalTopic&&S.globalTopic.updates)||[],analysis:maAnalyze(stPosts()),now:Date.now(),topic:(typeof wsTopic==='function'&&typeof wsUI!=='undefined')?wsTopic(wsUI.prompt):''});}
+function plRun(){return plPlan({seeds:glSeeds(),posts:stPosts(),updates:(S&&S.globalTopic&&S.globalTopic.updates)||[],analysis:maAnalyze(stPosts()),follower:true,now:Date.now(),topic:(typeof wsTopic==='function'&&typeof wsUI!=='undefined')?wsTopic(wsUI.prompt):''});}
 /* 다른 단계 화면에서: 근거 글을 정하고 3단계로 이동해 바로 시작한다 */
 function plGo(id){glSel=id;wsUI.autostart=true;stGo('writing');}
 /* 3단계 화면에서: 근거 글을 정하고 그 자리에서 시작한다 */
@@ -2925,12 +3115,19 @@ var RP_GH={
  step2:{name:'pandas-dev/pandas',url:'https://github.com/pandas-dev/pandas',lic:'BSD-3-Clause',stars:50514,on:'2026-11-14',rel:'표 데이터를 정리하고 정렬할 때 쓰는 파이썬 도구(대체 도구). 이 글의 숫자는 pandas가 아니라 앱 화면의 관측값입니다'}
 };
 RP_GH.board=RP_GH.step1;
+/* 실습 2탄(팔로워 성장용 후속작): 내 지난 글 "세컨드 브레인 7개"에 달린 답글(링크가 잘렸다, 목차 파일이 중요하다)에 답하는 글.
+ * 저장소 6곳은 2026-11-16 GitHub 공개 API로 이름·별·라이선스를 확인했다. Karpathy 글의 주소는 확인하지 못해 넣지 않는다. */
+RP_GH.sequel={name:'garrytan/gbrain',url:'https://github.com/garrytan/gbrain',lic:'MIT',stars:33111,on:'2026-11-16',rel:'지난 글 1번 저장소(공식 원본). 댓글의 실습 코드는 이 저장소의 코드가 아니라 직접 쓴 짧은 예제입니다'};
+var RP_SEQUEL_REPOS=[['akitaonrails/ai-memory',15971,'도구를 바꿔도 이어지는 기억'],['huytieu/COG-second-brain',1485,'DB 없이 마크다운으로'],['smixs/agent-second-brain',493,'음성메모를 노트로'],['itechmeat/open-second-brain',594,'반복해서 고친 것을 규칙으로'],['jessepinkman9900/claude-second-brain',162,'Obsidian과 Claude Code 세팅']];
+var RP_SEQUEL_PREV='Dfs--PSEvaO';
 var RP_CODE={
  step1:{lang:'js',run:'node hn.js (Node 18 이상, 인터넷 필요)',code:"const u = 'https://hn.algolia.com/api/v1/search?query=AI%20education&tags=story&numericFilters=points%3E%3D150&hitsPerPage=3';\nfetch(u).then(r => r.json()).then(j => j.hits.forEach(h => console.log(h.points, h.title)));",expect:'추천 점수와 제목이 최대 3줄 나옵니다 (결과는 날마다 달라요)',verified:'Node에서 실행 확인 · 2026-11-14 (인터넷 필요, 결과는 바뀜)'},
  step2:{lang:'js',run:'node due.js (Node 18 이상)',code:"// 가상 데이터\nconst posts = [{ t: 'A글', h: 30, v: 5200 }, { t: 'B글', h: 80, v: 900 }, { t: 'C글', h: 10, v: 300 }];\nfor (const p of posts) {\n  const passed = [24, 72].filter(x => p.h >= x).map(x => x + '시간').join(', ') || '아직 24시간 전';\n  console.log(p.t, '조회', p.v, '지난 시점:', passed);\n}",expect:'A글 조회 5200 지난 시점: 24시간\nB글 조회 900 지난 시점: 24시간, 72시간\nC글 조회 300 지난 시점: 아직 24시간 전',verified:'Node에서 실행 확인 · 2026-11-14'}
 };
 RP_CODE.board=RP_CODE.step1;
+RP_CODE.sequel={lang:'js',run:'node brain.js (Node 18 이상)',code:"const fs = require('fs');\nfs.mkdirSync('brain', { recursive: true });\nconst notes = { 'todo.md': '내일 할 일: 견적서 보내기', 'people.md': '김 대리: 화요일 회의 선호', 'rules.md': '보고서는 3줄 요약부터' };\nfor (const [f, t] of Object.entries(notes)) fs.writeFileSync('brain/' + f, t + '\\n');\nconst index = Object.keys(notes).map(f => '- ' + f + ': ' + notes[f]).join('\\n');\nfs.writeFileSync('brain/index.md', index + '\\n');\nconsole.log(index);",expect:'목차 3줄과 파일 4개가 나오면 완료',verified:'Node 24에서 실행 확인 · 2026-11-16 (가상 메모 3개로 목차 3줄과 파일 4개 생성)'};
 var RP_INFO={
+ sequel:{title:'실습 2탄 글(팔로워 성장용 후속작)',desc:'조회가 컸던 지난 글에 달린 답글에 답하는 실습형 후속작입니다. 유머로 시작해 설명 한 단락, 직접 해보는 실습, 다음 글에서 얻을 것으로 끝납니다. 첫 댓글에는 확인한 GitHub 주소, 마지막 댓글에는 실행 확인한 실습 코드가 들어갑니다. 게시는 중단 상태라 복사까지만 합니다.',scene:'밤에 노트북 앞에서 안경 쓴 대표가 "어제 뭐 하기로 했지?" 하고 묻자, 작은 AI 로봇이 처음 보는 사람처럼 명함을 내밀고, 책상 위에는 index라고 적힌 작은 수첩이 놓여 있는 장면',bubble:'처음 뵙겠습니다',prop:'index라고 적힌 수첩'},
  board:{title:'조사 게시판 전체를 스레드 글로',desc:'1단계 조사 게시판에 쌓인 글 전체의 목록과 원글 링크를 모아 스레드 글로 만듭니다. 글 하나에는 요약과 출처별 건수만 넣고, 제목·수치·링크는 댓글에 나눠 담습니다(댓글은 글자 수 때문에 여러 개가 됩니다). 마지막 댓글은 직접 해볼 수 있는 실습 코드입니다. 올리려면 3단계와 같은 승인 절차가 필요하고 그림은 선택입니다. 전송이 실패하면 자동으로 다시 보내지 않고 사용자 확인을 받습니다.',scene:'포스트잇이 가득 붙은 큰 보드 앞에서 안경 쓴 대표가 해외 글 목록을 훑어보고, 작은 AI 로봇이 새로 붙은 쪽지 두 장을 가리키는 장면',bubble:'링크는 댓글에 다 모았어요',prop:'포스트잇이 가득 붙은 보드'},
  step1:{title:'1단계 결과를 스레드 글로',desc:'이번 조사 결과(글감 수, 새로 추가된 글)를 요약한 스레드 글, GitHub 댓글, 실습 코드 댓글, 그림 요청문을 만듭니다. 올리려면 3단계와 같은 승인 절차가 필요합니다: 확인란을 체크해 승인 요청을 보내야만 올라갑니다. 그림은 붙이지 않아도 됩니다.',scene:'지도가 붙은 벽 앞에서 안경 쓴 대표가 해외 글 인쇄물 더미를 훑어보고, 작은 AI 로봇이 새로 온 인쇄물 두 장에 형광펜으로 별표를 치는 장면',bubble:'숫자는 관심도지 정답이 아니야',prop:'벽에 붙은 지도와 인쇄물 더미'},
  step2:{title:'2단계 결과를 스레드 글로',desc:'내 글 기록(관측된 조회, 재측정 대기)을 정리한 스레드 글, GitHub 댓글, 실습 코드 댓글, 그림 요청문을 만듭니다. 내 계정의 숫자가 공개되므로 올리기 전에 반드시 확인하세요. 승인 절차는 3단계와 같고 그림은 선택입니다.',scene:'노트북 그래프 앞에서 안경 쓴 대표가 24시간과 72시간이 적힌 알람 시계 두 개를 보고, 작은 AI 로봇이 체크리스트에 아직 안 한 항목을 가리키는 장면',bubble:'아직 72시간이 안 지났어요',prop:'알람 시계 두 개와 체크리스트'}
@@ -2983,7 +3180,19 @@ function rpDraft(kind,title,body,comment,info,comments){
   {ok:!dup,warn:!!dup,t:dup?'내 기존 글과 제목이 겹침: '+dup.title:'내 기존 글과 제목 겹침 없음'},
   {ok:true,t:'수치는 앱 화면의 관측값이며 관측 시점을 함께 적음'}]};
 }
-function rpBuild(kind){return kind==='step1'?rpStep1():kind==='board'?rpBoard():rpStep2();}
+function rpSequel(){
+ var g=RP_GH.sequel,prev=stPosts().filter(function(p){return p.id===RP_SEQUEL_PREV||String(p.permalink||'').indexOf(RP_SEQUEL_PREV)>=0;})[0];
+ var title='어제 3시간 얘기한 AI가 오늘 "처음 뵙겠습니다" 할 때 (by 메타)';
+ var body=title+'\n\n나: 어제 뭐 하기로 했지?\nAI: 처음 뵙겠습니다.\n나: …우리 어제 3시간 얘기했잖아.\n\n지난 세컨드 브레인 글에 "링크가 잘렸다"는 답글이 달렸어요. 맞아요. 이번엔 확인한 주소를 댓글에 적고, 직접 해보는 것까지 갑니다.\n\n쉽게 말하면\n세컨드 브레인은 AI가 매번 다시 읽는 메모 파일이에요. 답글에서 배운 요령 하나. 메모가 늘면 전부 읽히지 말고 목차 파일 하나를 먼저 읽게 하기.\n\n해보기\n마지막 댓글 코드를 실행하면 메모 3개와 목차가 생겨요. 목차 3줄을 AI에게 붙여 넣고 "내일 할 일"을 물어보세요. "견적서 보내기"가 나오면 완료.\n\n다음 글에서는 이 목차를 매일 자동으로 고치는 방법을 다룹니다.';
+ var c1='참고 (GitHub)\n'+g.url+'\n'+g.rel+'.\n확인: '+g.on+' 별 '+glNum(g.stars)+' · '+g.lic+(prev&&prev.permalink?'\n\n지난 글: '+prev.permalink:'');
+ var c2='지난 글에서 잘렸던 주소 ('+g.on+' GitHub에서 확인, 모두 MIT)\n'+RP_SEQUEL_REPOS.map(function(r,i){return (i+3)+'. github.com/'+r[0]+'\n   별 '+glNum(r[1])+' · '+r[2];}).join('\n')+'\n\n2번 Karpathy 글의 주소는 확인하지 못해 적지 않았어요.';
+ var codeC=glCode({code:RP_CODE.sequel});
+ var d=rpDraft('sequel',title,body,c1,{},[c1,c2,codeC]);d.topic='실습 2탄';d.ghOn=g.on;
+ if(typeof fgDraftChecks==='function')d.checks=d.checks.concat(fgDraftChecks(title,body,c1).filter(function(x){return ['memo','beg','value','practice','scene'].indexOf(x.key)>=0;}).map(function(x){return {ok:x.ok,warn:!!x.warn,t:x.t};}));
+ d.checks.push({ok:true,t:'실습 코드: '+RP_CODE.sequel.verified});
+ return d;
+}
+function rpBuild(kind){return kind==='sequel'?rpSequel():kind==='step1'?rpStep1():kind==='board'?rpBoard():rpStep2();}
 function rpCard(kind){
  var inf=RP_INFO[kind],has=wsExtra.filter(function(x){return x.kind==='result-'+kind;})[0];
  var btn=h('button',{class:'btn',type:'button',on:{click:function(){var d=rpBuild(kind);wsExtra=wsExtra.filter(function(x){return x.kind!=='result-'+kind;});wsExtra.push(d);if(wsUI.autoImage!==false&&!pub())wsStartImage(d,true);wsRefresh();}}},has?'결과 글 다시 만들기':inf.title+' 만들기');
@@ -3525,10 +3734,40 @@ var JX_TODAY={date:'2026-11-14 ~ 2026-11-15',basis:'세션 기록(요약 메모�
  ['앱 이름 AItutor21 AI교육 스튜디오',1,'17:45','완료',''],
  ['공유 주소를 개인정보 없는 최신 버전으로 유지',2,'18:04 외','막힘','Netlify 팀 크레딧 문제로 프로덕션 배포 중지. 마지막 반영은 21:46 버전']
  ]};
+/* 2026-11-16 세션의 지시 목록. [지시, 최소 반복 횟수, 상태, 자기평가 점수(100점 만점), 반영한 것과 남은 것, 이번에 반영했는지]
+ * 횟수는 세션 기록에서 확인되는 최소 횟수다. 점수는 작업자(Claude)의 자기평가이며 사용자의 평가가 아니다. */
+var JX_SESSION={date:'2026-11-16',basis:'이번 작업 세션의 대화 기록에서 확인되는 지시만 적었습니다. 횟수는 기록에서 확인되는 최소 횟수이고, 점수는 작업자의 자기평가입니다(낮을수록 덜 끝난 일).',
+ items:[
+ ['프롬프트를 보여 주고, 입력하고, 글에 반영되게',6,'부분 완료(키 필요)',70,'1~5 화면 프롬프트 칸과 저장, 4번에서 글을 고르면 프롬프트에 들어가고, 버튼을 누르면 프롬프트와 참고할 글을 글쓰기 AI에 보내 새 글을 받도록 연결. 남은 것: OpenRouter 키가 만료돼 실제 AI 호출은 거절됨. 새 키를 저장해야 동작(그 전에는 규칙으로 조립한 초안이 나옴)',true],
+ ['모든 화면 맨 위에 결론, 시사점(so what), 할 일',4,'완료',80,'핵심 5개 화면 맨 위에 질문·결론·그래서·지금 할 일. 남은 것: 나머지 화면은 예전 결론·추천 형식, 첨부 안쪽 글이 여전히 김',false],
+ ['조회가 아니라 팔로워 중심으로 앱을 바꾸기',4,'완료(효과 미검증)',75,'3번 화면, 1만 회당 팔로우 계산, 운영 방침 10건, 지침 자동 첨부. 남은 것: 실제 팔로워가 느는지는 글을 올리고 24·72시간 값을 넣어야 확인됨',false],
+ ['버튼을 누르면 실제로 글이 만들어지게, 새 글 만들기',6,'부분 완료(키 필요)',70,'4번 글 자동화 버튼, 원문 기사 읽기, 실습 2탄 글. 남은 것: 규칙 조립이라 문장이 어색할 수 있고, 실습 2탄은 주제 하나에 고정된 글',true],
+ ['분석 결과를 게시판처럼 계속 저장',3,'완료',85,'메뉴별 분석 게시판(1~5), 붙여 주신 분석 4건 저장. 남은 것: 저장 버튼을 화면에서 눌러 보는 확인은 안 함',false],
+ ['메뉴를 핵심에 맞게 정리, 순서 바꾸기',3,'완료',85,'1 조사, 2 내 글, 3 팔로워, 4 자동화, 5 판매. 4번 카드는 글 고르기가 먼저. 남은 것: 첨부 안쪽 문구에 옛 단계 번호가 남음',false],
+ ['데이터 저장 위치, DB',3,'답변만 함',60,'JSON 파일 저장이라고 답함. DB는 아직 적용하지 않음(방법은 답변에 있음)',false],
+ ['앱 실행',3,'완료',95,'서버 실행 중 http://127.0.0.1:18767/',false],
+ ['GitHub 연결, 첫 화면에 그림과 작업 안내',3,'완료(이후 변경 미커밋)',75,'저장소 연결, README 그림·구성도. 남은 것: 이번 세션의 변경은 아직 커밋하지 않음, Mermaid 그림 표시는 확인 못 함',false],
+ ['다른 사람 초대 방법',2,'답변함',90,'GitHub 협업자 초대 방법 안내',false],
+ ['유료 강의 판매 목표, 5번 화면 결론',2,'완료(수요는 가설)',70,'5번 화면에 강의 주제 후보와 쓰는 방법. 남은 것: 강의 미등록, 문의·판매 기록 없음',false],
+ ['분석 결과 한눈에를 1,000회당 팔로우 순으로',1,'완료',90,'분석 결과 한눈에 화면',false],
+ ['해외 글 원문을 왜 못 읽는지 고치기',1,'완료',85,'연결된 기사 본문 읽기. 남은 것: X, Threads, 자동 읽기를 막는 사이트는 못 읽음',false],
+ ['첨부를 기본으로 펼치기',1,'완료',90,'핵심 5개 화면',false],
+ ['팔로워 1,000 목표 적용',1,'부분 완료',70,'3번 화면 목표 카드. 남은 것: 목표 숫자가 아직 가정(현재 값에서 1,000명 순증)이라 저장이 필요',false],
+ ['Claude에서 배포해 다른 사람이 보게',1,'완료(예전 버전)',60,'공유 페이지 게시. 남은 것: 메뉴 정리 전 버전이라 다시 올려야 최신',false],
+ ['글에 실습 코드 링크 넣기',1,'부분 완료',70,'실습 코드는 댓글에 넣고 실행 확인, GitHub 저장소 주소 6곳 확인. 남은 것: 코드만 따로 여는 링크는 공개 장소에 올려야 해서 안 함',false],
+ ['지시 목록을 반복 횟수 순으로, 자기평가 점수와 함께',1,'완료',85,'이 화면',true],
+ ['게시·댓글·팔로우·프로필 수정 금지, 분석 자동 추가는 기본 꺼짐',1,'유지 중',100,'게시 중단 유지, 자동 추가 꺼짐',false]
+ ]};
 function jxCls(s){return /^완료/.test(s)?'ok':/유지/.test(s)?'mid':'warn';}
 function vJevToday(){
  var T=JX_TODAY,root=h('div',{'data-v':'jev-today'}),done=T.items.filter(function(i){return /^완료/.test(i[3]);}).length,rep=T.items.filter(function(i){return i[1]>=2;}).length,tot=T.items.reduce(function(a,i){return a+i[1];},0);
- root.appendChild(h('h1',null,'오늘 지시 목록과 반복 횟수'));root.appendChild(h('p',{class:'sub'},T.date+' · '+T.basis));
+ root.appendChild(h('h1',null,'지시 목록, 반복 횟수, 자기평가'));
+ /* 이번 세션(가장 최근) 지시: 많이 반복한 순, 100점 만점 자기평가 */
+ var SS=JX_SESSION,avg=Math.round(SS.items.reduce(function(a,i){return a+i[3];},0)/SS.items.length),low=SS.items.slice().sort(function(a,b){return a[3]-b[3];})[0],most=SS.items.slice().sort(function(a,b){return b[1]-a[1];})[0];
+ root.appendChild(h('div',{class:'st-basis','data-keep':'1'},[h('b',null,SS.date+' 지시 요약'),h('p',null,'지시 '+SS.items.length+'개, 자기평가 평균 '+avg+'점. 가장 많이 반복하신 지시는 "'+most[0]+'"('+most[1]+'회)이고, 점수가 가장 낮은 것은 "'+low[0]+'"('+low[3]+'점)입니다.'),h('p',{class:'small'},SS.basis)]));
+ var srows=SS.items.slice().sort(function(a,b){return b[1]-a[1]||a[3]-b[3];}).map(function(i,n){return [String(n+1),i[0],h('b',null,i[1]+'회'),jevChip(i[2],jxCls(i[2])),h('b',{style:'color:'+(i[3]>=85?'#166534':i[3]>=70?'#92400e':'#b91c1c')},i[3]+'점'),i[5]?jevChip('이번에 반영','ok'):h('span',{class:'small'},'이전'),h('span',{class:'small'},i[4])];});
+ root.appendChild(jxSec(SS.date+' 지시(많이 반복한 순)',[jxTable(['#','지시','최소 반복','상태','자기평가','이번 반영','반영한 것과 남은 것'],srows),jxCopy('목록 복사',SS.items.map(function(i){return i[0]+' | '+i[1]+'회 | '+i[2]+' | '+i[3]+'점';}).join('\n'))]));
+ root.appendChild(h('p',{class:'sub'},'아래는 이전 기록입니다. '+T.date+' · '+T.basis));
  root.appendChild(h('div',{class:'st-basis'},[h('b',null,'요약'),h('p',null,'지시 '+T.items.length+'개 중 완료 '+done+'개, 유지 중 '+T.items.filter(function(i){return /유지/.test(i[3]);}).length+'개, 막힘 '+T.items.filter(function(i){return i[3]==='막힘';}).length+'개. 같은 지시를 2번 이상 반복하신 것이 '+rep+'개이고, 기록에서 확인되는 말씀 횟수는 합계 최소 '+tot+'회입니다.'),h('p',{class:'small'},'반복 횟수가 많은 지시는 한 번에 끝내지 못했다는 뜻이므로 먼저 확인합니다.')]));
  var rows=T.items.slice().sort(function(a,b){return b[1]-a[1];}).map(function(i,n){return [String(n+1),i[0],h('b',null,i[1]+'회'),i[2],jevChip(i[3],jxCls(i[3])),h('span',{class:'small'},i[4])];});
  root.appendChild(jxSec('지시별 반복 횟수와 완료 여부(많이 반복한 순)',[jxTable(['#','지시','최소 반복','말씀하신 때','상태','앱에서 확인할 곳'],rows),jxCopy('목록 복사',T.items.map(function(i){return i[0]+' | '+i[1]+'회 | '+i[3];}).join('\n'))]));
@@ -3607,7 +3846,7 @@ function glTrSchedule(){if(glTrTimer)return;glTrTimer=setTimeout(function(){glTr
 /* 제목 한 줄: 외국어면 번역(없으면 원문을 두고 번역을 요청) */
 function glShowTitle(s){var t=s.hookTitle;if(!glForeign(t))return t;var src=s.sourceTitle||t,ko=glKoMap[glTrKey(src)];if(ko)return glKoCut(ko,44);glTrPend.push(src);glTrSchedule();return t;}
 function glKoOf(t){return glKoMap[glTrKey(t)]||null;}
-function glReadStrings(r){if(!r||!r.ok)return [];var o=[];(r.quotes||[]).forEach(function(q){o.push(q.t);});if(r.desc)o.push(r.desc);(r.paras||[]).forEach(function(p){o.push(p);});if(r.text)o.push(r.text);return o;}
+function glReadStrings(r){if(!r||!r.ok)return [];var o=[];if(r.article){if(r.article.desc)o.push(r.article.desc);(r.article.paras||[]).slice(0,3).forEach(function(p){o.push(p);});}(r.quotes||[]).forEach(function(q){o.push(q.t);});if(r.desc)o.push(r.desc);(r.paras||[]).forEach(function(p){o.push(p);});if(r.text)o.push(r.text);return o;}
 /* 읽은 원문을 초안용 사실·설명으로 바꾼다. 번역이 있으면 번역을 쓰고 "기계 번역"이라고 밝힌다. */
 function glReadFacts(s){
  var r=glRead[s.id];if(!r||!r.ok)return null;
@@ -3615,6 +3854,9 @@ function glReadFacts(s){
  function L(t,orig){return glKoOf(t)?'기계 번역':orig;}
  var mt='번역은 기계 번역이라 어색할 수 있어요.';
  function Mo(t,from,n){var ko=glKoOf(t);if(!ko)return '';var a=Array.from(ko);if(a.length<=from+12)return '';return '“'+glKoCut(a.slice(from).join(''),n)+'”';}
+ /* 원문 기사를 읽었으면 기사 내용을 앞세운다(앞부분만 읽은 것임을 밝힌다) */
+ var A=r.article;if(A&&(A.desc||(A.paras||[]).length)){var p0=A.desc||A.paras[0],p1=(A.paras||[]).filter(function(x){return x!==p0;});
+  return {fact:'원문 기사 요지('+L(p0,'영어 원문')+'): '+Q(p0,120),lines:p1.slice(0,2).map(function(x){return '본문('+L(x,'영어 원문')+'): '+Q(x,110);}),explain:'원문 기사 요지('+L(p0,'영어 원문')+'): '+Q(p0,150)+' 기사 앞부분만 읽었고 전체를 확인한 것은 아니에요.',article:true};}
  if(r.kind==='hn'){var k=(r.quotes||[])[0];return {fact:'해외 커뮤니티에서 이 글에 달린 상위 댓글('+(k?L(k.t,'영어 원문'):'없음')+'): '+(k?Q(k.t,110):'없음'),lines:(r.quotes||[]).slice(1,3).map(function(x){return '다른 댓글('+L(x.t,'영어 원문')+'): '+Q(x.t,110);}),explain:'기사 본문은 읽지 못했고 해외 커뮤니티 댓글 일부를 한국어로 옮겼어요. 댓글은 개인 의견이라 사실로 단정하지 않아요. '+mt};}
  if(r.kind==='gh'){return {fact:'저장소 설명('+L(r.desc,'영어 원문')+'): '+Q(r.desc,130)+(r.stars!=null?' 별 '+glNum(r.stars)+'개':'')+(r.license?', '+r.license:'')+(r.pushedAt?', 마지막 푸시 '+r.pushedAt:'')+'.',lines:[],explain:'저장소 설명만 읽어 한국어로 옮겼어요. README와 설치 과정은 읽지 않았고 직접 써 보지 않았어요. '+mt};}
  if(r.kind==='dv'){var d0=r.desc||(r.paras||[])[0]||'';return {fact:'dev.to 글 설명('+L(d0,'영어 원문')+'): '+Q(d0,130)+(r.minutes?' (읽는 데 '+r.minutes+'분)':''),lines:(r.paras||[]).slice(0,1).filter(function(x){return x!==d0;}).map(function(x){return '앞부분('+L(x,'영어 원문')+'): '+Q(x,120);}),explain:(Mo((r.paras||[])[0],0,100)&&(r.paras||[])[0]!==d0?'앞부분 요지(기계 번역): '+Mo((r.paras||[])[0],0,100)+' ':'')+'글 설명과 앞부분만 읽었어요. 저자의 의견이며 연구 결과가 아니에요. '+mt};}
@@ -4058,6 +4300,88 @@ function vJevHub(){
  return root;
 }
 
+/* ---------- Jev 컨텍스트그래프: 누가 언제 무슨 근거로 판단했나 ----------
+ * 이 브라우저에서 보낸 Jev 호출을 기록해 "요청 → 질문 → Jev 답 → 코드 규칙 경로 → 사람 판단" 그래프로 그린다.
+ * 기록은 이 브라우저의 localStorage(jev.ctx.v1)에만 30건까지 둔다. 요청 본문(글, 이벤트 설명)은 저장하지 않고 글자 수만 남긴다. */
+var JX_KEY='jev.ctx.v1',JX_MAX=30,jxCtx={sel:null,node:null,last:null,subs:[]};
+var JX_WHO={user:['사용자','#dcfce7','#15803d'],app:['앱 규칙(사람이 쓴 기준)','#dbeafe','#1d4ed8'],jev:['Jev 모델(확률 추정)','#ffedd5','#c2410c'],code:['코드 규칙(임계값)','#ede9fe','#6d28d9'],human:['사람(최종 판단)','#fef3c7','#b45309'],none:['기록 없음·미확인','#f8fafc','#94a3b8']};
+var JX_ROUTE_TXT={human_approval:'사람 승인 필요',queue:'사람 검토 큐',fallback:'폴백: 사람 검토',close_logged:'닫고 기록',step_up:'추가 인증 요구',allow_logged:'허용하고 기록'};
+function jxLoad(){var v=jevLoad(JX_KEY,[]);return Array.isArray(v)?v:[];}
+function jxSave(a){jevSave(JX_KEY,a.slice(0,JX_MAX));}
+function jxNotify(){jxCtx.subs=jxCtx.subs.filter(function(f){return f.el&&document.body.contains(f.el);});jxCtx.subs.forEach(function(f){f.fn();});}
+function jxScreen(){try{var t=typeof tab!=='undefined'?tab:'';var hit=(typeof TABS!=='undefined'?TABS:[]).filter(function(x){return x[0]===t;})[0];return hit?hit[1]:(t||'알 수 없음');}catch(e){return '알 수 없음';}}
+function jxAnsText(a){if(!a)return '답 없음';if(a.type==='noul')return '예 '+jvPct(a.noul);if(a.type==='score')return '점수 '+(a.score!=null?Number(a.score).toFixed(2):'-')+' · 확신 '+jvPct(a.confidence);if(a.type==='choice')return a.choice+' · 확신 '+jvPct(a.confidence);return '형식 확인 필요';}
+/* jvAsk를 감싸 호출마다 기록을 남긴다(요청 본문은 저장하지 않음) */
+(function(){if(typeof jvAsk!=='function')return;var _a=jvAsk;jvAsk=function(req){var at=new Date().toISOString(),qs=req&&req.questions||{};
+ var rec={id:'jx'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),at:at,screen:jxScreen(),chars:String(req&&req.state||'').length,
+  qs:Object.keys(qs).map(function(k){return {id:k,type:qs[k].type,ins:String(qs[k].instructions||'').slice(0,160)};}),ok:false,answers:{},model:null,tokens:null,error:null,route:null};
+ jxCtx.last={rec:rec,t:Date.now()};
+ return _a.apply(this,arguments).then(function(r){rec.ok=r.status===200;if(rec.ok){rec.answers=r.body.answers||{};rec.model=r.body.model||null;rec.tokens=r.body.usage?r.body.usage.input_tokens:null;}else rec.error=String((r.body&&r.body.error)||('HTTP '+r.status)).slice(0,160);
+  var a=jxLoad();a.unshift(rec);jxSave(a);jxCtx.sel=rec.id;jxCtx.node=null;setTimeout(jxNotify,0);return r;},function(e){rec.error=String(e&&e.message||e).slice(0,160);var a=jxLoad();a.unshift(rec);jxSave(a);jxCtx.sel=rec.id;setTimeout(jxNotify,0);throw e;});};})();
+/* 보안 판정 실습의 코드 규칙 경로를 같은 기록에 붙인다 */
+(function(){if(typeof jevDecide!=='function')return;var _d=jevDecide;jevDecide=function(kind,ans,th){var d=_d.apply(this,arguments);var L=jxCtx.last;
+ if(L&&Date.now()-L.t<15000){var t=Object.assign({},typeof JEV_TH!=='undefined'?JEV_TH:{},th||{});var a=jxLoad(),hit=a.filter(function(x){return x.id===L.rec.id;})[0];
+  var route={kind:kind,route:d.route,why:d.why,action:d.action,human:!!d.human,minConf:t.minConf,noul:t.noul};if(hit){hit.route=route;jxSave(a);setTimeout(jxNotify,0);}else L.rec.route=route;}
+ return d;};})();
+/* 기록 하나를 그래프로: 노드 [id, 제목, 누가(JX_WHO 키), 언제, 근거, 출처 수준] */
+function jxGraph(rec){
+ var N=[],E=[],when=rec.at?rec.at.replace('T',' ').slice(0,16)+' UTC':'시점 없음';
+ N.push(['req','요청: '+rec.screen,'user',when,'사용자가 "'+(rec.route?'Jev로 판정':'Jev로 실행')+'" 버튼을 눌러 보냄. 입력 '+rec.chars+'자(본문은 기록하지 않음)','사용자 행동']);
+ rec.qs.forEach(function(q,i){var qid='q'+i,a=rec.answers&&rec.answers[q.id];
+  N.push([qid,'질문: '+q.id+' ('+q.type+')','app','화면을 만들 때 정함','판정 기준: '+(q.ins||'(지시문 없음)'),'앱 설계(사람이 쓴 기준)']);E.push(['req',qid,'묻는다']);
+  if(rec.ok){N.push(['a'+i,'답: '+jxAnsText(a),a?'jev':'none',when,a?'Jev가 보정된 확률로 답함. 사실 확인이 아님':'이 질문의 답이 응답에 없었음',a?'모델 추정('+(rec.model||'모델 이름 없음')+')':'미확인']);E.push([qid,'a'+i,'답한다']);}});
+ var tail=rec.ok?rec.qs.map(function(q,i){return 'a'+i;}):rec.qs.map(function(q,i){return 'q'+i;});
+ if(!rec.ok&&!rec.example){N.push(['err','호출 실패','none',when,rec.error||'원인 미상','서버 응답']);tail.forEach(function(t){E.push([t,'err','실패']);});tail=['err'];}
+ if(rec.example){N.push(['ex','답: 아직 호출 전','none','-','예시라 Jev의 답이 없습니다. "바로 실행해 보기"를 누르면 실제 기록으로 바뀝니다.','미확인']);tail.forEach(function(t){E.push([t,'ex','답한다']);});tail=['ex'];}
+ if(rec.route){var r=rec.route;N.push(['route','경로: '+(JX_ROUTE_TXT[r.route]||r.route),'code',when,r.why+' → '+r.action,'코드 규칙(최소 확신 '+Math.round((r.minConf||0)*100)+'%, 높음 기준 '+Math.round((r.noul||0)*100)+'%)']);tail.forEach(function(t){E.push([t,'route','기준과 비교']);});tail=['route'];}
+ N.push(['human',rec.route&&!rec.route.human?'사람: 표본 검수(사후)':'사람: 최종 판단','human','기록 없음','Jev의 답과 코드 경로는 참고값입니다. 조치(차단, 게시, 승인)는 사람이 정합니다. 이 앱은 어떤 조치도 실행하지 않습니다.','사람 결정(앱에 기록되지 않음)']);
+ tail.forEach(function(t){E.push([t,'human',rec.route?'넘긴다':'참고로 넘긴다']);});
+ return {nodes:N,edges:E};
+}
+function jxLayout(g){
+ var col={},cols=[];g.nodes.forEach(function(n){var c=n[0]==='req'?0:n[0].charAt(0)==='q'?1:(n[0].charAt(0)==='a'||n[0]==='err'||n[0]==='ex')?2:n[0]==='route'?3:4;col[n[0]]=c;(cols[c]=cols[c]||[]).push(n[0]);});
+ var used=cols.map(function(x,i){return x?i:-1;}).filter(function(i){return i>=0;}),W=180,H=58,GX=56,GY=18,maxR=Math.max.apply(null,used.map(function(i){return cols[i].length;})),height=Math.max(1,maxR)*(H+GY)+GY+10,pos={};
+ used.forEach(function(ci,k){var list=cols[ci],top=(height-list.length*(H+GY)+GY)/2;list.forEach(function(id,j){pos[id]={x:16+k*(W+GX),y:top+j*(H+GY),w:W,h:H};});});
+ return {pos:pos,width:32+used.length*(W+GX)-GX,height:height};
+}
+function jxSvg(g,onSel){
+ var lay=jxLayout(g),svg=jcS('svg',{viewBox:'0 0 '+lay.width+' '+lay.height,role:'group','aria-label':'Jev 컨텍스트그래프',style:'width:100%;height:auto;min-width:'+Math.min(lay.width,900)+'px;display:block'});
+ svg.appendChild(jcS('defs',{},[jcS('marker',{id:'jx-ar',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},[jcS('path',{d:'M0 0L10 5L0 10z',fill:'#475569'})])]));
+ g.edges.forEach(function(e){var a=lay.pos[e[0]],b=lay.pos[e[1]];if(!a||!b)return;var x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x-2,y2=b.y+b.h/2,hot=!jxCtx.node||e[0]===jxCtx.node||e[1]===jxCtx.node;
+  svg.appendChild(jcS('path',{d:'M'+x1+' '+y1+' C'+(x1+28)+' '+y1+' '+(x2-28)+' '+y2+' '+x2+' '+y2,fill:'none',stroke:'#475569','stroke-width':hot?'1.6':'1',opacity:hot?'1':'0.25','stroke-dasharray':e[1]==='human'?'5 4':'','marker-end':'url(#jx-ar)'}));
+  var t=jcS('text',{x:(x1+x2)/2,y:(y1+y2)/2-4,'text-anchor':'middle','font-size':'10.5',fill:'#334155',stroke:'#fff','stroke-width':'3','paint-order':'stroke',opacity:hot?'1':'0.3'});t.textContent=e[2];svg.appendChild(t);});
+ g.nodes.forEach(function(n){var p=lay.pos[n[0]],c=JX_WHO[n[2]]||JX_WHO.none,gg=jcS('g',{class:'jc-node'+(jxCtx.node===n[0]?' sel':''),tabindex:'0',role:'button','aria-label':n[1]+', 판단 주체 '+c[0]});
+  gg.appendChild(jcS('rect',{class:'jc-box',x:p.x,y:p.y,width:p.w,height:p.h,rx:'8',fill:c[1],stroke:c[2],'stroke-width':'1.5','stroke-dasharray':n[2]==='none'||n[2]==='human'?'5 3':''}));
+  var lines=jcWrap(n[1],14);lines.forEach(function(ln,i){var t=jcS('text',{x:p.x+p.w/2,y:p.y+(p.h-lines.length*15)/2+12+i*15,'text-anchor':'middle','font-size':'12',fill:'#0f172a'});t.textContent=ln;gg.appendChild(t);});
+  function pick(){jxCtx.node=jxCtx.node===n[0]?null:n[0];onSel();}
+  gg.addEventListener('click',pick);gg.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();}});svg.appendChild(gg);});
+ return svg;
+}
+function jxExample(){var s=jhSample();return {id:'example',example:true,at:null,screen:'Jev AI (예시)',chars:s.state.length,qs:Object.keys(s.questions).map(function(k){return {id:k,type:s.questions[k].type,ins:s.questions[k].instructions};}),ok:false,answers:{},route:null};}
+function jxCtxCard(){
+ var card=h('div',{class:'card'});
+ function paint(){card.textContent='';var recs=jxLoad(),rec=recs.filter(function(r){return r.id===jxCtx.sel;})[0]||recs[0]||jxExample();
+  card.appendChild(h('h2',null,'컨텍스트그래프: 누가 언제 무슨 근거로 판단했나'));
+  card.appendChild(h('p',{class:'small'},'이 브라우저에서 보낸 Jev 호출을 "요청 → 질문 → Jev 답 → 코드 규칙 경로 → 사람 판단"으로 잇습니다. 노드 색은 판단 주체입니다. 보안 공부의 판정 실습으로 보내면 코드 규칙 경로까지 붙습니다. 기록은 이 브라우저에만 최근 '+JX_MAX+'건 남고, 보낸 글이나 이벤트 본문은 저장하지 않습니다.'));
+  if(rec.example)card.appendChild(h('div',{class:'jc-note',role:'note'},'아직 기록이 없어 위 "바로 실행해 보기"의 가상 예시로 구조만 보여 줍니다. Jev의 답 칸은 비어 있습니다.'));
+  card.appendChild(h('div',{class:'jc-legend'},Object.keys(JX_WHO).map(function(k){var c=JX_WHO[k];return h('span',null,[h('span',{class:'jc-sw',style:'background:'+c[1]+';border-color:'+c[2]}),c[0]]);}).concat([h('span',null,'점선 화살표: 앱 밖에서 사람이 하는 일')])));
+  var g=jxGraph(rec),gw=h('div',{class:'jc-svgwrap'}),det=h('div');
+  function paintDet(){det.textContent='';var n=g.nodes.filter(function(x){return x[0]===jxCtx.node;})[0];
+   if(!n){det.appendChild(h('div',{class:'jc-det'},'노드를 누르면 누가, 언제, 무슨 근거로 판단했는지 보입니다. 키보드는 Tab으로 이동하고 Enter로 선택합니다.'));return;}
+   var w=JX_WHO[n[2]]||JX_WHO.none;det.appendChild(h('div',{class:'jc-det',role:'status'},[h('b',null,n[1]),h('div',null,[h('b',{class:'k'},'누가 '),w[0]]),h('div',null,[h('b',{class:'k'},'언제 '),n[3]]),h('div',null,[h('b',{class:'k'},'근거 '),n[4]]),h('div',null,[h('b',{class:'k'},'출처 수준 '),n[5]])]));}
+  function paintG(){gw.textContent='';gw.appendChild(jxSvg(g,function(){paintG();paintDet();}));}
+  paintG();paintDet();card.appendChild(gw);card.appendChild(det);
+  if(recs.length){
+   var rows=recs.map(function(r){var b=h('button',{class:'btn'+(r.id===rec.id?'':' alt'),type:'button',on:{click:function(){jxCtx.sel=r.id;jxCtx.node=null;paint();}}},r.id===rec.id?'보는 중':'그래프로');
+    return [b,r.at?r.at.replace('T',' ').slice(0,16):'-',r.screen,r.qs.map(function(q){return q.id;}).join(', '),r.ok?jevChip('응답 받음','ok'):jevChip('실패','warn'),r.route?(JX_ROUTE_TXT[r.route.route]||r.route.route):'경로 없음(사람 판단)',r.model||'-'];});
+   card.appendChild(h('details',null,[h('summary',null,'판단 기록 '+recs.length+'건 (시각은 UTC)'),jxTable(['보기','시각','화면','질문','결과','코드 경로','모델'],rows),
+    h('div',{class:'gl-row'},[h('button',{class:'btn alt',type:'button',on:{click:function(){if(!confirm('이 브라우저의 Jev 판단 기록 '+recs.length+'건을 지울까요?'))return;jxSave([]);jxCtx.sel=null;jxCtx.node=null;paint();}}},'기록 지우기')])]));}
+ }
+ jxCtx.subs.push({el:card,fn:paint});paint();return card;
+}
+(function(){var _v=vJevHub;vJevHub=function(){var root=_v(),run=null;Array.prototype.forEach.call(root.querySelectorAll('.card'),function(c){var t=c.querySelector('h2');if(t&&t.textContent==='바로 실행해 보기')run=c;});
+ var card=jxCtxCard();if(run&&run.nextSibling)root.insertBefore(card,run.nextSibling);else root.appendChild(card);return root;};})();
+
 /* "스레드·링크드인 분석 결과" 메뉴: 두 분석을 한 화면에서 보고 각 상세 화면으로 이동한다.
  * 숫자는 앱에 저장된 값에서 읽거나 계산한다. 두 플랫폼은 기간과 지표가 달라 서로 비교하지 않는다. */
 function shGo(id){var b=document.querySelector('[data-t="'+id+'"]');if(b)b.click();}
@@ -4067,15 +4391,20 @@ function vSnsHub(){
  root.appendChild(h('h1',null,'스레드·링크드인 분석 결과'));
  root.appendChild(h('p',{class:'sub'},'두 분석 결과를 한 화면에 모았습니다. 기간과 지표가 달라 숫자끼리 비교하지 않습니다. 자세한 내용은 각 카드의 버튼으로 이동하세요.'));
  var posts=(typeof S!=='undefined'&&S&&S.posts)||[];
- /* Threads */
+ /* 팔로워 성장 기준의 결론과 시사점을 항상 맨 위에 보여 준다 */
+ var fc=null;try{if(typeof fgCtx==='function'){if(typeof fgLoad==='function')fgLoad(false);fc=fgCtx();root.appendChild(fgSummaryCard(fc,{id:'sh-summary',go:true}));}}catch(e){fc=null;}
+ /* Threads: 조회 순이 아니라 조회 1,000회당 팔로우가 높은 순서로 보여 준다 */
  var d=null;try{d=mcConvData(posts);}catch(e){d=null;}
  var th=[h('h2',null,'Threads (@bryanaiphd_)')];
- if(d&&d.acc){var m=d.acc.metrics;th.push(h('p',null,[h('b',null,'계정 30일 '),d.acc.periodStart+' ~ '+d.acc.periodEnd+' · 조회 '+shN(m.views)+' · 조회한 사람 '+shN(m.viewers)+' · 순 팔로워 +'+shN(m.netFollowers)+' · 반응 '+shN(m.reactions)+' · 홈페이지 링크 클릭 '+shN(m.profileClicks)+'(구매·상담 아님)']));}
- if(d&&d.rows.length){var top=d.rows.slice(0,6);var tb=h('table',null,[h('tr',null,['글','조회','프로필 방문','팔로우','1,000회당 팔로우'].map(function(x){return h('th',null,x);}))]);
-  top.forEach(function(r){tb.appendChild(h('tr',null,[h('td',null,r.title.slice(0,34)),h('td',null,shN(r.views)),h('td',null,shN(r.visits)),h('td',null,shN(r.follows)),h('td',null,r.followPer1k==null?'-':r.followPer1k.toFixed(2))]));});
+ var accP=fc?fgAccount(fc.obs).latest:null;
+ if(accP){var am=accP.metrics||{};th.push(h('p',null,[h('b',null,'계정 30일 '),accP.periodStart+' ~ '+accP.periodEnd+' · 조회 '+fgFmt('views',am.views==null?null:am.views)+' · 조회한 사람 '+fgFmt('viewers',am.viewers==null?null:am.viewers)+' · 순 팔로워 '+fgFmt('netFollowers',am.netFollowers==null?null:am.netFollowers)+' · 홈페이지 링크 클릭 '+fgFmt('linkClicks',am.linkClicks==null?null:am.linkClicks)+'(구매·상담 아님) · '+(accP.observedAt?dt(accP.observedAt)+' 관측':'관측 시각 미확인')+' · '+accP.status]));}
+ else if(d&&d.acc){var m=d.acc.metrics;th.push(h('p',null,[h('b',null,'계정 30일 '),d.acc.periodStart+' ~ '+d.acc.periodEnd+' · 조회 '+shN(m.views)+' · 조회한 사람 '+shN(m.viewers)+' · 순 팔로워 +'+shN(m.netFollowers)+' · 반응 '+shN(m.reactions)+' · 홈페이지 링크 클릭 '+shN(m.profileClicks)+'(구매·상담 아님)']));}
+ var frows=fc?fc.rows.filter(function(r){return r.followsPer10k!=null;}):[];
+ if(frows.length){var tb=h('table',{class:'gl-board'},[h('thead',null,h('tr',null,['순위','글','1,000회당 팔로우(명)','팔로우(명)','프로필 방문(회)','조회(회)','관측'].map(function(x){return h('th',null,x);}))),h('tbody',null,frows.slice(0,12).map(function(r,i){return h('tr',null,[h('td',null,String(i+1)),h('td',null,r.title.slice(0,34)),h('td',null,h('b',null,(r.followsPer10k/10).toFixed(2))),h('td',null,shN(r.follows)),h('td',null,shN(r.visits)),h('td',null,shN(r.views)),h('td',{class:'small'},r.status+' · '+fgAgeText(r.observedAt,fc.nowIso))]);}))]);
+  th.push(h('p',{class:'small'},'조회 1,000회당 팔로우가 높은 순서입니다(팔로우 관측이 있는 글 '+frows.length+'건). 조회가 큰 글이 위에 오지 않습니다.'));
   th.push(h('div',{class:'tablewrap'},tb));
-  th.push(h('p',{class:'small'},'글별 값은 관측 시점의 누적입니다. 같은 제목의 조사 글 5건과 AI 답변 문구가 남은 글은 2단계 화면의 "먼저 정리할 것"에 있습니다.'));}
- else th.push(h('p',{class:'small'},'글별 전환 기록이 없습니다.'));
+  th.push(h('p',{class:'small'},'글별 값은 관측 시점의 누적이고 관측 시각이 글마다 달라 참고용입니다. 같은 제목의 조사 글 5건과 AI 답변 문구가 남은 글은 2단계 화면의 "먼저 정리할 것"에 있습니다.'));}
+ else th.push(h('p',{class:'small'},'글별 팔로우 기록이 없습니다.'));
  th.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){shGo('mine');setTimeout(function(){var e=document.getElementById('mc-conv-card');if(e)e.scrollIntoView({block:'start'});},400);}}},'2단계 화면에서 자세히 보기'),h('button',{class:'btn alt',type:'button',on:{click:function(){shGo('analysis');}}},'분석·제안 기록 보기')]));
  root.appendChild(h('div',{class:'card'},th));
  /* LinkedIn */
@@ -4089,22 +4418,929 @@ function vSnsHub(){
  /* 비교 주의 */
  root.appendChild(h('div',{class:'card'},[h('h2',null,'두 결과를 함께 볼 때 주의'),h('ul',{class:'pl-sig'},[
   h('li',null,'링크드인은 이틀치 노출, Threads는 30일 조회와 글별 누적입니다. 기간과 지표가 달라 직접 비교할 수 없습니다.'),
-  h('li',null,'링크드인의 "신규 팔로워 0"을 Threads에 대입하지 않습니다. Threads는 30일 순 팔로워가 +267입니다.'),
+  h('li',null,'링크드인의 "신규 팔로워 0"을 Threads에 대입하지 않습니다.'+(accP&&accP.metrics&&accP.metrics.netFollowers!=null?' Threads는 가장 최근 30일 관측에서 순 팔로워가 '+fgFmt('netFollowers',accP.metrics.netFollowers)+'입니다.':'')),
   h('li',null,'같은 소재(온톨로지)가 Threads에서는 프로필 방문·팔로우가 컸고 링크드인에서는 노출만 있었습니다. 플랫폼별로 반응이 다를 수 있다는 관찰일 뿐 원인은 아닙니다.'),
   h('li',null,'두 플랫폼 모두 같은 제목 글을 반복 게시한 기록이 있어 정리가 먼저입니다.')])]));
+ return root;
+}
+
+/* 팔로워 성장: 관측값 모델, 지표 혼동 방지, 병목 분석, 후속 글 추천의 계산부(화면 없음).
+ * 브라우저와 Node(시험, 서버, 마이그레이션)에서 같은 코드를 쓴다.
+ * 원칙: 미확인은 null, 확인된 0만 0. 분모가 0이거나 미확인이면 계산하지 않는다.
+ * 업계 평균이나 성공 점수는 만들지 않고, 비교는 내 글끼리만 한다. */
+var FG_SCOPES=['account_daily','account_period','post_lifetime'];
+var FG_STATUS=['확인됨','수동 입력','미확인'];
+var FG_METRICS=['views','viewers','profileVisits','follows','netFollowers','totalFollowers','linkClicks'];
+var FG_EXTRA=['likes','replies','reposts','quotes','shares','reactions','inquiries','sales'];
+var FG_UNIT={inquiries:'건',sales:'건',views:'회',viewers:'명',profileVisits:'회',follows:'명',netFollowers:'명',totalFollowers:'명',linkClicks:'회',likes:'개',replies:'개',reposts:'회',quotes:'회',shares:'회',reactions:'개'};
+var FG_LABEL={inquiries:'유효 문의',sales:'강의 판매',views:'조회',viewers:'조회한 사람',profileVisits:'프로필 방문',follows:'팔로우',netFollowers:'순 팔로워 증감',totalFollowers:'전체 팔로워',linkClicks:'링크 클릭'};
+var FG_RULES=[
+ '조회는 "회", 조회한 사람과 팔로우는 "명"입니다. 서로 다른 지표라 더하거나 바꿔 읽지 않습니다.',
+ '기간 조회자(고유)는 날짜별 조회자를 더한 값이 아닙니다. 기간 합계와 날짜별 값은 표를 나눠 보여 줍니다.',
+ '팔로워 증가만으로 방문자 수를 역산하지 않습니다.',
+ '화면마다 팔로워 수가 다르면 관측 시각과 출처별로 따로 보존하고, 섞어서 증가분을 계산하지 않습니다.',
+ '공유 아이콘 숫자를 저장·북마크 수로 추정하지 않습니다.',
+ '팔로우는 피드에서도 할 수 있어 "팔로우 나누기 프로필 방문"을 전환율로 쓰지 않습니다.',
+ '이전 관측은 관측 시각과 함께 보여 주고 현재 수치로 표시하지 않습니다.'
+];
+
+function fgIsIso(v){return typeof v==='string'&&!isNaN(Date.parse(v));}
+function fgNum(n){return Number(n).toLocaleString('ko-KR');}
+/* 값과 단위. 미확인(null)은 0으로 바꾸지 않는다. netFollowers는 부호를 붙인다. */
+function fgFmt(key,v){
+ if(v==null)return '미확인';
+ var u=FG_UNIT[key]||'';
+ if(key==='netFollowers')return (v>0?'+':'')+fgNum(v)+u;
+ return fgNum(v)+u;
+}
+/* 조회 1만 회당 값. 분모가 0이거나 어느 한쪽이 미확인이면 계산하지 않는다. */
+function fgPer10k(part,views){
+ if(part==null||views==null||!(views>0))return null;
+ return part/views*10000;
+}
+function fgPer10kText(x){return x==null?'계산 안 함':(x>=100?x.toFixed(0):x.toFixed(1));}
+
+function fgValidateObs(o,nowIso){
+ var e=[];if(!o||typeof o!=='object')return ['관측값이 객체가 아님'];
+ if(FG_SCOPES.indexOf(o.scope)<0)e.push('scope는 '+FG_SCOPES.join(', ')+' 중 하나');
+ if(FG_STATUS.indexOf(o.status)<0)e.push('status는 '+FG_STATUS.join(', ')+' 중 하나');
+ if(typeof o.accountId!=='string'||!o.accountId.trim()||o.accountId.length>80)e.push('accountId 필요');
+ if(o.observedAt!=null&&!fgIsIso(o.observedAt))e.push('observedAt은 ISO 시각 또는 null');
+ if(o.observedAt==null&&o.status==='확인됨')e.push('관측 시각이 없으면 확인됨으로 저장할 수 없음');
+ if(o.observedAt!=null&&nowIso&&Date.parse(o.observedAt)-Date.parse(nowIso)>300000)e.push('observedAt이 미래 시각');
+ if(o.publishedAt!=null&&!fgIsIso(o.publishedAt))e.push('publishedAt은 ISO 시각 또는 null');
+ if(typeof o.source!=='string'||o.source.trim().length<2||o.source.length>300)e.push('source(출처) 2~300자');
+ if(typeof o.timezone!=='string'||!o.timezone)e.push('timezone 필요(예: Asia/Seoul)');
+ if(o.scope==='post_lifetime'){if(!/^[A-Za-z0-9_-]{6,24}$/.test(String(o.postId||'')))e.push('post_lifetime은 postId 필요');}
+ else{
+  if(o.postId!=null)e.push('계정 지표에는 postId를 넣지 않음');
+  var re=/^\d{4}-\d{2}-\d{2}$/;
+  if(!re.test(String(o.periodStart||''))||!re.test(String(o.periodEnd||'')))e.push('계정 지표는 periodStart, periodEnd(YYYY-MM-DD) 필요');
+  else if(o.periodStart>o.periodEnd)e.push('periodStart가 periodEnd보다 늦음');
+  else if(o.scope==='account_daily'&&o.periodStart!==o.periodEnd)e.push('account_daily는 하루(periodStart와 periodEnd가 같음)');
+ }
+ var m=o.metrics;
+ if(!m||typeof m!=='object'||Array.isArray(m))e.push('metrics 필요');
+ else{
+  var keys=Object.keys(m),known=0;
+  keys.forEach(function(k){
+   if(FG_METRICS.indexOf(k)<0&&FG_EXTRA.indexOf(k)<0){e.push('허용되지 않은 지표: '+k);return;}
+   var v=m[k];if(v===null)return;
+   if(typeof v!=='number'||!isFinite(v)||Math.floor(v)!==v){e.push(k+'는 정수 또는 null');return;}
+   if(v<0&&k!=='netFollowers'){e.push(k+'는 음수일 수 없음(음수는 netFollowers만 허용)');return;}
+   known++;
+  });
+  if(!known)e.push('확인된 수치가 하나도 없음');
+ }
+ return e;
+}
+function fgObsId(o){
+ return [o.scope,o.postId||o.accountId,o.periodStart||'',o.periodEnd||'',o.observedAt||'no-time',String(o.source||'').slice(0,24)].join('|').replace(/\s+/g,'_');
+}
+
+/* 마이그레이션: 기존 state.json의 스냅샷, 날짜별 조회, 글별 수치를 새 관측값 모델로 옮긴다.
+ * state.json은 읽기만 한다. 같은 입력이면 같은 id가 나와 여러 번 돌려도 중복되지 않는다. */
+function fgFromState(st){
+ var out=[];if(!st)return out;
+ var acc=(st.account&&st.account.handle)||'unknown-account',tz='Asia/Seoul';
+ (st.snapshots||[]).forEach(function(s){
+  if(!s||!s.metrics||!/^account_/.test(String(s.scope||'')))return;
+  var m=s.metrics,mm={};
+  ['views','viewers','netFollowers','reactions'].forEach(function(k){if(m[k]!==undefined)mm[k]=m[k];});
+  if(m.profileClicks!==undefined)mm.linkClicks=m.profileClicks;
+  var o={accountId:acc,postId:null,observedAt:fgIsIso(s.observedAt)?s.observedAt:null,publishedAt:null,scope:'account_period',periodStart:s.periodStart||null,periodEnd:s.periodEnd||null,timezone:tz,source:String(s.source||'기존 스냅샷').slice(0,300),evidenceRef:'state.snapshots/'+s.id,status:fgIsIso(s.observedAt)?'확인됨':'수동 입력',metrics:mm,note:String(s.note||'').slice(0,400)};
+  o.id='st-'+fgObsId(o);out.push(o);
+ });
+ (st.daily||[]).forEach(function(d){
+  if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(String(d.date||''))||typeof d.views!=='number')return;
+  var o={accountId:acc,postId:null,observedAt:null,publishedAt:null,scope:'account_daily',periodStart:d.date,periodEnd:d.date,timezone:tz,source:String(d.source||'기존 날짜별 기록').slice(0,300),evidenceRef:'state.daily/'+d.date,status:'수동 입력',metrics:{views:d.views},note:'기존 날짜별 조회 기록. 관측 시각이 저장돼 있지 않습니다.'};
+  o.id='st-'+fgObsId(o);out.push(o);
+ });
+ (st.posts||[]).forEach(function(p){
+  (p.metrics||[]).forEach(function(x){
+   if(!x||!fgIsIso(x.observedAt))return;
+   var mm={};FG_METRICS.concat(FG_EXTRA).forEach(function(k){if(x[k]!==undefined&&x[k]!==null)mm[k]=x[k];});
+   if(!Object.keys(mm).length)return;
+   var o={accountId:acc,postId:p.id,observedAt:x.observedAt,publishedAt:fgIsIso(p.publishedAt)?p.publishedAt:null,scope:'post_lifetime',periodStart:null,periodEnd:null,timezone:tz,source:'기존 글별 관측 기록(state.posts.metrics)',evidenceRef:'state.posts/'+p.id,status:'확인됨',metrics:mm,note:''};
+   o.id='st-'+fgObsId(o)+'|'+Object.keys(mm).length;out.push(o);
+  });
+ });
+ return out;
+}
+/* 저장된 관측값이 우선이고, state에서 바로 읽은 값은 같은 id가 없을 때만 더한다. */
+function fgMerge(stored,derived){
+ var seen={},out=[];
+ (stored||[]).concat(derived||[]).forEach(function(o){if(!o||!o.id||seen[o.id])return;seen[o.id]=1;out.push(o);});
+ return out;
+}
+function fgT(o){return o&&o.observedAt?Date.parse(o.observedAt):-Infinity;}
+function fgAgeText(observedAt,nowIso){
+ if(!observedAt)return '관측 시각 미확인';
+ var hrs=(Date.parse(nowIso)-Date.parse(observedAt))/3600000;
+ if(!(hrs>=0))return '관측 시각 확인 필요';
+ if(hrs<1)return '방금 관측';
+ if(hrs<24)return Math.round(hrs)+'시간 전 관측';
+ return (hrs/24).toFixed(1)+'일 전 관측(이전 관측, 현재 수치 아님)';
+}
+
+/* 게시물별 최신 관측. 서로 다른 시각의 관측을 섞지 않는다:
+ * 프로필 방문이나 팔로우가 들어 있는 가장 최근 관측 하나에서만 조회와 함께 읽는다. */
+function fgPostRows(obs,posts){
+ var byPost={},titles={};
+ (posts||[]).forEach(function(p){titles[p.id]=p;});
+ (obs||[]).forEach(function(o){if(o.scope!=='post_lifetime'||!o.postId||!o.observedAt)return;(byPost[o.postId]=byPost[o.postId]||[]).push(o);});
+ var rows=[];
+ Object.keys(byPost).forEach(function(id){
+  var list=byPost[id].slice().sort(function(a,b){return fgT(a)-fgT(b);});
+  var conv=null,last=null;
+  list.forEach(function(o){var m=o.metrics||{};if(m.views!=null)last=o;if(m.profileVisits!=null||m.follows!=null)conv=o;});
+  var o=conv||last;if(!o)return;
+  var m=o.metrics||{},p=titles[id]||{};
+  rows.push({postId:id,title:String(p.title||id).replace(/\s+/g,' ').trim(),permalink:p.permalink||null,publishedAt:o.publishedAt||(fgIsIso(p.publishedAt)?p.publishedAt:null),observedAt:o.observedAt,status:o.status,source:o.source,evidenceRef:o.evidenceRef||null,
+   views:m.views==null?null:m.views,viewers:m.viewers==null?null:m.viewers,visits:m.profileVisits==null?null:m.profileVisits,follows:m.follows==null?null:m.follows,linkClicks:m.linkClicks==null?null:m.linkClicks,
+   visitsPer10k:fgPer10k(m.profileVisits,m.views),followsPer10k:fgPer10k(m.follows,m.views),count:list.length,hasConv:!!conv});
+ });
+ rows.sort(function(a,b){var x=a.followsPer10k,y=b.followsPer10k;if(x==null&&y==null)return (b.views||0)-(a.views||0);if(x==null)return 1;if(y==null)return -1;return y-x;});
+ return rows;
+}
+function fgAccount(obs){
+ var period=[],daily=[],followers=[];
+ (obs||[]).forEach(function(o){
+  if(o.scope==='account_period')period.push(o);
+  else if(o.scope==='account_daily')daily.push(o);
+  if(o.scope!=='post_lifetime'&&o.metrics&&o.metrics.totalFollowers!=null)followers.push({value:o.metrics.totalFollowers,observedAt:o.observedAt,source:o.source,status:o.status});
+ });
+ period.sort(function(a,b){return fgT(b)-fgT(a);});
+ daily.sort(function(a,b){return String(b.periodStart).localeCompare(String(a.periodStart))||fgT(b)-fgT(a);});
+ followers.sort(function(a,b){return (b.observedAt?Date.parse(b.observedAt):0)-(a.observedAt?Date.parse(a.observedAt):0);});
+ /* 전체 팔로워만 적은 관측은 기간 합계 표에 넣지 않는다(팔로워 표에서 따로 보여 준다). */
+ var hasFlow=function(o){var m=o.metrics||{};return m.views!=null||m.viewers!=null||m.netFollowers!=null||m.linkClicks!=null;};
+ period=period.filter(hasFlow);daily=daily.filter(hasFlow);
+ return {period:period,daily:daily,followers:followers,latest:period[0]||null};
+}
+/* 혼동하기 쉬운 값이 함께 있으면 경고를 만든다. */
+function fgWarnings(obs){
+ var a=fgAccount(obs),w=[];
+ var p=a.latest,pv=p&&p.metrics?p.metrics.viewers:null;
+ a.daily.slice(0,14).forEach(function(d){
+  var dv=d.metrics&&d.metrics.views;
+  if(dv!=null&&pv!=null&&pv>0&&dv/pv>=0.5&&dv/pv<=2)w.push({kind:'daily-vs-period',text:d.periodStart+' 하루 조회 '+fgFmt('views',dv)+'와 '+p.periodStart+'~'+p.periodEnd+' 기간 조회한 사람 '+fgFmt('viewers',pv)+'은 숫자가 비슷하지만 다른 지표입니다. 앞은 하루 동안의 조회 횟수(반복 조회 포함)이고 뒤는 기간 누적 고유 조회자입니다.'});
+ });
+ var f=a.followers;
+ for(var i=0;i<f.length;i++)for(var j=i+1;j<f.length;j++){
+  var x=f[i],y=f[j];
+  if(x.value!==y.value&&x.source!==y.source&&x.observedAt&&y.observedAt&&Math.abs(Date.parse(x.observedAt)-Date.parse(y.observedAt))<=86400000){
+   w.push({kind:'follower-mismatch',text:'전체 팔로워가 화면마다 다릅니다: '+fgFmt('totalFollowers',x.value)+'('+x.source+') 와 '+fgFmt('totalFollowers',y.value)+'('+y.source+'). 두 값을 섞어 증가분을 계산하지 않고 출처별로 보존합니다.'});
+   i=f.length;break;
+  }
+ }
+ if(p&&p.metrics&&p.metrics.netFollowers!=null&&p.metrics.viewers!=null)w.push({kind:'no-backcalc',text:'기간 순 팔로워 증감 '+fgFmt('netFollowers',p.metrics.netFollowers)+'에서 방문자 수를 역산하지 않습니다. 조회한 사람은 인사이트에서 읽은 '+fgFmt('viewers',p.metrics.viewers)+'만 씁니다.'});
+ return w;
+}
+function fgMedian(a){var s=a.filter(function(x){return x!=null;}).sort(function(x,y){return x-y;});if(!s.length)return null;var n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;}
+
+/* 병목 분석: 관측 사실 / 해석 가설 / 부족한 근거 / 다음 실험을 나눈다. 비교 기준은 내 다른 글의 중앙값이다. */
+function fgBottleneck(row,rows){
+ var facts=[],hyp=[],missing=[],next=[];
+ if(!row)return {facts:facts,hypotheses:hyp,missing:['선택한 글이 없습니다.'],next:next,stage:null};
+ var others=(rows||[]).filter(function(r){return r.postId!==row.postId&&r.views!=null&&r.views>0;});
+ var medV=fgMedian(others.map(function(r){return r.visitsPer10k;})),medF=fgMedian(others.map(function(r){return r.followsPer10k;}));
+ var nV=others.filter(function(r){return r.visitsPer10k!=null;}).length,nF=others.filter(function(r){return r.followsPer10k!=null;}).length;
+ facts.push('1. 노출: 조회 '+fgFmt('views',row.views)+(row.viewers!=null?', 조회한 사람 '+fgFmt('viewers',row.viewers):'')+' (글 누적, 관측 '+row.observedAt+', '+row.status+')');
+ facts.push('2. 계정 관심: 프로필 방문 '+fgFmt('profileVisits',row.visits)+', 조회 1만 회당 '+fgPer10kText(row.visitsPer10k)+'회');
+ facts.push('3. 팔로우: '+fgFmt('follows',row.follows)+', 조회 1만 회당 '+fgPer10kText(row.followsPer10k)+'명');
+ facts.push('5. 링크 클릭: '+fgFmt('linkClicks',row.linkClicks));
+ var stage=null;
+ if(row.views==null)missing.push('조회가 미확인이라 노출 단계부터 판단할 수 없습니다.');
+ if(row.visits==null)missing.push('프로필 방문이 미확인입니다. 인사이트에서 이 글의 프로필 방문을 읽어 입력하세요.');
+ if(row.follows==null)missing.push('팔로우가 미확인입니다. 인사이트에서 이 글의 팔로우를 읽어 입력하세요.');
+ if(row.linkClicks==null)missing.push('이 글에서 나온 자료 링크 클릭은 확인된 값이 없습니다.');
+ missing.push('4. 재참여(반복 실습 참여, 재질문, 다음 글 재방문)는 이 앱에 기록이 없습니다.');
+ missing.push('5. 문의·교육 수요는 링크 클릭만으로 확인할 수 없습니다. 유효 문의 건수를 따로 기록해야 합니다.');
+ if(row.visitsPer10k!=null&&medV!=null&&nV>=3){
+  if(row.visitsPer10k<medV){stage=2;hyp.push('노출은 됐지만 계정에 대한 관심으로 덜 이어졌을 수 있습니다. 조회 1만 회당 프로필 방문이 '+fgPer10kText(row.visitsPer10k)+'회로, 내 다른 글 '+nV+'건의 중앙값 '+fgPer10kText(medV)+'회보다 낮습니다.');}
+  else hyp.push('조회 1만 회당 프로필 방문('+fgPer10kText(row.visitsPer10k)+'회)이 내 다른 글 '+nV+'건의 중앙값('+fgPer10kText(medV)+'회) 이상입니다. 글이 계정에 대한 관심을 만든 쪽으로 보입니다.');
+ }else if(row.visitsPer10k!=null)missing.push('프로필 방문을 비교할 내 다른 글이 '+nV+'건뿐이라(3건 이상 필요) 높고 낮음을 말하지 않습니다.');
+ if(row.followsPer10k!=null&&medF!=null&&nF>=3){
+  if(row.followsPer10k<medF){if(stage==null)stage=3;hyp.push('팔로우할 이유가 약했을 수 있습니다. 조회 1만 회당 팔로우가 '+fgPer10kText(row.followsPer10k)+'명으로, 내 다른 글 '+nF+'건의 중앙값 '+fgPer10kText(medF)+'명보다 낮습니다.');}
+  else hyp.push('조회 1만 회당 팔로우('+fgPer10kText(row.followsPer10k)+'명)가 내 다른 글 '+nF+'건의 중앙값('+fgPer10kText(medF)+'명) 이상입니다.');
+ }else if(row.followsPer10k!=null)missing.push('팔로우를 비교할 내 다른 글이 '+nF+'건뿐이라(3건 이상 필요) 높고 낮음을 말하지 않습니다.');
+ if(hyp.length)hyp.push('위 해석은 가설입니다. 글마다 게시일, 주제, 유입 경로가 달라 원인으로 확정할 수 없고, 프로필 방문자와 팔로우한 사람이 같은 사람인지도 추적하지 않았습니다.');
+ if(stage===2)next.push('같은 소재로 후속 글을 쓰되, 유머 뒤에 그 문제를 푸는 설명 한 단락과 짧은 실습을 붙여 올리고 24시간, 72시간 뒤 조회 1만 회당 프로필 방문을 이 글과 비교합니다.');
+ if(stage===3)next.push('글 끝에 "다음 글에서 얻을 구체적인 것" 한 줄을 넣은 후속 글을 올리고 24시간, 72시간 뒤 조회 1만 회당 팔로우를 비교합니다.');
+ next.push('프로필 소개와 고정글을 "이 계정에서 얻는 결과" 중심으로 바꾸기 전과 후의 값을 같은 기간 길이로 기록합니다. 효과는 측정 전에는 가정입니다.');
+ next.push('이 글의 24시간, 72시간 값(조회, 프로필 방문, 팔로우, 링크 클릭)을 같은 화면에서 읽어 입력합니다.');
+ return {facts:facts,hypotheses:hyp,missing:missing,next:next,stage:stage,medians:{visitsPer10k:medV,followsPer10k:medF,nVisits:nV,nFollows:nF}};
+}
+
+function fgTopic(title){
+ var t=String(title||'').replace(/\(by 메타\)\s*$/,'').replace(/["'“”‘’]/g,'').replace(/\s+/g,' ').trim();
+ return t.length>26?t.slice(0,26).trim()+'...':t;
+}
+function fgObsText(row){
+ return '조회 '+fgFmt('views',row.views)+', 프로필 방문 '+fgFmt('profileVisits',row.visits)+', 팔로우 '+fgFmt('follows',row.follows)+' (관측 '+row.observedAt+', '+row.status+')';
+}
+/* 기준 글 하나에서 후속 글 후보 3개(유입형, 전문성형, 연재형)를 만든다.
+ * 조회만 높은 글을 복제하지 않도록 후보마다 "기존 글과 다른 점"과 "팔로우할 이유"를 반드시 채운다.
+ * 내용은 규칙으로 만든 틀이며 기대 효과는 모두 가설이다. */
+function fgRecommend(row,rows){
+ if(!row)return [];
+ var topic=fgTopic(row.title),basis={postId:row.postId,title:row.title,observed:fgObsText(row)};
+ var b=fgBottleneck(row,rows);
+ var gap=b.stage===2?'조회에 비해 프로필 방문이 내 다른 글보다 낮았습니다(가설).':b.stage===3?'조회에 비해 팔로우가 내 다른 글보다 낮았습니다(가설).':'이 글의 방문·팔로우 수준을 내 다른 글과 비교할 근거가 아직 부족합니다.';
+ var rules=['제목 첫 줄 끝에 (by 메타)','본문은 제목 제외 500자 이내','첫 두 줄은 장면·대화·반전','창작 상황극을 실제 사건처럼 쓰지 않음','짧은 실습과 확인 가능한 완료 기준','실습은 실행 확인 또는 미검증 표시','GitHub·코드·출처는 댓글에 분리'];
+ return [
+  {type:'유입형',goal:'넓게 읽히게 하되 계정까지 오게 만든다',basis:basis,why:gap,
+   reader:'"'+topic+'" 상황을 겪어 본 일반 독자',problem:'웃고 지나가지만 그 상황을 어떻게 풀지는 모른다',
+   newContent:'같은 소재의 다른 장면(다른 인물이나 다른 순간)으로 시작하고, 웃음 뒤에 "그래서 이렇게 하면 된다" 한 단락을 붙입니다. 기존 글의 제목과 첫 줄은 다시 쓰지 않습니다.',
+   followReason:'이 계정이 웃긴 장면 뒤에 항상 바로 써먹을 해결 한 가지를 준다는 것을 보여 줍니다.',
+   nextAction:'본문의 1분 실습을 해 보고 결과를 답글로 남기기',
+   opening:'첫 두 줄: 누구나 겪는 장면 한 컷과 반전 대사 한 줄',practice:'실습: 지금 쓰는 AI에게 본문의 질문 한 줄을 그대로 넣어 보기. 완료 기준: 답이 본문 예시와 같은 형식으로 나오면 완료.',
+   title:topic+' 다음 장면 (by 메타)',hypothesis:'유머로 들어온 독자가 해결 단락을 보고 프로필을 열 수 있다는 가설입니다. 측정 전에는 효과를 말할 수 없습니다.',rules:rules},
+  {type:'전문성형',goal:'독자의 실제 문제를 구체적으로 풀어 팔로우할 이유를 만든다',basis:basis,why:gap,
+   reader:'"'+topic+'" 때문에 실제로 일이 막힌 실무자나 학습자',problem:'개념은 들었지만 내 일에 어떻게 적용하는지 모른다',
+   newContent:'기존 글이 다루지 않은 "적용 순서 3단계"와 흔한 실수 1가지를 씁니다. 용어 설명보다 독자의 일에서 무엇이 달라지는지를 먼저 씁니다.',
+   followReason:'이 계정을 팔로우하면 같은 주제의 적용 사례와 실습을 이어서 받을 수 있다는 것을 구체적 예고 한 줄로 보여 줍니다.',
+   nextAction:'댓글의 실습 자료를 열어 1단계만 해 보기',
+   opening:'첫 두 줄: 독자가 막히는 순간의 짧은 대화와 반전',practice:'실습: 내 업무 하나를 골라 3단계 표에 채워 보기. 완료 기준: 세 칸이 모두 한 줄씩 채워지면 완료.',
+   title:topic+' 실제로 쓰는 순서 (by 메타)',hypothesis:'설명형 글이 조회는 작아도 프로필 방문과 팔로우가 컸던 내 과거 관측과 같은 방향일 수 있다는 가설입니다. 글마다 조건이 달라 보장하지 않습니다.',rules:rules},
+  {type:'연재형',goal:'앞 글을 읽은 독자가 다시 오게 만든다',basis:basis,why:gap,
+   reader:'기준 글을 이미 읽은 독자',problem:'앞 글을 읽고 생긴 다음 질문("그래서 그다음은?")이 풀리지 않았다',
+   newContent:'기준 글의 다음 질문 하나만 다룹니다. 앞 글을 한 줄로만 요약하고 나머지는 새 내용으로 채웁니다.',
+   followReason:'다음 편에서 다룰 질문을 글 끝에 한 줄로 예고해, 팔로우하면 이어지는 답을 놓치지 않는다는 것을 보여 줍니다.',
+   nextAction:'다음 편에서 다뤘으면 하는 질문을 답글로 남기기',
+   opening:'첫 두 줄: 앞 글을 본 사람이 던질 법한 질문 한 줄과 예상 밖의 답',practice:'실습: 앞 글의 실습 결과에 한 단계만 더하기. 완료 기준: 이전 결과와 달라진 점을 한 문장으로 적으면 완료.',
+   title:topic+' 그다음 질문 (by 메타)',hypothesis:'연재가 재방문과 재질문을 늘린다는 것은 가설입니다. 재참여는 답글·재질문 수를 따로 기록해야 확인됩니다.',rules:rules}
+ ];
+}
+
+/* 제작 메모가 글에 그대로 남았는지 찾는다(예: "대중적인 공감과 바이럴을 노리는 글"). */
+var FG_MEMO=[/바이럴을?\s*(노리|유도|겨냥|위한)/,/대중적인?\s*공감/,/조회\s*수?를?\s*(노리|올리기\s*위)/,/(제작|작성|기획)\s*메모/,/(노리는|겨냥한)\s*글(입니다|임|이다)?\s*[.。]?\s*$/m,/후킹\s*(포인트|문구|문장)/,/타깃\s*독자\s*[:：]/,/프롬프트\s*[:：]/,/요청하신\s*(대로|글|내용)/];
+function fgMemoLeak(text){
+ var s=String(text||''),hits=[];
+ FG_MEMO.forEach(function(re){var m=re.exec(s);if(m){var line=s.slice(0,m.index).split('\n').length-1;hits.push(s.split('\n')[line].trim().slice(0,60));}});
+ return hits.filter(function(x,i){return hits.indexOf(x)===i;});
+}
+/* 후속 글 작성 규칙 점검. ok가 false이고 warn이 없으면 고쳐야 하는 항목, warn이면 권고다. */
+function fgDraftChecks(title,body,comment){
+ var t=String(title||''),b=String(body||''),c=String(comment||''),n=Array.from(b).length,out=[];
+ out.push({key:'meta',ok:/\(by 메타\)$/.test(t.split('\n')[0].trim()),t:'제목 첫 줄 끝에 (by 메타)'});
+ out.push({key:'len',ok:n<=500,t:'본문 '+n+'/500자(제목 제외)'});
+ var leak=fgMemoLeak(t+'\n'+b+'\n'+c);
+ out.push({key:'memo',ok:!leak.length,t:leak.length?'제작 메모로 보이는 문구가 글에 남음: "'+leak[0]+'"':'제작 메모 문구(바이럴·공감 노림 등) 없음'});
+ var beg=(b.match(/팔로우\s*(하세요|해\s*주세요|부탁|해주세요|하기)/g)||[]).length;
+ out.push({key:'beg',ok:beg<=1,warn:beg>1,t:beg>1?'"팔로우하세요" 류 문구가 '+beg+'번 반복됨. 다음에 얻을 구체적인 가치로 바꾸세요':'팔로우 요청 문구 반복 없음'});
+ var value=/(다음\s*(글|편|에는|에서)|이어서|이어지는|시리즈|매주|프로필에|고정글)/.test(b);
+ out.push({key:'value',ok:value,warn:!value,t:value?'다음에 얻을 것을 알려 주는 문장 있음':'독자가 이 계정을 다시 볼 이유(다음 글에서 얻을 것)가 본문에 없음(권고)'});
+ var lines=b.split('\n').filter(function(x){return x.trim();}).slice(0,2).join('\n');
+ var scene=/["“”'‘’]|[가-힣A-Za-z]{1,8}\s*[:：]|[?!？！]|ㅋ|…/.test(lines);
+ out.push({key:'scene',ok:scene,warn:!scene,t:scene?'첫 두 줄이 장면·대화·반전 형태':'첫 두 줄이 설명문으로 보임. 장면·대화·반전으로 시작하세요(권고)'});
+ var practice=/(해보기|실습|따라\s*하기)/.test(b+'\n'+c),done=/(완료\s*기준|되면\s*(완료|성공)|나오면\s*(완료|성공)|확인\s*방법)/.test(b+'\n'+c);
+ out.push({key:'practice',ok:practice&&done,warn:!(practice&&done),t:practice?(done?'짧은 실습과 완료 기준 있음':'실습은 있으나 확인 가능한 완료 기준이 없음(권고)'):'짧은 실습이 없음(권고)'});
+ var gh=/https?:\/\/github\.com\//.test(b);
+ out.push({key:'split',ok:!gh,warn:gh,t:gh?'GitHub 링크가 본문에 있음. 출처와 코드는 댓글로 분리하세요(권고)':'GitHub·출처는 본문과 분리'});
+ return out;
+}
+
+/* 24시간, 72시간 관측 점검표: 최근에 올린 글 가운데 방문·팔로우 값이 아직 없는 글을 찾는다. */
+function fgWatch(posts,obs,nowIso,days){
+ var now=Date.parse(nowIso),limit=(days||7)*86400000,by={};
+ (obs||[]).forEach(function(o){if(o.scope==='post_lifetime'&&o.postId&&o.observedAt)(by[o.postId]=by[o.postId]||[]).push(o);});
+ var out=[];
+ (posts||[]).forEach(function(p){
+  if(!fgIsIso(p.publishedAt))return;
+  var pubT=Date.parse(p.publishedAt),age=now-pubT;if(!(age>=0)||age>limit)return;
+  var has=function(h){return (by[p.id]||[]).some(function(o){var m=o.metrics||{};return (m.profileVisits!=null||m.follows!=null)&&Date.parse(o.observedAt)-pubT>=h*3600000;});};
+  var h24=has(24),h72=has(72),ageH=age/3600000,need=null;
+  if(ageH>=72&&!h72)need='72시간 값 입력 필요';
+  else if(ageH>=24&&!h24)need='24시간 값 입력 필요';
+  else if(ageH<24)need='24시간이 지나면 입력('+new Date(pubT+86400000).toISOString()+' 이후)';
+  else if(!h72)need='72시간이 지나면 입력('+new Date(pubT+259200000).toISOString()+' 이후)';
+  out.push({postId:p.id,title:String(p.title||'').replace(/\s+/g,' ').slice(0,60),publishedAt:p.publishedAt,ageHours:Math.round(ageH),has24:h24,has72:h72,need:need,due:ageH>=24&&(!h24||(ageH>=72&&!h72))});
+ });
+ out.sort(function(a,b){return Date.parse(b.publishedAt)-Date.parse(a.publishedAt);});
+ return out;
+}
+
+/* 팔로워 목표. 저장된 목표가 없으면 "지금보다 1,000명 순증"을 가정으로 보여 준다(assumed).
+ * 현재 값은 기준선과 같은 출처의 가장 최근 관측만 쓴다(화면마다 다른 팔로워 수를 섞지 않는다).
+ * 달성 예상일 같은 예측은 만들지 않는다. */
+var FG_GOAL_DEFAULT_GAIN=1000;
+function fgGoal(saved,obs){
+ var f=fgAccount(obs).followers.filter(function(x){return x.value!=null;});
+ var pick=function(src){var same=f.filter(function(x){return x.source===src;});return same[0]||null;};
+ var prof=f.filter(function(x){return /프로필/.test(String(x.source||''));})[0]||f[0]||null;
+ var g=null;
+ if(saved&&typeof saved.target==='number'&&saved.target>0){
+  g={target:saved.target,baseline:saved.baselineValue==null?null:saved.baselineValue,baselineAt:saved.baselineAt||null,source:saved.baselineSource||null,setAt:saved.setAt||null,assumed:false};
+ }else if(prof){
+  g={target:prof.value+FG_GOAL_DEFAULT_GAIN,baseline:prof.value,baselineAt:prof.observedAt||null,source:prof.source,setAt:null,assumed:true};
+ }else return {ok:false,reason:'전체 팔로워 관측이 없어 목표를 계산할 수 없습니다. "관측값 직접 입력"에서 전체 팔로워를 넣으세요.'};
+ var cur=(g.source&&pick(g.source))||prof;
+ g.ok=true;g.current=cur?cur.value:null;g.currentAt=cur?cur.observedAt:null;g.currentSource=cur?cur.source:null;g.currentStatus=cur?cur.status:null;
+ g.gained=(g.current!=null&&g.baseline!=null)?g.current-g.baseline:null;
+ g.remaining=g.current==null?null:Math.max(0,g.target-g.current);
+ g.reached=g.current!=null&&g.current>=g.target;
+ g.span=(g.baseline!=null)?g.target-g.baseline:null;
+ g.pct=(g.gained!=null&&g.span>0)?Math.max(0,Math.min(100,Math.round(g.gained/g.span*100))):null;
+ return g;
+}
+function fgGoalText(g){
+ if(!g||!g.ok)return (g&&g.reason)||'목표 없음';
+ return '목표 전체 팔로워 '+fgFmt('totalFollowers',g.target)+(g.assumed?'(가정: 기준선 '+fgFmt('totalFollowers',g.baseline)+'에서 1,000명 순증, 아직 확정 전)':'(기준선 '+fgFmt('totalFollowers',g.baseline)+')')+', 현재 '+fgFmt('totalFollowers',g.current)+(g.currentAt?'(관측 '+g.currentAt+', '+g.currentStatus+')':'')+', 남은 수 '+fgFmt('totalFollowers',g.remaining);
+}
+/* 화면 맨 위에 항상 보여 주는 결론과 시사점. 저장된 관측값에서만 만들고, 예측이나 업계 기준은 쓰지 않는다. */
+function fgConclusion(obs,rows,goal,watch){
+ var a=fgAccount(obs),p=a.latest,m=p&&p.metrics||{};
+ var best=(rows||[]).filter(function(r){return r.followsPer10k!=null;})[0]||null;
+ var big=(rows||[]).filter(function(r){return r.views!=null&&r.followsPer10k!=null;}).sort(function(x,y){return y.views-x.views;})[0]||null;
+ var due=(watch||[]).filter(function(x){return x.due;}).length,recent=(watch||[]).length;
+ var accRate=fgPer10k(m.netFollowers==null?null:m.netFollowers,m.views==null?null:m.views);
+ var c=[],imp=[];
+ if(big&&best&&big.postId!==best.postId)c.push('노출은 확보됐지만 팔로우로 이어진 글은 따로 있었습니다. 조회가 가장 큰 글은 조회 1만 회당 팔로우 '+fgPer10kText(big.followsPer10k)+'명, 가장 높은 글은 '+fgPer10kText(best.followsPer10k)+'명입니다.');
+ else if(best)c.push('팔로우 관측이 있는 글 가운데 조회 1만 회당 팔로우가 가장 높은 값은 '+fgPer10kText(best.followsPer10k)+'명입니다.');
+ else c.push('글별 프로필 방문·팔로우 관측이 없어 어떤 글이 팔로워를 만들었는지 아직 말할 수 없습니다.');
+ if(goal&&goal.ok)c.push(goal.reached?'팔로워 목표 '+fgFmt('totalFollowers',goal.target)+'에 도달했습니다(현재 '+fgFmt('totalFollowers',goal.current)+').':'팔로워 목표 '+fgFmt('totalFollowers',goal.target)+'까지 '+fgFmt('totalFollowers',goal.remaining)+' 남았습니다(현재 '+fgFmt('totalFollowers',goal.current)+(goal.assumed?', 목표는 가정':'')+').');
+ if(p&&m.views!=null&&m.netFollowers!=null)imp.push({text:'조회가 늘어도 팔로워는 그만큼 늘지 않았습니다. '+p.periodStart+'~'+p.periodEnd+' 조회 '+fgFmt('views',m.views)+'에 순 팔로워 '+fgFmt('netFollowers',m.netFollowers)+'로, 조회 1만 회당 순 팔로워는 '+fgPer10kText(accRate)+'명입니다(계정 기간 값의 산술, 전환율 아님).',action:'새 글의 목표를 조회가 아니라 "조회 1만 회당 프로필 방문과 팔로우"로 둡니다.'});
+ if(big&&best&&big.postId!==best.postId)imp.push({text:'넓게 퍼진 글("'+big.title.slice(0,18)+'")과 팔로워를 만든 글("'+best.title.slice(0,18)+'")이 다릅니다. 글마다 게시일·주제·유입 경로가 달라 원인으로 단정할 수는 없습니다.',action:'유머로 시작한 글에도 그 문제를 푸는 설명 한 단락, 짧은 실습, 다음에 얻을 것 한 줄을 붙입니다(3단계 초안에 자동 반영).'});
+ if(goal&&goal.ok&&!goal.reached)imp.push({text:'목표까지 '+fgFmt('totalFollowers',goal.remaining)+'이 남았고'+(m.netFollowers!=null?', 가장 최근 30일 순증은 '+fgFmt('netFollowers',m.netFollowers)+'입니다':'')+'. 달성 시점은 예측하지 않습니다.',action:'프로필 소개와 고정글을 "이 계정에서 얻는 결과" 중심으로 바꾸고, 바꾸기 전과 후의 값을 같은 기간 길이로 기록합니다(효과는 측정 전에는 가정).'});
+ imp.push({text:recent?('최근 7일 글 '+recent+'건 중 24시간·72시간 방문·팔로우 값이 빠진 글이 '+due+'건입니다.'):'최근 7일 안에 게시 시각이 기록된 글이 없습니다.',action:due?'새 글을 더 올리기 전에 빠진 값을 먼저 입력합니다.':'새 글을 올리면 24시간, 72시간 값을 같은 화면에서 읽어 입력합니다.'});
+ imp.push({text:'팔로워가 곧 충성 독자는 아닙니다. 재참여(반복 실습 참여, 재질문)와 유효 문의는 이 앱에 기록이 없습니다.',action:'글마다 독자가 할 행동 하나(실습 결과 답글 등)를 넣고 답글·재질문 수를 따로 셉니다.'});
+ return {conclusion:c.join(' '),implications:imp,basis:'저장된 관측값 기준이며 수동 입력 값은 앱이 직접 확인하지 않았습니다. 상관일 뿐 인과가 아니고, 예측과 업계 평균은 쓰지 않습니다.'};
+}
+var FG_WRITE_RULES=['제목 첫 줄 끝에 정확히 (by 메타)를 붙인다.','본문은 제목을 제외하고 500자 이내로 쓴다.','첫 두 줄은 장면·대화·반전으로 시작한다.','설명문보다 자연스럽고 재미있는 문장으로 쓴다.','창작 상황극을 실제 사건처럼 쓰지 않는다.','짧은 실습과 확인 가능한 완료 기준을 넣는다.','실습 미실행과 실행 검증 완료를 구분해 표시한다.','관련 GitHub 링크는 실제 존재와 용도를 확인하고, 공식 구현과 대체 도구를 구분한다.','GitHub·코드·출처 설명은 본문이 아니라 댓글 영역에 둔다.','"팔로우하세요"를 반복하지 말고 다음 글에서 얻을 구체적인 가치를 한 줄로 보여 준다.','"바이럴을 노리는 글" 같은 제작 메모나 지시문을 글에 남기지 않는다.','확인되지 않은 숫자를 사실처럼 쓰지 않는다.'];
+/* 글쓰기 AI에 붙여 넣는 프롬프트. 관측 사실과 시사점, 고른 후보를 넣는다. */
+function fgWritingPrompt(ctx){
+ var c=ctx.conclusion,g=ctx.goal,p=ctx.pick,L=[];
+ L.push('너는 Threads 계정 @'+String(ctx.accountId||'').replace(/^@/,'')+'의 글을 쓰는 작가다. 목표는 조회수가 아니라 팔로워 성장과 독자 재참여다.');
+ L.push('');L.push('[목표]');L.push(fgGoalText(g));
+ L.push('');L.push('[관측에서 나온 결론]');L.push(c.conclusion);
+ L.push('');L.push('[시사점]');c.implications.forEach(function(x,i){L.push((i+1)+'. '+x.text+' 할 일: '+x.action);});
+ var wd=(ctx.directives||[]).map(function(d){return typeof d==='string'?d:String(d&&d.text||'');}).filter(Boolean);
+ if(wd.length){L.push('');L.push('[운영 방침]');wd.forEach(function(d,i){L.push((i+1)+'. '+d);});}
+ if(p){L.push('');L.push('[이번 글의 방향: '+p.type+']');L.push('근거가 된 기존 글: '+p.basis.title+' / '+p.basis.observed);L.push('독자와 문제: '+p.reader+' / '+p.problem);L.push('기존 글과 다른 새 내용: '+p.newContent);L.push('팔로우할 이유: '+p.followReason);L.push('독자가 다음에 할 행동 하나: '+p.nextAction);L.push('제목 예시: '+p.title);}
+ else{L.push('');L.push('[이번 글의 방향]');L.push('유입형(누구나 아는 상황과 반전), 전문성형(독자의 실제 문제 해결), 연재형(앞 글의 다음 질문) 중 하나를 고르고, 고른 이유를 글 밖에 한 줄로 적어라.');}
+ if(ctx.topic){L.push('');L.push('[주제]');L.push(String(ctx.topic));}
+ L.push('');L.push('[작성 규칙]');FG_WRITE_RULES.forEach(function(r,i){L.push((i+1)+'. '+r);});
+ L.push('');L.push('[출력 형식]');L.push('1) 본문(제목 포함) 2) 댓글 1: GitHub 출처와 용도(공식 구현인지 대체 도구인지) 3) 댓글 2: 실습 코드나 순서, 완료 기준, 실행 확인 여부 4) 이 글이 팔로우로 이어질 이유 한 줄(가설임을 표시)');
+ L.push('');L.push('[하지 말 것]');L.push('게시, 댓글 등록, 팔로우, 프로필 수정은 하지 않는다. 글만 쓴다. 기대 효과를 보장하는 표현을 쓰지 않는다.');
+ return L.join('\n');
+}
+/* 3단계의 AI 다듬기 요청에 붙이는 짧은 지시(지시함 글자 수 제한 때문에 짧게). */
+function fgPromptBrief(ctx){
+ var g=ctx.goal,p=ctx.pick,L=['[팔로워 성장 기준(글에 그대로 쓰지 말고 반영)]','목표는 조회가 아니라 팔로워 성장과 재참여다. '+(g&&g.ok?fgGoalText(g):'')];
+ L.push('결론: '+String(ctx.conclusion.conclusion).slice(0,220));
+ if(p)L.push('방향('+p.type+'): 팔로우할 이유는 "'+p.followReason.slice(0,90)+'", 독자가 할 행동은 "'+p.nextAction+'"');
+ L.push('규칙: 유머 뒤에 문제를 푸는 설명과 짧은 실습(완료 기준 포함), 끝에 다음 글에서 얻을 것 한 줄. "팔로우하세요" 반복 금지. 제작 메모·지시문을 글에 남기지 말 것.');
+ return L.join('\n');
+}
+/* 코딩 에이전트(Claude Code 등)에 붙여 넣는 프롬프트. 현재 구현과 시사점에서 다음 개선 작업을 만든다. */
+function fgCodingPrompt(ctx){
+ var c=ctx.conclusion,g=ctx.goal,L=[];
+ L.push('AItutor21 AI교육 스튜디오(로컬 Node 앱)의 "팔로워 성장" 기능을 개선해줘. 이번 요청은 앱 기능 개발이다. 자동 게시 재개, 실제 게시·댓글·팔로우·프로필 수정 권한은 부여하지 않는다.');
+ L.push('');L.push('[먼저 읽을 것]');L.push('CLAUDE.md, README.md, follower-core.js(계산), follower-ui.js(화면), follower-api.mjs(저장·마이그레이션), adapt-write.js와 writing-start.js(3단계 초안), test-follower.mjs');
+ L.push('');L.push('[현재 상태(앱의 관측값 기준)]');L.push('목표: '+fgGoalText(g));L.push('결론: '+c.conclusion);
+ L.push('');L.push('[시사점]');c.implications.forEach(function(x,i){L.push((i+1)+'. '+x.text);});
+ var cd=(ctx.directives||[]).map(function(d){return typeof d==='string'?d:String(d&&d.text||'');}).filter(Boolean);
+ if(cd.length){L.push('');L.push('[운영 방침(사용자가 저장한 것)]');cd.forEach(function(d,i){L.push((i+1)+'. '+d);});}
+ L.push('');L.push('[이미 구현된 것(다시 만들지 말 것)]');
+ ['관측값 모델(scope, 관측 시각, 기간, 출처, 상태)과 state.json 마이그레이션','지표 혼동 경고, 계정·게시물 지표 분리, 조회 1만 회당 방문·팔로우','병목 분석(관측 사실, 해석 가설, 부족한 근거, 다음 실험)','후속 글 3개 추천(유입형, 전문성형, 연재형)과 3단계 초안 반영','분석 게시판(자동 추가 기본 OFF), 24·72시간 관측 점검표, 팔로워 목표 카드','운영 방침 저장과 1·2·3단계 지침 자동 첨부(/api/follower/guidance, node follower-api.mjs guidance --step N)'].forEach(function(x){L.push('- '+x);});
+ L.push('');L.push('[다음 개선 작업(우선순위 순)]');
+ var tasks=['재참여 기록 추가: 글마다 답글 수, 재질문 수, 실습 결과 답글 수, 유효 문의 건수를 수동 입력하는 관측 항목과 표를 만든다(미확인은 null).','프로필·고정글 실험 기록: 바꾼 날짜와 내용, 바꾸기 전후 같은 기간 길이의 순 팔로워와 프로필 방문을 나란히 보여 준다. 효과를 단정하는 문구는 넣지 않는다.','24·72시간 점검표에서 바로 입력: 점검표의 각 행에 입력 버튼을 달아 해당 글과 관측 시각이 채워진 입력 폼을 연다.','2단계 "상위 글 원인 분석"에 팔로워 기준 보기 추가: 방문·팔로우 관측이 있는 글이 20건 이상일 때만 조회 1만 회당 팔로우 상위 글의 특징을 계산하고, 그 미만이면 표본 부족이라고 표시한다.','1단계 글감 추천에 약한 가산점: 내 글 중 조회 1만 회당 팔로우 상위 글과 같은 태그·소재의 글감을 표시하되 "약한 신호"로 표기한다.'];
+ tasks.forEach(function(x,i){L.push((i+1)+'. '+x);});
+ L.push('');L.push('[지켜야 할 규칙]');
+ ['index.html은 직접 고치지 않는다. 화면 모듈을 고친 뒤 node sync-interactions.mjs를 실행한다.','state.json의 posts, snapshots, mineUpdates, globalTopic은 apply-mine.mjs, apply-research.mjs로만 바꾼다. 팔로워 성장 데이터는 follower-growth.json에 추가만 한다.','조회는 회, 조회한 사람과 팔로우는 명으로 표시하고 미확인은 null로 둔다. 분모가 0이거나 미확인이면 계산하지 않는다.','"팔로우 나누기 프로필 방문"을 전환율로 쓰지 않는다. 업계 평균, 성공 점수, 달성 예상일을 출처 없이 만들지 않는다.','모든 화면에 결론과 추천(verdict-ui.js의 pgVerdict)이 있어야 하고, 표는 좁은 폭에서 가로 스크롤(.tablewrap)이 돼야 한다.','한국어 UI, 과장 없는 문구, 이모지와 em dash 금지.','시험을 추가하고 node test-follower.mjs, node test-adapt-write.mjs, node validate-state.mjs, node build-share.mjs(privacyAudit: passed)를 통과시킨다.','개인 수치가 든 follower-growth.json, state.json은 git에 넣지 않는다.'].forEach(function(x,i){L.push((i+1)+'. '+x);});
+ L.push('');L.push('[완료 보고]');L.push('무엇을 고쳤는지, 시험 결과(통과 수와 실패 내용), 확인하지 못한 것을 구분해서 알려줘.');
+ return L.join('\n');
+}
+/* 1·2·3단계에 항상 붙는 지침. 저장된 운영 방침(사용자가 저장한 문장)과 현재 관측에서 나온 결론·시사점으로 만든다.
+ * 앱은 모델을 학습시키지 않는다. "학습"은 이 지침을 저장해 두고 단계를 실행할 때마다 다시 읽어 붙이는 방식이다. */
+var FG_STEP_RULES={
+ 1:['반응 수(추천, 좋아요, 별)만으로 고르지 않는다. 독자의 실제 문제를 풀고 짧은 실습으로 이어질 수 있는 소재를 먼저 표시한다.','GitHub 소스가 실제로 있고 용도가 확인되는 글감을 우선한다(공식 구현과 대체 도구 구분).','해외 글에는 팔로우 데이터가 없으므로 "팔로워를 만든 해외 글"이라고 쓰지 않는다. 내 글 중 조회 1만 회당 팔로우가 높았던 글과 같은 소재는 약한 신호로만 표시한다.','조사 결과에는 관측 시각과 출처 수준을 적고, 확인하지 못한 수치는 미확인으로 둔다.'],
+ 2:['조회 순이 아니라 조회 1만 회당 프로필 방문과 팔로우 순으로 본다. 조회는 회, 조회한 사람과 팔로우는 명으로 쓴다.','계정 지표(기간 합계, 날짜별)와 게시물 지표를 섞지 않는다. 하루 조회수를 방문자 수로 읽지 않는다.','글마다 24시간, 72시간에 조회, 프로필 방문, 팔로우, 링크 클릭을 같은 화면에서 읽어 기록한다. 한두 건을 골라 끝까지 추적하는 것부터 한다.','유입 출처(예: Instagram 비중)는 그 글 한 편의 조회 출처이며 계정 전체 방문자나 내 Instagram 팔로워를 뜻하지 않는다.','팔로우 나누기 프로필 방문을 전환율로 쓰지 않고, 팔로워 증가로 방문자를 역산하지 않는다.'],
+ 3:['유머로 시작해도 그 문제를 푸는 설명 한 단락과 짧은 실습(확인 가능한 완료 기준)을 붙인다.','끝에 다음 글에서 얻을 구체적인 것을 한 줄로 보여 준다. "팔로우하세요"를 반복하지 않는다.','제목 첫 줄 끝에 (by 메타), 본문은 제목 제외 500자 이내, 첫 두 줄은 장면·대화·반전으로 쓴다.','GitHub·코드·출처는 댓글에 두고, 실습은 실행 확인 또는 미검증을 표시한다.','제작 메모나 지시문을 글에 남기지 않는다. 게시는 하지 않고 초안과 복사까지만 한다.']
+};
+var FG_STEP_NAME={1:'1. 해외 인기글 조사',2:'2. 내 글 반응 분석',3:'4. 스레드 자동화'};
+/* 지침 번호(1 조사, 2 내 글, 3 글쓰기)와 메뉴 번호(1~5)의 대응, 메뉴별 기본 프롬프트 */
+var FG_STEP_MENU={1:1,2:2,3:4};
+var FG_MENU_NAME={1:'1. 해외 인기글 조사',2:'2. 내 글 반응 분석',3:'3. 팔로워 늘리기 분석',4:'4. 스레드 자동화',5:'5. 유료 강의 판매'};
+var FG_MENU_PROMPT={1:'해외에서 반응이 큰 AI 교육 글을 찾아 줘. 실습과 GitHub 소스가 함께 있는 글을 우선하고, 반응 수치와 관측 시점을 같이 적어 줘.',2:'내 스레드 글의 조회, 프로필 방문, 팔로우를 글별로 비교해 줘. 조회 순이 아니라 조회 1만 회당 팔로우 순으로 보고, 팔로우로 이어진 글의 공통점을 알려 줘.',3:'팔로워 목표까지 남은 수와 병목을 알려 주고, 팔로우할 이유가 있는 실습형 후속 글(2탄) 주제를 3개 제안해 줘.',4:'해외 인기글 참조해서 AI 교육 관련된 인기 끌만한 재미있는 스레드 글 써줘',5:'팔로우가 잘 붙은 글의 주제에서 유료 강의 주제 후보를 뽑고, 판매 전에 수요(문의 건수)를 어떻게 확인할지 알려 줘.'};
+function fgGuidance(ctx){
+ var dirs=(ctx.directives||[]).map(function(d){return typeof d==='string'?d:String(d&&d.text||'');}).filter(Boolean);
+ return {goal:fgGoalText(ctx.goal),conclusion:ctx.conclusion.conclusion,implications:ctx.conclusion.implications,directives:dirs,steps:FG_STEP_RULES,pick:ctx.pick||null,courses:ctx.courses||[],menuPrompts:ctx.menuPrompts||{}};
+}
+/* 단계 하나에 붙이는 지침 글. 지시함 요청(5,000자 제한)에 넣을 수 있게 짧게 만든다. */
+function fgGuidanceText(g,step,max){
+ var L=['[팔로워 성장 지침: '+(FG_STEP_NAME[step]||'공통')+'에 반영(글에 그대로 쓰지 말 것)]','목표: 조회가 아니라 팔로워 성장과 독자 재참여, 그리고 실효 수치(프로필 방문, 팔로우, 링크 클릭, 문의)로의 전환. '+g.goal,'결론: '+g.conclusion];
+ if(g.directives.length){L.push('운영 방침:');g.directives.forEach(function(d,i){L.push((i+1)+') '+d);});}
+ var mp=(g.menuPrompts||{})[FG_STEP_MENU[step]];if(mp&&mp.text)L.push('이 메뉴에 저장된 프롬프트(사용자 입력): '+String(mp.text).slice(0,400));
+ L.push('이 단계에서 지킬 것:');(FG_STEP_RULES[step]||[]).forEach(function(r,i){L.push((i+1)+') '+r);});
+ if(step===3){var fx=(g.courses||[]).filter(function(c){return c.status==='확정';});L.push(fx.length?'판매 안내: 확정된 강의('+fx.map(function(c){return c.name;}).join(', ')+')만 안내할 수 있다. 본문은 문제 해결 중심으로 쓰고 강의 안내는 댓글이나 프로필 링크에 두며, 수수료를 받는 제휴 판매임을 표시한다.':'판매 안내: 확정된 강의가 없으므로 글에서 강의 판매, 가격, 할인을 언급하지 않는다.');}
+ if(step===3&&g.pick)L.push('이번 글의 방향('+g.pick.type+'): 팔로우할 이유는 "'+g.pick.followReason+'", 독자가 할 행동은 "'+g.pick.nextAction+'"');
+ var t=L.join('\n'),a=Array.from(t);max=max||2200;
+ return a.length>max?a.slice(0,max-1).join('')+'…':t;
+}
+/* 5. 유료 강의 판매: 노출에서 판매까지의 단계별 관측값. 서로 다른 지표라 단계 사이의 비율은 만들지 않는다
+ * (예외: 조회 1만 회당 링크 클릭은 같은 관측 안의 산술값). 가격, 수수료, 매출은 등록된 값만 보여 주고 추정하지 않는다. */
+var FG_SALES_CHECK=['판매할 강의(상품명, 제공 회사)가 확정됐는가','가격과 추가 비용이 확정됐는가','수수료 조건(비율 또는 금액, 정산 시점)이 문서로 확정됐는가','결제 링크와 수강 전달 경로가 실제로 동작하는가','환불 규정과 문의 창구가 정해졌는가','글과 프로필에 수수료를 받는 제휴 판매임을 표시하는가(추천·보증 광고의 경제적 이해관계 표시 기준은 직접 확인 필요)','강의 링크 클릭, 유효 문의, 판매 건수를 기록할 방법이 있는가'];
+function fgFunnel(obs){
+ var a=fgAccount(obs),p=a.latest,m=(p&&p.metrics)||{};
+ var biz=(obs||[]).filter(function(o){return o.scope!=='post_lifetime'&&o.metrics&&(o.metrics.inquiries!=null||o.metrics.sales!=null);}).sort(function(x,y){return fgT(y)-fgT(x);})[0]||null,bm=(biz&&biz.metrics)||{};
+ var f=a.followers[0]||null,per=p?p.periodStart+'~'+p.periodEnd:'기간 미확인',bper=biz?biz.periodStart+'~'+biz.periodEnd:'기록 없음';
+ var st=function(label,key,v,src,scope){return {label:label,key:key,value:v==null?null:v,text:fgFmt(key,v==null?null:v),scope:scope,observedAt:src?src.observedAt:null,status:src?src.status:'미확인'};};
+ return {period:p,biz:biz,stages:[st('1. 노출: 조회','views',m.views,p,per),st('1. 노출: 조회한 사람','viewers',m.viewers,p,per),st('2. 팔로워: 기간 순증','netFollowers',m.netFollowers,p,per),st('2. 팔로워: 전체','totalFollowers',f?f.value:null,f,f?'시점 값':'기록 없음'),st('3. 관심: 링크 클릭','linkClicks',m.linkClicks,p,per),st('4. 문의: 유효 문의','inquiries',bm.inquiries,biz,bper),st('5. 판매: 강의 판매','sales',bm.sales,biz,bper)],linkPer10k:fgPer10k(m.linkClicks==null?null:m.linkClicks,m.views==null?null:m.views)};
+}
+function fgSalesConclusion(funnel,courses,goal){
+ var c=[],imp=[],list=courses||[],fixed=list.filter(function(x){return x.status==='확정';});
+ var g=function(k){var s=funnel.stages.filter(function(x){return x.key===k;})[0];return s?s.value:null;};
+ if(!list.length)c.push('판매할 유료 강의가 아직 등록되지 않았습니다.');
+ else if(!fixed.length)c.push('등록된 강의 '+list.length+'건이 모두 미확정입니다. 가격과 수수료 조건이 확정되기 전에는 판매 글을 쓰지 않습니다.');
+ else c.push('확정된 강의 '+fixed.length+'건이 등록돼 있습니다.');
+ if(g('sales')==null&&g('inquiries')==null)c.push('유효 문의와 판매 기록이 없어, 조회와 팔로워가 매출로 이어지는지는 아직 확인되지 않았습니다.');
+ else c.push('기록된 유효 문의 '+fgFmt('inquiries',g('inquiries'))+', 강의 판매 '+fgFmt('sales',g('sales'))+'입니다.');
+ if(g('linkClicks')!=null)c.push('가장 최근 기간의 링크 클릭은 '+fgFmt('linkClicks',g('linkClicks'))+'(조회 1만 회당 '+fgPer10kText(funnel.linkPer10k)+'회)이며 구매나 상담이 아닙니다.');
+ imp.push({text:'조회와 팔로워 숫자만으로는 매출을 말할 수 없습니다. 실효 수치는 링크 클릭, 유효 문의, 판매입니다.',action:'강의 링크 클릭, 유효 문의, 판매 건수를 "팔로워 늘리기 분석"의 관측값 입력(계정 기간 합계)에 주 단위로 기록합니다.'});
+ if(!fixed.length)imp.push({text:'확정된 상품이 없으면 글에서 판매를 안내할 수 없습니다.',action:'제공 회사와 상품, 가격, 수수료 조건, 결제·환불 경로를 확정해 아래 강의 목록에 등록합니다.'});
+ imp.push({text:'수수료를 받는 제휴 판매는 독자에게 그 사실을 알려야 신뢰가 유지됩니다.',action:'글과 프로필에 제휴 판매임을 표시하고, 표시 기준은 직접 확인합니다(이 앱은 법률 판단을 하지 않습니다).'});
+ imp.push({text:'한두 건만 끝까지 추적해도 어디서 끊기는지 보입니다.',action:'글 한두 건을 골라 조회, 프로필 방문, 팔로우, 링크 클릭, 문의를 24시간과 72시간에 기록합니다.'});
+ if(goal&&goal.ok&&!goal.reached)imp.push({text:'팔로워 목표까지 '+fgFmt('totalFollowers',goal.remaining)+'이 남았습니다. 팔로워는 판매의 앞 단계일 뿐 판매 자체가 아닙니다.',action:'팔로워 목표와 별도로 문의·판매 목표를 정하면 이 화면에 함께 기록합니다.'});
+ return {conclusion:c.join(' '),implications:imp,basis:'저장된 관측값과 등록된 강의 기준입니다. 가격, 수수료, 매출은 등록된 값만 쓰고 추정하지 않으며, 단계 사이의 전환율은 계산하지 않습니다.'};
+}
+function fgValidateCourse(x){
+ var e=[];if(!x||typeof x!=='object')return ['강의가 객체가 아님'];
+ if(typeof x.name!=='string'||x.name.trim().length<2||x.name.length>120)e.push('강의 이름 2~120자');
+ if(x.provider!=null&&(typeof x.provider!=='string'||x.provider.length>120))e.push('제공 회사는 120자 이내');
+ if(x.url!=null&&x.url!==''&&!/^https:\/\/[^\s]{4,300}$/.test(String(x.url)))e.push('주소는 https로 시작');
+ if(x.price!=null&&(typeof x.price!=='number'||!isFinite(x.price)||x.price<0||Math.floor(x.price)!==x.price))e.push('가격은 0 이상의 정수(원) 또는 비움');
+ if(x.commission!=null&&(typeof x.commission!=='string'||x.commission.length>120))e.push('수수료 조건은 120자 이내의 글');
+ if(['확정','미확정'].indexOf(x.status)<0)e.push('상태는 확정 또는 미확정');
+ if(x.status==='확정'&&(x.price==null||!x.commission||!x.url))e.push('확정으로 저장하려면 가격, 수수료 조건, 주소가 모두 필요');
+ if(x.userConfirmed!==true)e.push('사용자가 저장을 선택한 경우(userConfirmed)만 저장');
+ return e;
+}
+function fgValidateDirective(x){
+ var e=[];if(!x||typeof x!=='object')return ['directive가 객체가 아님'];
+ if(typeof x.text!=='string'||x.text.trim().length<5||x.text.length>300)e.push('방침은 5~300자');
+ if(x.userConfirmed!==true)e.push('사용자가 저장을 선택한 경우(userConfirmed)만 저장');
+ return e;
+}
+function fgValidateGoal(x,nowIso){
+ var e=[];if(!x||typeof x!=='object')return ['goal이 객체가 아님'];
+ var int=function(v){return typeof v==='number'&&isFinite(v)&&Math.floor(v)===v;};
+ if(!int(x.target)||x.target<1||x.target>100000000)e.push('target은 1 이상의 정수');
+ if(x.baselineValue!=null&&(!int(x.baselineValue)||x.baselineValue<0))e.push('baselineValue는 0 이상의 정수 또는 null');
+ if(x.baselineAt!=null&&!fgIsIso(x.baselineAt))e.push('baselineAt은 ISO 시각 또는 null');
+ if(x.baselineSource!=null&&(typeof x.baselineSource!=='string'||x.baselineSource.length>300))e.push('baselineSource는 300자 이내');
+ return e;
+}
+function fgValidateReport(r){
+ var e=[];if(!r||typeof r!=='object')return ['보고서가 객체가 아님'];
+ if(typeof r.title!=='string'||!r.title.trim()||r.title.length>200)e.push('제목 1~200자');
+ if(typeof r.body!=='string'||!r.body.trim()||r.body.length>30000)e.push('본문 1~30,000자');
+ if(r.reportedAt!=null&&!fgIsIso(r.reportedAt))e.push('reportedAt은 ISO 시각 또는 생략');
+ return e;
+}
+function fgEmptyStore(){return {schemaVersion:1,settings:{autoAddReports:false},observations:[],reports:[],courses:[],migrations:[]};}
+
+if(typeof module!=='undefined'&&module&&module.exports){module.exports={FG_SCOPES:FG_SCOPES,FG_STATUS:FG_STATUS,FG_METRICS:FG_METRICS,FG_UNIT:FG_UNIT,FG_LABEL:FG_LABEL,FG_RULES:FG_RULES,fgFmt:fgFmt,fgPer10k:fgPer10k,fgPer10kText:fgPer10kText,fgValidateObs:fgValidateObs,fgObsId:fgObsId,fgFromState:fgFromState,fgMerge:fgMerge,fgAgeText:fgAgeText,fgPostRows:fgPostRows,fgAccount:fgAccount,fgWarnings:fgWarnings,fgBottleneck:fgBottleneck,fgRecommend:fgRecommend,fgMemoLeak:fgMemoLeak,fgDraftChecks:fgDraftChecks,fgWatch:fgWatch,fgValidateReport:fgValidateReport,fgEmptyStore:fgEmptyStore,fgGoal:fgGoal,fgGoalText:fgGoalText,fgConclusion:fgConclusion,fgWritingPrompt:fgWritingPrompt,fgPromptBrief:fgPromptBrief,fgCodingPrompt:fgCodingPrompt,fgValidateGoal:fgValidateGoal,FG_WRITE_RULES:FG_WRITE_RULES,fgGuidance:fgGuidance,fgGuidanceText:fgGuidanceText,fgValidateDirective:fgValidateDirective,FG_STEP_RULES:FG_STEP_RULES,fgFunnel:fgFunnel,fgSalesConclusion:fgSalesConclusion,fgValidateCourse:fgValidateCourse,FG_SALES_CHECK:FG_SALES_CHECK,FG_STEP_MENU:FG_STEP_MENU,FG_MENU_NAME:FG_MENU_NAME,FG_MENU_PROMPT:FG_MENU_PROMPT};}
+
+/* "팔로워 성장" 화면. 계산은 follower-core.js가 한다.
+ * 조회 중심이 아니라 팔로워 성장과 독자 재참여를 기준으로 본다.
+ * 이 화면은 게시·댓글·팔로우·프로필 수정 기능이 없고, 저장은 사용자가 누른 경우에만 한다. */
+var fgUI={store:null,loadedFor:null,loading:false,err:'',sel:null,repSel:null,msg:'',pick:null,
+ obs:{scope:'post_lifetime',postId:'',observedAt:'',periodStart:'',periodEnd:'',source:'Threads 인사이트 화면에서 직접 읽음',status:'수동 입력',m:{}},
+ rep:{title:'',body:''}};
+function fgRefresh(){forceView=true;viewSig=null;render();}
+function fgGo(id){var b=document.querySelector('#nav button[data-t="'+id+'"]');if(b)b.click();}
+function fgLoad(force){
+ if(pub()||fgUI.loading)return;
+ var key=(S&&S.updatedAt)||'x';if(!force&&fgUI.loadedFor===key)return;
+ fgUI.loading=true;
+ fetch('/api/follower').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});})
+  .then(function(j){fgUI.store=j;fgUI.err='';}).catch(function(e){fgUI.err=String(e.message||e);})
+  .then(function(){fgUI.loading=false;fgUI.loadedFor=key;if(['follow','sns','mine','writing','global','sales'].indexOf(tab)>=0){var ae=document.activeElement;if(!(ae&&/^(TEXTAREA|INPUT|SELECT)$/.test(ae.tagName)))fgRefresh();}});
+}
+function fgPost(pathName,body,done){
+ fetch('/api/follower/'+pathName,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.ok)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});})
+  .then(function(j){fgUI.store=j.store;done(null,j);}).catch(function(e){done(String(e.message||e));});
+}
+function fgObsAll(){return fgMerge((fgUI.store&&fgUI.store.observations)||[],fgFromState(S));}
+function fgRows(){return fgPostRows(fgObsAll(),(S&&S.posts)||[]);}
+function fgTable(heads,rows){
+ var tb=h('table',{class:'gl-board'},[h('thead',null,h('tr',null,heads.map(function(x){return h('th',null,x);}))),h('tbody',null,rows)]);
+ return h('div',{class:'tablewrap'},tb);
+}
+function fgList(items,cls){return h('ul',{class:'pl-sig'},items.map(function(t){return h('li',cls?{class:cls}:null,t);}));}
+function fgBox(title,items,color){return h('div',{class:'st-basis',style:'border-left:4px solid '+color},[h('b',null,title),items.length?fgList(items):h('p',{class:'small'},'해당 없음')]);}
+function fgStatusPill(s){var c=s==='확인됨'?'#166534':s==='수동 입력'?'#92400e':'#64748b';return h('span',{style:'font-size:12px;color:'+c+';white-space:nowrap'},s);}
+
+/* 화면들이 함께 쓰는 계산 묶음: 관측값, 글별 행, 목표, 점검표, 결론과 시사점 */
+function fgCtx(){
+ fgLoad(false);
+ var obs=fgObsAll(),posts=(S&&S.posts)||[],rows=fgPostRows(obs,posts),nowIso=new Date().toISOString();
+ var goal=fgGoal(fgUI.store&&fgUI.store.settings&&fgUI.store.settings.goal,obs),watch=fgWatch(posts,obs,nowIso,7);
+ var topic='';try{if(typeof wsTopic==='function'&&typeof wsUI!=='undefined'&&wsUI)topic=wsTopic(wsUI.prompt)||'';}catch(e){topic='';}
+ return {obs:obs,rows:rows,goal:goal,watch:watch,nowIso:nowIso,conclusion:fgConclusion(obs,rows,goal,watch),pick:fgUI.pick,accountId:(S&&S.account&&S.account.handle)||'',topic:topic,menuPrompts:(fgUI.store&&fgUI.store.settings&&fgUI.store.settings.menuPrompts)||{},directives:(fgUI.store&&fgUI.store.settings&&fgUI.store.settings.directives)||[],courses:((fgUI.store&&fgUI.store.courses)||[]).filter(function(c){return !c.replacedBy;})};
+}
+/* 단계별 지침 글(1, 2, 3). 지시함 요청과 화면 표시에 같은 글을 쓴다. 계산할 수 없으면 빈 글을 돌려준다. */
+function fgStepText(step){try{return fgGuidanceText(fgGuidance(fgCtx()),step);}catch(e){return '';}}
+/* 1·2·3단계 화면의 결론 카드 아래에 붙는 "적용 중인 지침". 접었다 펼 수 있다. */
+function fgGuidanceCard(step){
+ var t=fgStepText(step);if(!t)return null;
+ var d=h('details',{class:'card',id:'fg-guide-'+step,style:'border-left:4px solid #16a34a'},[h('summary',{style:'cursor:pointer;font-weight:700'},'적용 중인 팔로워 성장 지침 ('+Array.from(t).length+'자, 눌러서 펼치기)')]);
+ d.appendChild(h('p',{class:'small'},'이 단계에서 작업 세션에 요청을 보낼 때 아래 지침이 자동으로 함께 들어갑니다. 내용은 팔로워 성장 화면의 운영 방침과 현재 관측값에서 매번 새로 만들어집니다.'));
+ d.appendChild(h('pre',{style:'white-space:pre-wrap;font-family:inherit;font-size:13px;margin:0'},t));
+ d.appendChild(h('div',{class:'gl-row'},[h('button',{class:'btn alt',type:'button',on:{click:function(){fgGo('follow');}}},'팔로워 성장에서 방침 고치기')]));
+ return d;
+}
+function fgDirectiveCard(ctx){
+ var kids=[h('h2',null,'운영 방침(1·2·3단계에 항상 반영)'),h('p',{class:'small'},'여기에 저장한 방침은 프롬프트와 1·2·3단계 지침에 항상 들어갑니다. 앱이 AI 모델을 학습시키는 것은 아니고, 저장해 둔 방침을 단계를 실행할 때마다 다시 읽어 붙이는 방식입니다. 저장한 방침은 지우지 않고 쌓습니다.')];
+ var list=ctx.directives||[];
+ if(list.length)kids.push(fgTable(['번호','방침','출처','저장 시각'],list.map(function(d,i){return h('tr',null,[h('td',null,String(i+1)),h('td',null,d.text),h('td',{class:'small'},d.source||''),h('td',{class:'small',style:'white-space:nowrap'},dt(d.savedAt))]);})));
+ else kids.push(h('p',{class:'small'},'저장된 방침이 없습니다.'));
+ if(!pub()){
+  var inp=h('input',{type:'text','aria-label':'새 운영 방침',placeholder:'예: 조회보다 팔로우와 강의 링크 클릭을 본다',style:'width:100%;margin-bottom:6px'});inp.value=fgUI.dirInput||'';inp.addEventListener('input',function(){fgUI.dirInput=inp.value;});
+  kids.push(inp);kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('settings',{directive:{text:inp.value,userConfirmed:true}},function(e){fgUI.msg=e?'방침을 저장하지 못했습니다: '+e:'방침을 저장했습니다.';if(!e)fgUI.dirInput='';fgRefresh();});}}},'방침 저장')]));
+ }
+ return h('div',{class:'card',id:'fg-directives'},kids);
+}
+/* 결론과 시사점 카드. 팔로워 성장, 분석 결과 한눈에, 3단계 화면에서 같은 내용을 항상 맨 위쪽에 보여 준다. */
+function fgSummaryCard(ctx,opt){
+ opt=opt||{};var c=ctx.conclusion;
+ var kids=[h('h2',null,opt.title||'결론과 시사점(팔로워 성장 기준)'),h('p',null,[h('b',null,'결론 '),c.conclusion])];
+ kids.push(h('b',null,'시사점(임플리케이션)'));
+ kids.push(fgTable(['관측에서 읽은 것','그래서 할 일'],c.implications.map(function(x){return h('tr',null,[h('td',null,x.text),h('td',null,x.action)]);})));
+ kids.push(h('p',{class:'small'},'근거와 한계: '+c.basis));
+ if(opt.go)kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn alt',type:'button',on:{click:function(){fgGo('follow');}}},'팔로워 성장에서 자세히 보기')]));
+ return h('div',{class:'card',id:opt.id||'fg-summary',style:'border-left:4px solid #16a34a'},kids);
+}
+function fgGoalCard(ctx){
+ var g=ctx.goal,kids=[h('h2',null,'팔로워 목표')];
+ if(!g.ok){kids.push(h('p',null,g.reason));return h('div',{class:'card',id:'fg-goal'},kids);}
+ kids.push(fgTable(['목표 전체 팔로워','기준선','현재','기준선 이후 증감','남은 수','진행'],[h('tr',null,[h('td',null,h('b',null,fgFmt('totalFollowers',g.target))),h('td',null,[fgFmt('totalFollowers',g.baseline),h('div',{class:'small'},g.baselineAt?dt(g.baselineAt):'관측 시각 미확인')]),h('td',null,[fgFmt('totalFollowers',g.current),h('div',{class:'small'},(g.currentAt?dt(g.currentAt)+' · '+fgAgeText(g.currentAt,ctx.nowIso):'관측 시각 미확인')+' · '+(g.currentStatus||''))]),h('td',null,g.gained==null?'계산 안 함':fgFmt('netFollowers',g.gained)),h('td',null,h('b',null,g.reached?'도달':fgFmt('totalFollowers',g.remaining))),h('td',null,g.pct==null?'계산 안 함':g.pct+'%')])]));
+ kids.push(h('p',{class:'small'},(g.assumed?'목표가 아직 저장되지 않아 "기준선에서 1,000명 순증"으로 가정했습니다. 아래에서 목표 숫자를 저장하면 확정됩니다. ':'')+'현재 값은 기준선과 같은 출처('+String(g.source||'미확인')+')의 가장 최근 관측만 씁니다. 달성 예상일은 계산하지 않습니다.'));
+ if(!pub()){
+  var inp=h('input',{type:'number',step:'1',min:'1',style:'width:150px','aria-label':'목표 전체 팔로워'});inp.value=fgUI.goalInput!=null?fgUI.goalInput:g.target;inp.addEventListener('input',function(){fgUI.goalInput=inp.value;});
+  kids.push(h('div',{class:'gl-row'},[h('label',{class:'small'},['목표 전체 팔로워(명) ',inp]),h('button',{class:'btn',type:'button',on:{click:function(){fgPost('settings',{goal:{target:Number(inp.value),baselineValue:g.assumed?g.baseline:(g.baseline==null?g.current:g.baseline),baselineAt:g.assumed?g.baselineAt:(g.baselineAt||g.currentAt),baselineSource:g.source||g.currentSource}},function(e){fgUI.msg=e?'목표를 저장하지 못했습니다: '+e:'목표를 저장했습니다.';fgUI.goalInput=null;fgRefresh();});}}},'목표 저장')]));
+ }
+ return h('div',{class:'card',id:'fg-goal'},kids);
+}
+function fgCopyArea(title,desc,text,rows){
+ var ta=h('textarea',{readonly:'readonly','aria-label':title,style:'width:100%;font-family:inherit'});ta.value=text;ta.rows=rows||12;
+ var note=h('span',{class:'small',style:'margin-left:8px'});
+ return h('div',{class:'st-basis'},[h('b',null,title),h('p',{class:'small'},desc+' ('+Array.from(text).length+'자)'),ta,h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){try{navigator.clipboard.writeText(text).then(function(){note.textContent='복사했습니다.';},function(){ta.select();note.textContent='자동 복사가 막혔습니다. 선택된 글을 Ctrl+C로 복사하세요.';});}catch(e){ta.select();note.textContent='선택된 글을 Ctrl+C로 복사하세요.';}}}},title+' 복사'),note])]);
+}
+function fgPromptCard(ctx){
+ return h('div',{class:'card',id:'fg-prompt'},[h('h2',null,'프롬프트(복사해서 쓰기)'),h('p',{class:'small'},'지금 화면의 결론, 시사점, 목표, 고른 후속 글 후보로 만든 프롬프트입니다. 관측값이나 목표가 바뀌면 내용도 바뀝니다. 앱이 대신 실행하거나 게시하지 않습니다.'),
+  fgCopyArea('글쓰기 프롬프트','ChatGPT, Claude 같은 글쓰기 AI에 붙여 넣습니다. 3단계의 "AI 다듬기" 요청에도 같은 기준이 짧게 들어갑니다.',fgWritingPrompt(ctx),14),
+  fgCopyArea('코딩 프롬프트','Claude Code 같은 코딩 도구에 붙여 넣어 앱의 다음 개선 작업을 시킵니다.',fgCodingPrompt(ctx),14),
+  fgCopyArea('1단계 지침','1단계에서 작업 세션에 조사를 맡길 때 자동으로 붙는 글입니다.',fgGuidanceText(fgGuidance(ctx),1),7),
+  fgCopyArea('2단계 지침','2단계에서 인사이트 읽기를 맡길 때 자동으로 붙는 글입니다.',fgGuidanceText(fgGuidance(ctx),2),7),
+  fgCopyArea('3단계 지침','3단계에서 AI 다듬기를 맡길 때 자동으로 붙는 글입니다.',fgGuidanceText(fgGuidance(ctx),3),7)]);
+}
+/* 3단계 화면에 넣는 카드: 결론과 시사점, 글쓰기 프롬프트 */
+function fgWritingCard(){
+ var ctx;try{ctx=fgCtx();}catch(e){return null;}
+ var card=fgSummaryCard(ctx,{id:'fg-writing',title:'팔로워 성장 반영: 결론과 시사점',go:true});
+ card.appendChild(h('p',{class:'small'},ctx.pick?'팔로워 성장에서 고른 '+ctx.pick.type+' 후보가 초안과 아래 프롬프트에 반영됩니다.':'팔로워 성장에서 후속 글 후보를 고르면 그 방향이 초안과 프롬프트에 반영됩니다. 고르지 않으면 "다음에 얻을 것" 한 줄만 들어갑니다.'));
+ card.appendChild(fgCopyArea('글쓰기 프롬프트','이 기준을 글쓰기 AI에 그대로 붙여 넣을 수 있습니다.',fgWritingPrompt(ctx),8));
+ return card;
+}
+
+/* 2단계 화면 맨 위에 붙는 눈에 띄는 진입 버튼 */
+function fgMineBanner(){
+ var rows=[];try{rows=fgRows();}catch(e){rows=[];}
+ var best=rows.filter(function(r){return r.followsPer10k!=null;})[0];
+ return h('div',{class:'card',id:'fg-banner',style:'border:2px solid #16a34a;background:#f0fdf4'},[
+  h('h2',null,'팔로워 성장'),
+  h('p',null,'조회가 아니라 팔로워 성장과 독자 재참여를 기준으로 봅니다. 글마다 조회 1만 회당 프로필 방문과 팔로우를 계산하고, 어디에서 막혔는지와 다음에 쓸 글 3개를 보여 줍니다.'),
+  (function(){try{var c=fgCtx();return h('p',null,[h('b',null,'결론 '),c.conclusion.conclusion]);}catch(e){return null;}})(),
+  best?h('p',{class:'small'},'지금 기록에서 조회 1만 회당 팔로우가 가장 높은 글: "'+best.title.slice(0,30)+'" '+fgPer10kText(best.followsPer10k)+'명 (글 누적 관측값, 인과 아님)'):null,
+  h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',style:'background:#16a34a;border-color:#16a34a',on:{click:function(){fgGo('follow');}}},'팔로워 성장 열기')])]);
+}
+
+function fgWarnCard(obs){
+ var w=fgWarnings(obs);
+ var kids=[h('h2',null,'지표 혼동 방지'),h('p',{class:'small'},'숫자를 읽기 전에 확인할 것입니다. 아래 경고는 저장된 관측값에서 자동으로 만들어집니다.')];
+ if(w.length)kids.push(h('div',{class:'st-basis',style:'border-left:4px solid #dc2626'},[h('b',null,'지금 기록에서 혼동하기 쉬운 값'),fgList(w.map(function(x){return x.text;}))]));
+ kids.push(h('div',{class:'st-basis'},[h('b',null,'항상 지키는 규칙'),fgList(FG_RULES)]));
+ return h('div',{class:'card',id:'fg-warn'},kids);
+}
+function fgAccountCard(obs,nowIso){
+ var a=fgAccount(obs),kids=[h('h2',null,'계정 지표'),h('p',{class:'small'},'계정 지표는 게시물 지표와 따로 봅니다. 기간 합계와 날짜별 값도 표를 나눴습니다.')];
+ kids.push(h('h3',null,'기간 합계(최근 관측부터)'));
+ if(a.period.length)kids.push(fgTable(['기간','조회(회)','조회한 사람(명)','순 팔로워 증감(명)','링크 클릭(회)','관측','상태','출처'],a.period.slice(0,6).map(function(o){var m=o.metrics||{};return h('tr',null,[h('td',{style:'white-space:nowrap'},o.periodStart+' ~ '+o.periodEnd),h('td',null,fgFmt('views',m.views==null?null:m.views)),h('td',null,fgFmt('viewers',m.viewers==null?null:m.viewers)),h('td',null,fgFmt('netFollowers',m.netFollowers==null?null:m.netFollowers)),h('td',null,fgFmt('linkClicks',m.linkClicks==null?null:m.linkClicks)),h('td',{class:'small'},o.observedAt?dt(o.observedAt)+' · '+fgAgeText(o.observedAt,nowIso):'관측 시각 미확인'),h('td',null,fgStatusPill(o.status)),h('td',{class:'small'},String(o.source||'').slice(0,60))]);})));
+ else kids.push(h('p',{class:'small'},'기간 합계 관측이 없습니다.'));
+ kids.push(h('p',{class:'small'},'기간 조회한 사람은 고유 조회자이며 날짜별 값을 더한 숫자가 아닙니다. 링크 클릭은 구매나 상담이 아닙니다.'));
+ kids.push(h('h3',null,'날짜별 값(하루 단위)'));
+ if(a.daily.length)kids.push(fgTable(['날짜','하루 조회(회)','하루 조회한 사람(명)','관측','상태','출처'],a.daily.slice(0,10).map(function(o){var m=o.metrics||{};return h('tr',null,[h('td',{style:'white-space:nowrap'},o.periodStart),h('td',null,fgFmt('views',m.views==null?null:m.views)),h('td',null,fgFmt('viewers',m.viewers==null?null:m.viewers)),h('td',{class:'small'},o.observedAt?dt(o.observedAt):'관측 시각 미확인'),h('td',null,fgStatusPill(o.status)),h('td',{class:'small'},String(o.source||'').slice(0,60))]);})));
+ else kids.push(h('p',{class:'small'},'날짜별 관측이 없습니다.'));
+ kids.push(h('h3',null,'전체 팔로워(출처별로 보존)'));
+ if(a.followers.length)kids.push(fgTable(['전체 팔로워(명)','관측','상태','출처'],a.followers.slice(0,8).map(function(f){return h('tr',null,[h('td',null,fgFmt('totalFollowers',f.value)),h('td',{class:'small'},f.observedAt?dt(f.observedAt)+' · '+fgAgeText(f.observedAt,nowIso):'관측 시각 미확인'),h('td',null,fgStatusPill(f.status)),h('td',{class:'small'},String(f.source||'').slice(0,80))]);})));
+ else kids.push(h('p',{class:'small'},'전체 팔로워 관측이 없습니다. 아래 "관측값 직접 입력"에서 넣을 수 있습니다.'));
+ return h('div',{class:'card',id:'fg-account'},kids);
+}
+function fgPostCard(rows,nowIso){
+ var kids=[h('h2',null,'게시물 지표: 조회 1만 회당 프로필 방문과 팔로우'),h('p',{class:'small'},'조회 1만 회당 팔로우가 높은 순서입니다. 글 누적값이고 관측 시각이 글마다 달라 순위표가 아니라 참고용입니다. "팔로우 나누기 프로필 방문"은 계산하지 않습니다(팔로우는 피드에서도 가능).')];
+ if(!rows.length){kids.push(h('p',{class:'small'},'글별 관측이 없습니다.'));return h('div',{class:'card',id:'fg-posts'},kids);}
+ kids.push(fgTable(['글','조회','프로필 방문','팔로우','1만 회당 방문','1만 회당 팔로우','링크 클릭','관측','분석'],rows.slice(0,40).map(function(r){
+  var u=r.permalink?safeUrl(r.permalink):null,sel=fgUI.sel===r.postId;
+  return h('tr',sel?{style:'background:#eff6ff'}:null,[h('td',null,[u?h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},r.title.slice(0,34)):r.title.slice(0,34)]),h('td',{style:'white-space:nowrap'},fgFmt('views',r.views)),h('td',{style:'white-space:nowrap'},fgFmt('profileVisits',r.visits)),h('td',{style:'white-space:nowrap'},fgFmt('follows',r.follows)),h('td',null,fgPer10kText(r.visitsPer10k)),h('td',null,h('b',null,fgPer10kText(r.followsPer10k))),h('td',null,fgFmt('linkClicks',r.linkClicks)),h('td',{class:'small'},[fgStatusPill(r.status),' ',fgAgeText(r.observedAt,nowIso)]),h('td',null,h('button',{class:sel?'btn':'btn alt',type:'button',on:{click:function(){fgUI.sel=r.postId;fgRefresh();setTimeout(function(){var e=document.getElementById('fg-bottleneck');if(e)e.scrollIntoView({block:'start'});},50);}}},sel?'선택됨':'기준 글로'))]);})));
+ return h('div',{class:'card',id:'fg-posts'},kids);
+}
+function fgBottleneckCard(row,rows){
+ var kids=[h('h2',null,'병목 분석'),h('p',{class:'small'},'얼마나 넓게 노출됐는지, 계정에 관심을 갖게 했는지, 팔로우할 이유를 줬는지, 독자가 다시 참여했는지, 실제 문의나 교육 수요가 생겼는지를 나눠 봅니다.')];
+ if(!row){kids.push(h('p',null,'위 표에서 "기준 글로"를 눌러 글을 고르세요.'));return h('div',{class:'card',id:'fg-bottleneck'},kids);}
+ var b=fgBottleneck(row,rows);
+ kids.push(h('p',null,[h('b',null,'기준 글: '),row.title.slice(0,60)]));
+ kids.push(fgBox('관측 사실',b.facts,'#2563eb'));
+ kids.push(fgBox('해석 가설',b.hypotheses,'#d97706'));
+ kids.push(fgBox('부족한 근거',b.missing,'#64748b'));
+ kids.push(fgBox('다음 실험',b.next,'#16a34a'));
+ kids.push(h('p',{class:'small'},'비교 기준은 내 다른 글의 중앙값입니다. 업계 평균이나 성공 점수는 쓰지 않습니다.'));
+ return h('div',{class:'card',id:'fg-bottleneck'},kids);
+}
+function fgCandText(c){
+ return ['['+c.type+'] '+c.title,'목표: '+c.goal,'근거가 된 기존 글: '+c.basis.title+' / '+c.basis.observed,'독자와 문제: '+c.reader+' / '+c.problem,'기존 글과 다른 새 내용: '+c.newContent,'팔로우할 이유: '+c.followReason,'독자가 다음에 할 행동: '+c.nextAction,c.opening,c.practice,'기대 효과(가설): '+c.hypothesis,'작성 규칙: '+c.rules.join(' / ')].join('\n');
+}
+function fgRecommendCard(row,rows){
+ var kids=[h('h2',null,'분석 기반 후속 글 3개 추천'),h('p',{class:'small'},'조회만 높은 글을 복제하지 않습니다. 기준 글의 관측값에서 유입형, 전문성형, 연재형 후보를 하나씩 만듭니다. 규칙으로 만든 틀이며 기대 효과는 모두 가설입니다.')];
+ if(!row){kids.push(h('p',null,'기준 글을 고르면 후보 3개가 나옵니다.'));return h('div',{class:'card',id:'fg-recommend'},kids);}
+ fgRecommend(row,rows).forEach(function(c){
+  var note=h('span',{class:'small',style:'margin-left:8px'});
+  kids.push(h('div',{class:'st-basis',style:'border-left:4px solid #7c3aed'},[
+   h('b',null,c.type+' · '+c.goal),
+   h('p',null,[h('b',null,'제목 예시: '),c.title]),
+   fgTable(['항목','내용'],[
+    ['근거가 된 기존 글과 관측값',c.basis.title.slice(0,50)+' · '+c.basis.observed],['이 글에서 본 것',c.why],['어떤 독자의 어떤 문제',c.reader+' · '+c.problem],['기존 글과 다른 새 내용',c.newContent],['이 계정을 팔로우할 이유',c.followReason],['독자가 다음에 할 행동 하나',c.nextAction],['첫 두 줄',c.opening],['짧은 실습과 완료 기준',c.practice+' (실습 미검증: 올리기 전에 직접 실행해 확인하세요)'],['기대 효과',c.hypothesis]
+   ].map(function(x){return h('tr',null,[h('td',{style:'white-space:nowrap'},h('b',null,x[0])),h('td',null,x[1])]);})),
+   h('p',{class:'small'},'작성 규칙: '+c.rules.join(' · ')),
+   h('div',{class:'gl-row'},[
+    h('button',{class:'btn',type:'button',on:{click:function(){fgUI.pick=c;if(typeof wsUI!=='undefined'&&wsUI){wsUI.prompt='해외 인기글 참조해서 AI 교육 관련 글 써줘\n주제: '+c.title.replace(/ \(by 메타\)$/,'');wsUI.run=null;}fgGo('writing');}}},'3단계에서 이 방향으로 쓰기'),
+    h('button',{class:'btn alt',type:'button',on:{click:function(){try{navigator.clipboard.writeText(fgCandText(c)).then(function(){note.textContent='복사했습니다.';},function(){note.textContent='복사 실패';});}catch(e){note.textContent='복사 실패';}}}},'후보 내용 복사'),note])]));
+ });
+ kids.push(h('p',{class:'small'},'3단계로 넘겨도 앱이 게시하지 않습니다. 게시는 중단 상태이며, GitHub 링크는 3단계의 "근거 실시간 확인"에서 실제 존재를 확인합니다.'));
+ return h('div',{class:'card',id:'fg-recommend'},kids);
+}
+function fgWatchCard(obs,nowIso){
+ var list=fgWatch((S&&S.posts)||[],obs,nowIso,7),due=list.filter(function(x){return x.due;});
+ var kids=[h('h2',null,'더 올리기 전에: 24시간, 72시간 관측 점검표'),h('p',{class:'small'},'최근 7일 안에 올린 글 '+list.length+'건 중 방문·팔로우 값을 넣어야 하는 글이 '+due.length+'건입니다. 같은 인사이트 화면에서 조회, 프로필 방문, 팔로우, 링크 클릭을 함께 읽어 입력하세요.')];
+ if(list.length)kids.push(fgTable(['글','게시 후 경과','24시간 값','72시간 값','할 일'],list.slice(0,30).map(function(x){return h('tr',null,[h('td',null,x.title.slice(0,36)),h('td',{style:'white-space:nowrap'},x.ageHours+'시간'),h('td',null,x.has24?'있음':'없음'),h('td',null,x.has72?'있음':'없음'),h('td',{class:x.due?'warn':'small'},x.need||'완료')]);})));
+ else kids.push(h('p',{class:'small'},'최근 7일 안에 게시 시각이 기록된 글이 없습니다.'));
+ kids.push(h('p',{class:'small'},'재참여(반복 실습 참여, 재질문)와 유효 문의는 이 표로 확인되지 않습니다. 따로 세어 기록해야 합니다.'));
+ return h('div',{class:'card',id:'fg-watch'},kids);
+}
+function fgInput(label,attrs,get,set){
+ var el=h('input',attrs);el.value=get()==null?'':get();el.addEventListener('input',function(){set(el.value);});
+ return h('label',{class:'small',style:'display:inline-flex;flex-direction:column;gap:2px;margin:0 8px 8px 0'},[label,el]);
+}
+function fgObsForm(){
+ var f=fgUI.obs,kids=[h('h2',null,'관측값 직접 입력'),h('p',{class:'small'},'로그인이 필요한 인사이트는 앱이 읽지 못하므로 직접 넣습니다. 빈칸은 미확인(null)으로 저장하고, 실제로 0을 확인했을 때만 0을 넣으세요. 저장한 값은 지우지 않고 관측 시각별로 쌓습니다.')];
+ if(pub()){kids.push(h('p',{class:'small'},'공유용 화면에서는 저장할 수 없습니다. 로컬 앱에서 사용하세요.'));return h('div',{class:'card',id:'fg-input'},kids);}
+ var scope=h('select',{'aria-label':'범위'},[['post_lifetime','게시물 누적(post_lifetime)'],['account_period','계정 기간 합계(account_period)'],['account_daily','계정 하루(account_daily)']].map(function(o){var e=h('option',{value:o[0]},o[1]);if(f.scope===o[0])e.selected=true;return e;}));
+ scope.addEventListener('change',function(){f.scope=scope.value;fgRefresh();});
+ var row1=[h('label',{class:'small',style:'display:inline-flex;flex-direction:column;gap:2px;margin:0 8px 8px 0'},['범위',scope])];
+ if(f.scope==='post_lifetime'){
+  var ps=h('select',{'aria-label':'글'},[h('option',{value:''},'글 선택')].concat(((S&&S.posts)||[]).slice().sort(function(a,b){return Date.parse(b.publishedAt||0)-Date.parse(a.publishedAt||0);}).slice(0,80).map(function(p){var e=h('option',{value:p.id},String(p.title||p.id).replace(/\s+/g,' ').slice(0,40));if(f.postId===p.id)e.selected=true;return e;})));
+  ps.addEventListener('change',function(){f.postId=ps.value;});
+  row1.push(h('label',{class:'small',style:'display:inline-flex;flex-direction:column;gap:2px;margin:0 8px 8px 0'},['글',ps]));
+ }else{
+  row1.push(fgInput('기간 시작',{type:'date'},function(){return f.periodStart;},function(v){f.periodStart=v;}));
+  row1.push(fgInput(f.scope==='account_daily'?'기간 끝(같은 날짜)':'기간 끝',{type:'date'},function(){return f.periodEnd;},function(v){f.periodEnd=v;}));
+ }
+ row1.push(fgInput('관측 시각(이 PC 시간)',{type:'datetime-local'},function(){return f.observedAt;},function(v){f.observedAt=v;}));
+ var st=h('select',{'aria-label':'상태'},FG_STATUS.map(function(s){var e=h('option',{value:s},s);if(f.status===s)e.selected=true;return e;}));st.addEventListener('change',function(){f.status=st.value;});
+ row1.push(h('label',{class:'small',style:'display:inline-flex;flex-direction:column;gap:2px;margin:0 8px 8px 0'},['상태',st]));
+ kids.push(h('div',null,row1));
+ kids.push(h('div',null,[fgInput('출처(어느 화면에서 읽었는지)',{type:'text',style:'min-width:320px'},function(){return f.source;},function(v){f.source=v;})]));
+ var keys=f.scope==='post_lifetime'?['views','viewers','profileVisits','follows','linkClicks']:f.scope==='account_period'?['views','viewers','netFollowers','totalFollowers','linkClicks','inquiries','sales']:['views','viewers','netFollowers','totalFollowers'];
+ kids.push(h('div',null,keys.map(function(k){return fgInput(FG_LABEL[k]+'('+FG_UNIT[k]+')',{type:'number',step:'1',style:'width:130px',placeholder:'미확인'},function(){return f.m[k];},function(v){f.m[k]=v;});})));
+ kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){
+  var m={};keys.forEach(function(k){var v=f.m[k];if(v===undefined||v===null||String(v).trim()==='')return;m[k]=Number(v);});
+  var body={accountId:(S&&S.account&&S.account.handle)||'unknown-account',scope:f.scope,postId:f.scope==='post_lifetime'?f.postId:null,observedAt:f.observedAt?new Date(f.observedAt).toISOString():null,periodStart:f.scope==='post_lifetime'?null:f.periodStart,periodEnd:f.scope==='post_lifetime'?null:f.periodEnd,timezone:'Asia/Seoul',source:f.source,status:f.status,metrics:m};
+  var p=((S&&S.posts)||[]).filter(function(x){return x.id===f.postId;})[0];if(p&&p.publishedAt)body.publishedAt=p.publishedAt;
+  fgPost('observation',body,function(e){fgUI.msg=e?'저장하지 못했습니다: '+e:'관측값을 저장했습니다.';if(!e)f.m={};fgRefresh();});
+ }}},'관측값 저장')]));
+ if(fgUI.msg)kids.push(h('p',{class:/못했습니다/.test(fgUI.msg)?'err':'ok',role:'status'},fgUI.msg));
+ return h('div',{class:'card',id:'fg-input'},kids);
+}
+function fgBody(text){
+ var out=[];String(text||'').split('\n').forEach(function(line){
+  var t=line.trim();if(!t)return;
+  if(/^#{1,6}\s/.test(t))out.push(h('h3',null,t.replace(/^#{1,6}\s*/,'')));
+  else if(/^[-*]\s/.test(t))out.push(h('p',{style:'margin:2px 0 2px 14px'},'· '+t.replace(/^[-*]\s*/,'').replace(/\*\*/g,'')));
+  else out.push(h('p',null,t.replace(/\*\*/g,'')));
+ });return out;
+}
+/* 핵심 5개 화면에 항상 보이는 카드: 이 메뉴의 프롬프트 입력칸과 분석 게시판(계속 쌓아 저장). */
+var FG_TAB_MENU={global:1,mine:2,follow:3,writing:4,sales:5};
+function fgMenuCard(tab){
+ var menu=FG_TAB_MENU[tab];if(!menu||pub())return null;fgLoad(false);
+ fgUI.menu=fgUI.menu||{};var st=fgUI.menu[menu]=fgUI.menu[menu]||{prompt:null,title:'',body:'',open:null,msg:''};
+ var saved=((fgUI.store&&fgUI.store.settings&&fgUI.store.settings.menuPrompts)||{})[menu],kids=[h('h2',null,'프롬프트와 분석 게시판')];
+ var note=h('span',{class:'small',style:'margin-left:8px'});
+ if(menu!==4){
+  var ta=h('textarea',{'aria-label':FG_MENU_NAME[menu]+' 프롬프트',style:'min-height:64px;width:100%'});ta.value=st.prompt!=null?st.prompt:(saved?saved.text:FG_MENU_PROMPT[menu]);ta.addEventListener('input',function(){st.prompt=ta.value;});
+  var full=function(){var g='';try{var step={1:1,2:2}[menu];g=step?fgStepText(step):fgGuidanceText(fgGuidance(fgCtx()),0);}catch(e){g='';}return ta.value.trim()+(g?'\n\n'+g:'');};
+  kids.push(h('label',{class:'small'},h('b',null,'프롬프트 ('+(saved?'저장한 값 '+dt(saved.savedAt):'기본값')+'. 고쳐 쓰고 저장하면 이 메뉴의 지침에 함께 들어갑니다)')));kids.push(ta);
+  kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('settings',{menuPrompt:{menu:menu,text:ta.value}},function(e){st.msg=e?'프롬프트를 저장하지 못했습니다: '+e:'프롬프트를 저장했습니다.';if(!e)st.prompt=null;fgRefresh();});}}},'프롬프트 저장'),
+   h('button',{class:'btn alt',type:'button',on:{click:function(){var t=full();try{navigator.clipboard.writeText(t).then(function(){note.textContent='복사했습니다('+Array.from(t).length+'자). ChatGPT나 Claude에 붙여 넣으세요.';},function(){note.textContent='자동 복사가 막혔습니다.';});}catch(e){note.textContent='자동 복사가 막혔습니다.';}}}},'AI에 붙여 넣을 프롬프트 복사'),note]));
+ }else kids.push(h('p',{class:'small'},'이 메뉴의 프롬프트는 아래 "글 만들기" 카드에 있습니다.'));
+ var reps=((fgUI.store&&fgUI.store.reports)||[]).filter(function(r){return r.menu===menu;}).sort(function(a,b){return Date.parse(b.savedAt)-Date.parse(a.savedAt);});
+ kids.push(h('b',{style:'display:block;margin-top:10px'},'분석 게시판: '+FG_MENU_NAME[menu]+' ('+reps.length+'건)'));
+ if(reps.length){kids.push(fgTable(['번호','제목','저장 시각','보기'],reps.map(function(r,i){var sel=st.open===r.id;return h('tr',sel?{style:'background:#eff6ff'}:null,[h('td',null,String(reps.length-i)),h('td',null,r.title.slice(0,70)),h('td',{class:'small',style:'white-space:nowrap'},dt(r.savedAt)),h('td',null,h('button',{class:sel?'btn':'btn alt',type:'button',on:{click:function(){st.open=sel?null:r.id;fgRefresh();}}},sel?'닫기':'읽기'))]);})));
+  var cur=reps.filter(function(r){return r.id===st.open;})[0];if(cur)kids.push(h('div',{class:'st-basis'},[h('b',null,cur.title),h('p',{class:'small'},'출처 수준: '+cur.sourceLevel)].concat(fgBody(cur.body))));}
+ else kids.push(h('p',{class:'small'},'이 메뉴에 저장된 분석이 없습니다.'));
+ var ti=h('input',{type:'text','aria-label':'분석 제목',placeholder:'분석 제목',style:'width:100%;margin:6px 0'});ti.value=st.title;ti.addEventListener('input',function(){st.title=ti.value;});
+ var tb=h('textarea',{'aria-label':'분석 본문',placeholder:'분석 결과를 붙여 넣으세요. 저장하면 지우지 않고 계속 쌓입니다.',style:'min-height:80px;width:100%'});tb.value=st.body;tb.addEventListener('input',function(){st.body=tb.value;});
+ kids.push(ti);kids.push(tb);
+ kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('report',{title:st.title,body:st.body,menu:menu,userConfirmed:true},function(e,j){st.msg=e?'저장하지 못했습니다: '+e:'분석을 게시판에 저장했습니다.';if(!e){st.open=j.report.id;st.title='';st.body='';}fgRefresh();});}}},'분석 결과 저장'),st.msg?h('span',{class:/못/.test(st.msg)?'err':'small ok'},st.msg):null]));
+ return h('div',{class:'card',id:'pg-menu-card','data-keep':'1'},kids);
+}
+/* 3번 화면의 갱신 버튼: 저장된 기록을 다시 읽고, 내 글 기록에 새로 들어온 관측값을 가져와 결론을 다시 계산한다.
+ * Threads 인사이트(로그인 필요)는 앱이 읽지 못하므로, 최신 값은 직접 입력하거나 작업 세션에 요청해야 한다. */
+function fgSync(){
+ if(pub()||(fgUI.sync&&fgUI.sync.s==='running'))return;fgUI.sync={s:'running'};fgRefresh();
+ fgPost('migrate',{},function(e,j){
+  if(e){fgUI.sync={s:'failed',err:e};fgRefresh();return;}
+  var m=j.migration||{},obs=(j.store&&j.store.observations)||[],last=obs.map(function(o){return Date.parse(o.observedAt||'')||0;}).reduce(function(a,b){return Math.max(a,b);},0);
+  fgUI.sync={s:'done',at:new Date().toISOString(),added:m.added||0,skipped:m.skipped||0,total:obs.length,last:last?new Date(last).toISOString():null};
+  try{if(typeof load==='function')load();}catch(x){}
+  fgRefresh();
+ });
+}
+function fgSyncText(){
+ var s=fgUI.sync;if(!s)return '갱신을 누르면 저장된 기록을 다시 읽고, 내 글 기록에 새로 들어온 값을 가져와 결론을 다시 계산합니다.';
+ if(s.s==='running')return '갱신하는 중입니다.';
+ if(s.s==='failed')return '갱신하지 못했습니다: '+s.err;
+ return '갱신 완료 '+dt(s.at)+'. 새로 가져온 관측값 '+s.added+'건, 이미 있던 값 '+s.skipped+'건, 저장된 관측값 모두 '+s.total+'건'+(s.last?', 가장 최근 관측 '+dt(s.last)+' ('+fgAgeText(s.last,s.at)+')':'')+'. Threads 인사이트의 최신 값은 앱이 읽지 못하므로, 새 숫자는 "최신 값 입력"으로 넣거나 "인사이트 읽기 요청"으로 작업 세션에 맡기세요.';
+}
+function fgBoardCard(){
+ var reps=((fgUI.store&&fgUI.store.reports)||[]).slice().sort(function(a,b){return Date.parse(b.savedAt)-Date.parse(a.savedAt);});
+ var kids=[h('h2',null,'분석 게시판'),h('p',{class:'small'},'붙여 넣은 분석 보고서를 게시판처럼 쌓아 둡니다. 이 PC에만 저장하며 공유용 화면과 GitHub에는 들어가지 않습니다. 저장한 글은 지우지 않습니다.')];
+ if(pub()){kids.push(h('p',{class:'small'},'공유용 화면에서는 게시판을 보여 주지 않습니다(비공개 자료).'));return h('div',{class:'card',id:'fg-board'},kids);}
+ if(reps.length){
+  kids.push(fgTable(['번호','제목','분류','저장 시각','저장 방식','보기'],reps.map(function(r,i){var sel=fgUI.repSel===r.id;return h('tr',sel?{style:'background:#eff6ff'}:null,[h('td',null,String(reps.length-i)),h('td',null,r.title.slice(0,60)),h('td',null,r.kind||'분석'),h('td',{class:'small',style:'white-space:nowrap'},dt(r.savedAt)),h('td',{class:'small'},r.savedBy),h('td',null,h('button',{class:sel?'btn':'btn alt',type:'button',on:{click:function(){fgUI.repSel=sel?null:r.id;fgRefresh();}}},sel?'닫기':'읽기'))]);})));
+  var cur=reps.filter(function(r){return r.id===fgUI.repSel;})[0];
+  if(cur)kids.push(h('div',{class:'st-basis'},[h('b',null,cur.title),h('p',{class:'small'},'출처 수준: '+cur.sourceLevel+(cur.reportedAt?' · 보고 시각 '+dt(cur.reportedAt):''))].concat(fgBody(cur.body))));
+ }else kids.push(h('p',{class:'small'},'저장된 분석이 없습니다.'));
+ var f=fgUI.rep,ti=h('input',{type:'text','aria-label':'분석 제목',placeholder:'제목',style:'width:100%;margin-bottom:6px'});ti.value=f.title;ti.addEventListener('input',function(){f.title=ti.value;});
+ var ta=h('textarea',{'aria-label':'분석 본문',placeholder:'분석 보고서를 붙여 넣으세요',style:'min-height:120px;width:100%'});ta.value=f.body;ta.addEventListener('input',function(){f.body=ta.value;});
+ kids.push(h('h3',null,'새 분석 저장(사용자 선택)'));kids.push(ti);kids.push(ta);
+ kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('report',{title:f.title,body:f.body,userConfirmed:true},function(e,j){fgUI.msg=e?'저장하지 못했습니다: '+e:'분석을 게시판에 저장했습니다.';if(!e){fgUI.repSel=j.report.id;f.title='';f.body='';}fgRefresh();});}}},'게시판에 저장')]));
+ var cb=h('input',{type:'checkbox',id:'fg-auto'});cb.checked=!!(fgUI.store&&fgUI.store.settings&&fgUI.store.settings.autoAddReports);
+ cb.addEventListener('change',function(){fgPost('settings',{autoAddReports:cb.checked},function(e){fgUI.msg=e?'설정을 바꾸지 못했습니다: '+e:(cb.checked?'자동 추가를 켰습니다.':'자동 추가를 껐습니다.');fgRefresh();});});
+ kids.push(h('label',{class:'small',for:'fg-auto'},[cb,' 작업 세션이 만든 분석 보고서를 자동으로 게시판에 추가(기본 꺼짐). 꺼져 있으면 위 버튼을 누른 글만 저장됩니다.']));
+ return h('div',{class:'card',id:'fg-board'},kids);
+}
+function vFollower(){
+ var root=h('div',{'data-v':'follow'}),nowIso=new Date().toISOString();
+ root.appendChild(h('h1',null,'3. 팔로워 늘리기 분석'));
+ root.appendChild(h('p',{class:'sub'},'조회 중심이 아니라 팔로워 성장과 독자 재참여를 기준으로 봅니다. 3단계 흐름(해외 인기글 분석, 내 글 분석, 후속 글 작성)은 그대로이고, 이 화면은 2단계의 결과를 팔로워 관점으로 다시 읽습니다.'));
+ fgLoad(false);
+ var ctx=fgCtx(),obs=ctx.obs,rows=ctx.rows;
+ if(fgUI.sel&&!rows.some(function(r){return r.postId===fgUI.sel;}))fgUI.sel=null;
+ var row=rows.filter(function(r){return r.postId===fgUI.sel;})[0]||null;
+ var jump=[['fg-summary','결론과 시사점'],['fg-goal','팔로워 목표'],['fg-directives','운영 방침'],['fg-prompt','프롬프트'],['fg-warn','지표 혼동 방지'],['fg-account','계정 지표'],['fg-posts','게시물 지표'],['fg-bottleneck','병목 분석'],['fg-recommend','후속 글 3개'],['fg-watch','관측 점검표'],['fg-input','관측값 입력'],['fg-board','분석 게시판']];
+ root.appendChild(h('div',{class:'gl-row'},jump.map(function(j){return h('button',{class:'btn alt',type:'button',on:{click:function(){var e=document.getElementById(j[0]);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}}},j[1]);})));
+ if(fgUI.err)root.appendChild(h('p',{class:'err',role:'alert'},'저장된 관측값을 불러오지 못했습니다: '+fgUI.err+' (기존 기록에서 읽은 값만 보여 줍니다)'));
+ [fgSummaryCard(ctx),fgGoalCard(ctx),fgDirectiveCard(ctx),fgPromptCard(ctx),fgWarnCard(obs),fgAccountCard(obs,nowIso),fgPostCard(rows,nowIso),fgBottleneckCard(row,rows),fgRecommendCard(row,rows),fgWatchCard(obs,nowIso),fgObsForm(),fgBoardCard()].forEach(function(c){root.appendChild(c);});
+ return root;
+}
+
+/* "5. 유료 강의 판매" 화면. 노출에서 판매까지의 관측값, 등록한 강의, 준비 점검표를 보여 준다.
+ * 가격, 수수료, 매출은 등록된 값만 쓰고 추정하지 않는다. 결제나 판매 글 게시 기능은 없다. */
+var slUI={f:{name:'',provider:'',url:'',price:'',commission:'',status:'미확정',note:''},msg:''};
+function slCourses(){return ((fgUI.store&&fgUI.store.courses)||[]).filter(function(c){return !c.replacedBy;});}
+function vSales(){
+ var root=h('div',{'data-v':'sales'}),ctx=fgCtx(),fun=fgFunnel(ctx.obs),courses=slCourses(),sc=fgSalesConclusion(fun,courses,ctx.goal);
+ root.appendChild(h('h1',null,'5. 유료 강의 판매'));
+ root.appendChild(h('p',{class:'sub'},'조회와 팔로워가 실제 문의와 강의 판매로 이어지는지 기록하는 화면입니다. 앞 단계(1 해외 인기글 조사, 2 내 글 반응 분석, 3 팔로워 늘리기 분석, 4 스레드 자동화)의 끝에 해당합니다.'));
+ /* 결론과 시사점 */
+ root.appendChild(fgSummaryCard({conclusion:sc},{id:'sl-summary',title:'결론과 시사점(유료 강의 판매 기준)'}));
+ /* 단계별 관측값 */
+ var kids=[h('h2',null,'노출에서 판매까지: 단계별 관측값'),h('p',{class:'small'},'단계마다 지표가 달라 단계 사이의 전환율은 계산하지 않습니다. 미확인은 0이 아니라 아직 기록이 없다는 뜻입니다.')];
+ kids.push(fgTable(['단계','값','기간 또는 시점','관측','상태'],fun.stages.map(function(s){return h('tr',null,[h('td',null,s.label),h('td',null,h('b',null,s.text)),h('td',{class:'small',style:'white-space:nowrap'},s.scope),h('td',{class:'small'},s.observedAt?dt(s.observedAt)+' · '+fgAgeText(s.observedAt,ctx.nowIso):'관측 시각 미확인'),h('td',null,fgStatusPill(s.status))]);})));
+ kids.push(h('p',{class:'small'},'조회 1만 회당 링크 클릭: '+fgPer10kText(fun.linkPer10k)+'회(같은 기간 관측 안의 산술값). 링크 클릭은 구매나 상담이 아닙니다.'));
+ kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgUI.obs.scope='account_period';fgGo('follow');setTimeout(function(){var e=document.getElementById('fg-input');if(e)e.scrollIntoView({block:'start'});},400);}}},'유효 문의·판매 건수 입력하러 가기')]));
+ root.appendChild(h('div',{class:'card',id:'sl-funnel'},kids));
+ /* 강의 목록 */
+ var ck=[h('h2',null,'판매할 강의'),h('p',{class:'small'},'확정된 강의만 글에서 안내할 수 있습니다. 등록한 내용은 지우지 않고, 같은 이름으로 다시 저장하면 새 내용이 현재 값이 됩니다. 이 PC에만 저장됩니다.')];
+ if(courses.length)ck.push(fgTable(['강의','제공 회사','가격','수수료 조건','상태','주소','저장 시각'],courses.map(function(c){var u=c.url?safeUrl(c.url):null;return h('tr',null,[h('td',null,[c.name,c.note?h('div',{class:'small'},c.note):null]),h('td',null,c.provider||'미확인'),h('td',{style:'white-space:nowrap'},c.price==null?'미확정':Number(c.price).toLocaleString('ko-KR')+'원'),h('td',null,c.commission||'미확정'),h('td',null,h('span',{style:'color:'+(c.status==='확정'?'#166534':'#92400e')},c.status)),h('td',null,u?h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},'열기'):'없음'),h('td',{class:'small',style:'white-space:nowrap'},dt(c.savedAt))]);})));
+ else ck.push(h('p',null,'등록된 강의가 없습니다. 상품, 가격, 수수료 조건이 정해지면 아래에 등록하세요. 정해지지 않은 값은 비워 두면 "미확정"으로 저장됩니다.'));
+ if(!pub()){
+  var f=slUI.f,inp=function(label,key,attrs){var e=h('input',attrs);e.value=f[key];e.addEventListener('input',function(){f[key]=e.value;});return h('label',{class:'small',style:'display:inline-flex;flex-direction:column;gap:2px;margin:0 8px 8px 0'},[label,e]);};
+  var st=h('select',{'aria-label':'상태'},['미확정','확정'].map(function(s){var o=h('option',{value:s},s);if(f.status===s)o.selected=true;return o;}));st.addEventListener('change',function(){f.status=st.value;});
+  ck.push(h('h3',null,'강의 등록'));
+  ck.push(h('div',null,[inp('강의 이름',  'name',{type:'text',style:'min-width:240px'}),inp('제공 회사','provider',{type:'text'}),inp('가격(원, 숫자만)','price',{type:'number',step:'1',min:'0',style:'width:140px',placeholder:'미확정'}),inp('수수료 조건','commission',{type:'text',placeholder:'예: 판매가의 몇 %, 미확정이면 비움'}),inp('강의 주소(https)','url',{type:'url',style:'min-width:240px'}),h('label',{class:'small',style:'display:inline-flex;flex-direction:column;gap:2px;margin:0 8px 8px 0'},['상태',st]),inp('메모','note',{type:'text',style:'min-width:240px'})]));
+  ck.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){
+   var body={name:f.name,provider:f.provider||null,url:f.url||null,price:String(f.price).trim()===''?null:Number(f.price),commission:f.commission||null,status:f.status,note:f.note,userConfirmed:true};
+   fgPost('course',body,function(e){slUI.msg=e?'저장하지 못했습니다: '+e:'강의를 저장했습니다.';if(!e)slUI.f={name:'',provider:'',url:'',price:'',commission:'',status:'미확정',note:''};fgRefresh();});}}},'강의 저장')]));
+  if(slUI.msg)ck.push(h('p',{class:/못했습니다/.test(slUI.msg)?'err':'ok',role:'status'},slUI.msg));
+ }else ck.push(h('p',{class:'small'},'공유용 화면에서는 강의를 등록할 수 없습니다.'));
+ root.appendChild(h('div',{class:'card',id:'sl-courses'},ck));
+ /* 준비 점검표 */
+ root.appendChild(h('div',{class:'card',id:'sl-check'},[h('h2',null,'판매 전에 확인할 것'),h('p',{class:'small'},'앱이 자동으로 판정하지 않습니다. 직접 확인하는 목록입니다.'),h('ol',{class:'pl-sig'},FG_SALES_CHECK.map(function(t){return h('li',null,t);})),h('p',{class:'small'},'이 화면에는 결제, 판매 글 게시, 가격 변경 기능이 없습니다. 게시는 중단 상태이며 3단계에서 만든 글도 복사까지만 됩니다.')]));
+ /* 운영 방침 */
+ root.appendChild(fgDirectiveCard(ctx));
  return root;
 }
 
 /* 모든 화면 맨 위에 "결론 · 추천"을 붙이고, 폭이 좁아지면 표·그림·코드에 가로 스크롤을 만든다.
  * 결론은 화면의 실제 수치에서 계산하거나, 이미 확인된 사실만 적는다. 추천은 제안이며 채택된 결정이 아니다. */
 function pgNum(x){return typeof glNum==='function'?glNum(x):String(x);}
+/* 핵심 5개 화면의 맨 위 답: 화면의 목적(질문) → 결론 → 그래서(시사점) → 지금 할 일. 짧게 쓰고, 나머지는 첨부로 접는다.
+ * 순서: 1 해외 인기글 조사, 2 내 글 반응 분석, 3 팔로워 늘리기 분석 → 모두 4 스레드 자동화로 모이고, 5 유료 강의 판매로 이어진다. */
+function pgCut(t,n){var a=Array.from(String(t||'').replace(/\s+/g,' ').trim());return a.length>n?a.slice(0,n-1).join('')+'…':a.join('');}
+function pgCore(tab){
+ if(['global','mine','follow','writing','sales'].indexOf(tab)<0)return null;
+ var ctx=null,rows=[],best=null,big=null,due=0,g=null;
+ try{ctx=fgCtx();rows=ctx.rows||[];g=ctx.goal;due=(ctx.watch||[]).filter(function(x){return x.due;}).length;}catch(e){ctx=null;}
+ best=rows.filter(function(r){return r.followsPer10k!=null;})[0]||null;
+ big=rows.filter(function(r){return r.views!=null&&r.followsPer10k!=null;}).sort(function(a,b){return b.views-a.views;})[0]||null;
+ var lim='저장된 관측값 기준이며 수동 입력 값은 앱이 직접 확인하지 않았습니다. 글마다 게시일과 주제가 달라 상관일 뿐 인과가 아니고, 예측과 업계 평균은 쓰지 않습니다.';
+ if(tab==='global'){
+  var pr=null;try{pr=plRun();}catch(e){pr=null;}
+  var seeds=glSeeds(),rs=pr&&pr.recommended?seeds.filter(function(x){return x.id===pr.recommended;})[0]:null,ready=seeds.filter(glReady).length;
+  var title=rs?pgCut((typeof wsSelTitle==='function')?wsSelTitle(rs):rs.hookTitle,48):'',pop=rs?(rs.hn?glPopText(rs):((rs.metrics||{}).views!=null?'조회 '+glNum(rs.metrics.views):'')):'';
+  return {q:'어떤 해외 글을 글감으로 쓸까?',
+   c:rs?'지금 쓸 글감 1순위는 "'+title+'"('+rs.platform+(pop?', '+pop:'')+')입니다. 글감 '+seeds.length+'건 중 설명·실습·GitHub가 준비된 글은 '+ready+'건입니다.':'추천할 글감이 없습니다.',
+   s:rs?(rs.auto?'이 글은 제목과 반응 수치만 모은 상태입니다. 4번에서 버튼을 누르면 원문 기사를 읽어 초안에 넣습니다.':'준비된 글감이라 4번에서 바로 글이 됩니다. 실습과 GitHub가 있는 글이 팔로우 목표에 맞습니다(효과는 가설).'):'글감이 있어야 4번에서 글을 만들 수 있습니다.',
+   r:rs?'이 글을 4. 스레드 자동화로 보내 글을 만드세요.':'아래 첨부에서 "조사 실행"을 먼저 누르세요.',
+   act:rs?[['이 글로 4번에서 글 만들기',function(){plGo(rs.id);}]]:[],jump:{id:'job-research',label:'새 글 조사 실행'},
+   n:'추천 순위는 앱의 규칙 점수이며 실제 반응을 보장하지 않습니다. 플랫폼마다 관심도 단위가 달라 숫자끼리 직접 비교하지 않습니다. 외국어 글은 기계 번역입니다.'};
+ }
+ if(tab==='mine'){
+  return {q:'내 글 중 어떤 글이 팔로우로 이어졌나?',
+   c:best?'팔로우로 가장 잘 이어진 글은 "'+pgCut(best.title,24)+'"(조회 1만 회당 '+fgPer10kText(best.followsPer10k)+'명)입니다.'+(big&&big.postId!==best.postId?' 조회가 가장 큰 "'+pgCut(big.title,20)+'"은 '+fgPer10kText(big.followsPer10k)+'명입니다.':''):'글별 방문·팔로우 관측이 없어 아직 답할 수 없습니다.',
+   s:best&&big&&big.postId!==best.postId?'조회가 큰 글이 팔로우를 만든 것은 아니었습니다. 다음 글은 팔로우가 높았던 글의 방식을 따릅니다.':'어떤 글이 팔로우를 만드는지 보려면 글마다 방문·팔로우 값이 있어야 합니다.',
+   r:due?'새 글을 올리기 전에 최근 글 '+due+'건의 24시간·72시간 방문·팔로우 값을 먼저 입력하세요.':'이 결과를 3번에서 확인하고 4번에서 글을 만드세요.',
+   go:[['follow','3. 팔로워 늘리기 분석으로'],['writing','4. 스레드 자동화로']],n:lim};
+ }
+ if(tab==='follow'){
+  var acc=null;try{acc=fgAccount(ctx.obs).latest;}catch(e){acc=null;}var nf=acc&&acc.metrics?acc.metrics.netFollowers:null;
+  return {q:'팔로워 목표까지 얼마나 남았고, 무엇을 바꿔야 하나?',
+   c:g&&g.ok?(g.reached?'목표 '+fgFmt('totalFollowers',g.target)+'에 도달했습니다(현재 '+fgFmt('totalFollowers',g.current)+').':'현재 '+fgFmt('totalFollowers',g.current)+', 목표 '+fgFmt('totalFollowers',g.target)+'까지 '+fgFmt('totalFollowers',g.remaining)+' 남았습니다'+(g.assumed?'(목표는 아직 가정)':'')+'.')+(nf!=null?' 가장 최근 30일 순증은 '+fgFmt('netFollowers',nf)+'입니다.':''):'전체 팔로워 관측이 없어 목표를 계산할 수 없습니다.',
+   s:best&&big&&big.postId!==best.postId?'노출은 확보됐습니다. 과제는 팔로우로 이어지는 글이 적다는 점입니다(조회 1만 회당 팔로우가 글에 따라 '+fgPer10kText(big.followsPer10k)+'명에서 '+fgPer10kText(best.followsPer10k)+'명까지 다릅니다).':'글별 방문·팔로우 관측이 더 쌓여야 무엇을 바꿀지 말할 수 있습니다.',
+   r:due?'빠진 24시간·72시간 값 '+due+'건을 먼저 입력하세요. 그다음 후속 글 후보 하나를 골라 4번으로 보냅니다.':'후속 글 후보(유입형, 전문성형, 연재형) 중 하나를 골라 4번으로 보내세요.',
+   act:(typeof pub==='function'&&pub())?[]:[[(typeof fgUI!=='undefined'&&fgUI.sync&&fgUI.sync.s==='running')?'갱신 중…':'갱신',function(){fgSync();}],['최신 값 입력',function(){pgReveal('fg-input');}],['인사이트 읽기 요청',function(){if(typeof mnSend==='function'){mnSend();fgUI.sync={s:'failed',err:''};fgUI.reqMsg='작업 세션에 인사이트 읽기 요청을 저장했습니다. 처리 상태는 2번 화면에서 볼 수 있습니다.';fgUI.sync=null;fgRefresh();}}]],
+   info:(typeof pub==='function'&&pub())?'':((typeof fgUI!=='undefined'&&fgUI.reqMsg?fgUI.reqMsg+' ':'')+fgSyncText()),
+   jump:{id:'fg-recommend',label:'후속 글 후보 고르기'},go:[['writing','4. 스레드 자동화로']],n:lim+' 달성 시점은 계산하지 않습니다.'};
+ }
+ if(tab==='writing'){
+  var sel=glSelSeed(),run=(typeof wsUI!=='undefined')?wsUI.run:null,ids=run?wsSeedIds(run):[],made=!!(run&&sel&&ids.length===1&&ids[0]===sel.id&&(wsUI.pickStarted||(run.queue&&run.queue.state!=='default')));
+  var ok=0,all=0;if(made)run.drafts.forEach(function(d){d.checks.forEach(function(c){all++;if(c.ok)ok++;});});
+  return {q:'오늘 올릴 글은 무엇인가?',
+   c:sel?'고른 글은 "'+pgCut(wsSelTitle(sel),48)+'"입니다. '+(made?'초안을 만들었고 자동 점검 '+ok+'/'+all+' 통과입니다.':'아직 이 글로 초안을 만들지 않았습니다.'):'고른 글이 없습니다.',
+   s:wsReadNote()||'글감을 먼저 고르세요.',
+   r:made?'아래 초안을 확인하고 글과 댓글을 복사하세요. 게시는 중단 상태라 앱이 올리지 않습니다.':'아래에서 글을 고르고 프롬프트를 확인한 뒤 "프롬프트로 글 자동화"를 누르세요.',
+   n:'버튼을 누르면 프롬프트와 참고할 글을 글쓰기 AI(OpenRouter)에 보내 글을 받습니다. 요금은 OpenRouter 계정에 청구됩니다. 1·2·3번 조사 결과(해외 인기글의 공통점, 내 글 제목과 조회 1만 회당 팔로우, 팔로워 결론과 운영 방침, 최근 분석 글 요약)도 함께 보내며 계정 이름은 보내지 않습니다. AI가 쓴 글의 사실과 숫자는 원글과 대조해 확인하세요. 댓글의 GitHub 주소와 실습 코드는 AI가 아니라 앱이 확인된 값으로 넣습니다. AI 호출이 실패하면 규칙으로 조립한 초안이 남습니다.'};
+ }
+ /* sales */
+ var courses=(ctx&&ctx.courses)||[],fixed=courses.filter(function(x){return x.status==='확정';});
+ var tops=rows.filter(function(r){return r.followsPer10k!=null;}).slice(0,2).map(function(r){return '"'+pgCut(r.title,26)+'"';});
+ var fun=null;try{fun=fgFunnel(ctx.obs);}catch(e){fun=null;}
+ var gv=function(k){var st=fun&&fun.stages.filter(function(x){return x.key===k;})[0];return st?st.value:null;},noBiz=gv('inquiries')==null&&gv('sales')==null;
+ return {q:'어떤 유료 강의를, 어떻게 팔 것인가?',
+  c:(fixed.length?'확정된 강의는 '+fixed.map(function(x){return x.name;}).join(', ')+'입니다. ':'판매할 강의가 아직 정해지지 않았습니다. ')+(tops.length?'내 글에서 팔로우가 가장 잘 붙은 글은 '+tops.join(', ')+'이므로, 유료 강의 주제 후보는 이 글들이 다룬 주제입니다.':'팔로우 관측이 없어 강의 주제 후보를 아직 고를 수 없습니다.'),
+  s:(big&&best&&big.postId!==best.postId?'조회가 가장 큰 글("'+pgCut(big.title,18)+'")의 주제가 아니라 팔로우가 붙은 주제 쪽에서 강의 수요를 먼저 확인할 만합니다. ':'')+(noBiz?'다만 유효 문의와 판매 기록이 없어 수요는 아직 가설입니다.':'기록된 유효 문의 '+fgFmt('inquiries',gv('inquiries'))+', 판매 '+fgFmt('sales',gv('sales'))+'입니다.'),
+  r:fixed.length?'이렇게 쓰세요: 문제 장면, 무료로 해볼 실습, 강의에서 더 얻는 것, 제휴 판매 표시 순서로 쓰고, 강의 안내는 댓글이나 프로필 링크에 둡니다. 링크 클릭·문의·판매를 주 단위로 기록하세요.':'이렇게 쓰세요: 지금은 판매 글이 아니라 이 주제의 무료 실습 글을 4번에서 만들고, 끝에 더 배우고 싶은 사람이 답글로 알리게 해서 문의 건수를 기록합니다. 그 수를 보고 강의(상품, 가격, 수수료)를 확정해 아래에 등록하세요.',
+  go:[['writing','4. 스레드 자동화로'],['follow','3. 팔로워 늘리기 분석으로']],jump:{id:'sl-courses',label:'강의 등록하기'},
+  n:'강의 주제 후보는 내 글의 팔로우 관측에서 나온 제안이며 수요 검증이 아닙니다. 가격, 수수료, 매출은 등록된 값만 쓰고 추정하지 않습니다. 제휴 표시 기준은 직접 확인해야 합니다.'};
+}
+var pgOpen={};
+/* 첨부 안의 항목으로 이동: 접혀 있으면 먼저 편다 */
+function pgReveal(id){var d=document.getElementById('pg-attach');if(d&&!d.open)d.open=true;setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},30);}
+/* 핵심 화면: 제목, 결론 카드, 작업 카드(data-keep)만 남기고 나머지는 "첨부"로 접는다 */
+function pgCollapse(root,tab){
+ if(['global','mine','follow','writing','sales'].indexOf(tab)<0||!root)return;
+ var v=root.querySelector('#pg-verdict');if(!v||v.parentNode!==root)return;
+ try{if(typeof fgMenuCard==='function'&&!root.querySelector('#pg-menu-card')){var mc=fgMenuCard(tab);if(mc)root.insertBefore(mc,v.nextSibling);}}catch(e){}
+ var keep=[],rest=[];Array.prototype.slice.call(root.children).forEach(function(k){if(k===v||k.tagName==='H1')return;if(k.getAttribute&&k.getAttribute('data-keep'))keep.push(k);else rest.push(k);});
+ if(!rest.length)return;
+ var d=h('details',{id:'pg-attach',style:'margin-top:14px;border-top:2px solid #e2e8f0;padding-top:10px'},[h('summary',{style:'cursor:pointer;font-weight:700;padding:8px 0'},'첨부: 근거 자료와 세부 도구')]);
+ if(pgOpen[tab]!==false)d.open=true;d.addEventListener('toggle',function(){pgOpen[tab]=d.open;});
+ rest.forEach(function(k){d.appendChild(k);});
+ var after=v;keep.forEach(function(k){root.insertBefore(k,after.nextSibling);after=k;});
+ root.insertBefore(d,after.nextSibling);
+}
 function pgVerdict(tab){
+ var __core=null;try{__core=pgCore(tab);}catch(e){__core=null;}if(__core)return __core;
  var posts=(typeof S!=='undefined'&&S&&S.posts)||[],V=null;
  if(tab==='mine'){var d=null;try{d=mcConvData(posts);}catch(e){d=null;}
   if(d&&d.rows.length){var big=d.rows[0],best=d.rows.filter(function(r){return r.views>=1000&&r.followPer1k!=null;}).sort(function(a,b){return b.followPer1k-a.followPer1k;})[0];
    V={c:'조회가 가장 큰 글("'+big.title.slice(0,22)+'" '+pgNum(big.views)+')은 프로필 방문 '+(big.visits==null?'-':pgNum(big.visits))+'·팔로우 '+(big.follows==null?'-':pgNum(big.follows))+'에 그쳤고, 조회 대비 팔로우가 가장 높은 글은 "'+(best?best.title.slice(0,22):'-')+'"('+(best?best.followPer1k.toFixed(2):'-')+'/1,000회)입니다. 조회가 많다고 팔로우가 느는 것은 아니었습니다(관측 시점 누적, 상관일 뿐 인과 아님).',
     r:'3단계 글은 유머로 시작하되 설명 한 단락과 직접 해볼 거리로 마무리하세요. 같은 제목 글을 다시 올리기 전에 아래 "먼저 정리할 것"을 확인하고, 글마다 24시간·72시간 값(방문·팔로우)을 기록하세요.',
-    n:'글별 값은 읽은 시점이 달라 비교용이 아닌 참고용입니다. 상위 6건과 중복 5건만 재관측했습니다. 링크드인 수치와는 섞지 않았습니다.',jump:{id:'mc-conv-card',label:'스레드 분석 결과 표로 이동'}};}}
+    n:'글별 값은 읽은 시점이 달라 비교용이 아닌 참고용입니다. 상위 6건과 중복 5건만 재관측했습니다. 링크드인 수치와는 섞지 않았습니다.',jump:{id:'mc-conv-card',label:'스레드 분석 결과 표로 이동'},go:[['follow','팔로워 성장 열기']]};}}
+ else if(tab==='follow'){var fr=[];try{fr=fgRows();}catch(e){fr=[];}
+  var fb=fr.filter(function(r){return r.followsPer10k!=null;})[0],fv=fr.filter(function(r){return r.views!=null;}).sort(function(a,b){return b.views-a.views;})[0];
+  var fcc=null;try{fcc=fgCtx().conclusion.conclusion;}catch(e){fcc=null;}
+  V={c:fcc||(fb&&fv?('조회가 가장 큰 글("'+fv.title.slice(0,20)+'" '+fgFmt('views',fv.views)+')은 조회 1만 회당 팔로우가 '+fgPer10kText(fv.followsPer10k)+'명이고, 조회 1만 회당 팔로우가 가장 높은 글은 "'+fb.title.slice(0,20)+'"('+fgPer10kText(fb.followsPer10k)+'명)입니다.'):'글별 프로필 방문·팔로우 관측이 부족해 결론을 낼 수 없습니다.'),
+   r:'기준 글을 하나 골라 병목 분석을 보고, 후속 글 3개 후보(유입형, 전문성형, 연재형) 중 하나를 3단계로 넘기세요. 새 글을 더 올리기 전에 최근 글의 24시간·72시간 값을 먼저 입력하세요.',
+   n:'비교 기준은 내 다른 글의 중앙값이며 업계 평균은 쓰지 않습니다. 재참여와 교육 수요는 이 앱에 기록이 없어 확인되지 않습니다. 이 화면은 게시·댓글·팔로우·프로필 변경을 하지 않습니다.',jump:{id:'fg-posts',label:'게시물 지표 표로 이동'}};}
+ else if(tab==='sales'){var sv=null;try{var sx=fgCtx();sv=fgSalesConclusion(fgFunnel(sx.obs),sx.courses,sx.goal);}catch(e){sv=null;}
+  V={c:sv?sv.conclusion:'판매 기록을 불러오지 못했습니다.',r:'판매할 강의의 상품, 가격, 수수료 조건을 확정해 등록하고, 강의 링크 클릭·유효 문의·판매 건수를 주 단위로 기록하세요. 확정 전에는 글에서 판매를 안내하지 마세요.',n:sv?sv.basis:'저장된 관측값이 없습니다.',go:[['follow','4. 팔로워 늘리기 분석 열기']]};}
  else if(tab==='posts'){var ds=(S&&S.drafts)||[],noGh=ds.filter(function(x){return !/https:\/\/github\.com\/[\w.-]+\/[\w.-]+/.test((x.body||'')+' '+(x.comment||''));}).length;
   V={c:'게시물 '+posts.length+'건이 기록돼 있고, 초안 '+ds.length+'건 중 GitHub 링크가 없는 초안은 '+noGh+'건입니다. 스레드 분석 결과(조회·프로필 방문·팔로우)는 "2. 내 스레드 글 분석"과 "분석·제안 기록"에 있습니다.',
    r:'게시 중단 상태이므로 초안은 복사까지만 하세요. 복사 전에 초안 아래의 "GitHub 소스 링크" 칸과 실습 표시를 확인하세요. 제목이 같은 글 묶음은 2단계의 "먼저 정리할 것"에서 확인하세요.',
@@ -4112,15 +5348,17 @@ function pgVerdict(tab){
  else if(tab==='lkd')V={c:'붙여 주신 2일치 표 기준 78건에서 노출 10,092회, 댓글 0, 신규 팔로워 0이고 노출은 일부 글에 쏠렸습니다(상위 1건 15.9%, 상위 10건 63%).',r:'글 수를 늘리기보다 잘 된 글 유형을 먼저 정리하고, 아래 14일 실험 점검표에 하루씩 기록해 보세요.',n:'365일 추세가 아닌 이틀치이며, 사실 확인 표는 붙여 주신 문서 기준이고 원문을 다시 열어 확인하지 않았습니다.'};
  else if(tab==='global')V={c:'플랫폼마다 관심도 단위(HN 점수, dev.to 반응, GitHub 별, Telegram 조회)가 달라 숫자끼리 직접 비교하지 않고 배율로만 비교합니다.',r:'위쪽 글 중 글 세트가 있는 글을 골라 3단계로 넘기세요. 글 세트가 없는 자동 수집 글은 "원문 읽기"를 먼저 돌려야 게시 가능한 초안이 됩니다.',n:'자동 수집 글은 제목·추천·댓글·주소만 읽은 상태이고, 외국어 글은 기계 번역(검수 안 됨)입니다.'};
  else if(tab==='writing')V={c:'3단계는 유머형 글 1개만 만듭니다. 근거 글을 고르고 버튼을 눌러야 생성되며, 발행 전 검수에서 막힌 항목은 복사 전에 이유를 보여 줍니다.',r:'"추천받기"로 근거 글을 고르고 글을 만든 뒤, 검수 결과·GitHub 소스 링크·실습 표시를 확인하고 복사하세요. 현재 게시는 중단 상태라 앱이 대신 올리지 않습니다.',n:'Jev 판정은 확률 참고값이며 글을 막지 않습니다. 2026-11-16에 실제 호출로 확인했고, 규칙 검수와 사실 확인을 대체하지 못합니다.'};
- else if(tab==='sns')V={c:'Threads는 조회가 큰 글과 팔로우를 만든 글이 달랐고(조회 107,979인 유머 글은 팔로우 3, 조회 9,249인 온톨로지 글은 팔로우 26), 링크드인은 이틀치 78건에서 댓글 0, 신규 팔로워 0이며 노출이 일부 글에 쏠렸습니다. 두 결과 모두 앱에 저장돼 있습니다.',r:'두 플랫폼 숫자를 섞지 말고, 같은 제목 글 반복 게시부터 정리한 뒤 3단계에서 유머로 시작해 설명으로 마무리하는 글 1개를 만들어 24시간·72시간 값을 기록하세요.',n:'링크드인은 붙여 주신 이틀치 표 합산이고, Threads는 상위 6건과 중복 5건만 재관측했습니다. 모두 전수·장기 추세가 아닙니다.'};
- else if(tab==='jevhub')V={c:"Jev는 분류·점수·예/아니오 확률을 주는 판정 모델이고 앱에서는 보안 공부, AI 공부, 온톨로지, 3단계 검수 아래 네 곳에서 쓰입니다. 2026-11-16에 OpenRouter 키로 실제 호출을 확인했습니다. 가상 예시 알림 분류, 취약점, 의도 불일치, 3단계 글 판정 모두 응답을 받았습니다.",r:"보안 공부의 판정 실습이나 3단계 \"Jev 판정(선택)\"을 쓰되, Jev의 답은 참고용 확률로만 보세요. 악성·고위험은 사람 승인으로 보내고, 실제 이벤트를 넣기 전에는 민감정보를 지우세요.",n:"응답은 가상 예시 몇 건으로 확인한 것이라 정확도는 검증하지 않았습니다. 요금은 입력 토큰 기준이고 1건당 0.00002~0.00003달러 수준이었습니다. 수수료 유무는 확인하지 못했습니다."};
+ else if(tab==='sns'){var sc=null;try{sc=fgCtx().conclusion.conclusion;}catch(e){sc=null;}
+  V={c:(sc?'Threads: '+sc+' ':'')+'링크드인은 이틀치 78건에서 댓글 0, 신규 팔로워 0이며 노출이 일부 글에 쏠렸습니다.',r:'아래 표는 조회 순이 아니라 조회 1,000회당 팔로우 순입니다. 두 플랫폼 숫자를 섞지 말고, 같은 제목 글 반복 게시부터 정리한 뒤 팔로워 성장에서 후속 글 후보를 골라 3단계로 넘기고 24시간·72시간 값을 기록하세요.',go:[['follow','팔로워 성장 열기']],n:'링크드인은 붙여 주신 이틀치 표 합산이고, Threads는 상위 6건과 중복 5건만 재관측했습니다. 모두 전수·장기 추세가 아닙니다.'};}
+ else if(tab==='jevhub')V={c:"Jev는 분류·점수·예/아니오 확률을 주는 판정 모델이고 앱에서는 보안 공부, AI 공부, 온톨로지, 3단계 검수 아래 네 곳에서 쓰입니다. 2026-11-16에 OpenRouter 키로 실제 호출을 확인했습니다. 가상 예시 알림 분류, 취약점, 의도 불일치, 3단계 글 판정 모두 응답을 받았습니다.",r:"보안 공부의 판정 실습이나 3단계 \"Jev 판정(선택)\"을 쓰되, Jev의 답은 참고용 확률로만 보세요. 악성·고위험은 사람 승인으로 보내고, 실제 이벤트를 넣기 전에는 민감정보를 지우세요. 호출 뒤에는 이 화면의 컨텍스트그래프에서 누가(Jev, 코드 규칙, 사람) 무슨 근거로 판단했는지 확인하세요.",n:"컨텍스트그래프 기록은 이 브라우저에만 남고 요청 본문은 저장하지 않습니다. 응답은 가상 예시 몇 건으로 확인한 것이라 정확도는 검증하지 않았습니다. 요금은 입력 토큰 기준이고 1건당 0.00002~0.00003달러 수준이었습니다. 수수료 유무는 확인하지 못했습니다."};
  else if(tab==='jevsec')V={c:"Jev는 분류·점수·우선순위 같은 판정 층에 맞고, 페이로드 작성이나 원인 설명 같은 생성·추론에는 맞지 않습니다. 이 화면의 판정 실습 3종(알림 분류, 취약점, 의도 불일치)은 2026-11-16에 실제 호출로 확인했습니다.",r:"알림 트리아지와 심각도 판정의 앞단 필터로만 쓰고, 악성·고위험 판정은 항상 사람 승인으로 보내세요. 실제 이벤트를 넣기 전에 민감정보를 지우세요.",n:"붙여 주신 분석의 수치(3,534콜, 0.874, 255지선)는 검증하지 않았습니다. 가상 예시 몇 건의 응답으로 정확도를 판단할 수는 없습니다."};
  else if(tab==='jevai')V={c:"Jev 요청 JSON을 만들고 검사하는 도구이며, 같은 화면에서 \"Jev로 실행\"으로 실제 호출할 수 있습니다. 2026-11-16에 OpenRouter 키로 실행을 확인했습니다.",r:"예제 버튼으로 요청 구조를 익히고, 소액으로 한 번 실행해 응답과 사용 토큰을 확인하세요.",n:"가격은 입력 100만 토큰당 0.042달러, 출력 무료(공식 문서 기준, 변동 가능)입니다. 글이나 이벤트 내용은 외부 서비스로 전송됩니다."};
  else if(tab==='jevcase')V={c:'공개된 보안 사례를 방어·탐지·교육 관점으로만 정리한 화면입니다. 공격 재현 코드나 페이로드는 넣지 않았습니다.',r:'사례마다 출처 수준(공식, 보도, 제3자)을 먼저 보고, 쓸 만한 사례는 Jev 질문으로 바꿔 보세요.',n:'출처 수준이 낮은 사례는 사실로 승격하지 않고 주장으로 표시합니다.'};
  else if(tab==='jevonto')V={c:'지식그래프에는 출처 있는 엔티티·관계만 넣고, 확인되지 않은 것은 주장(claim)으로 분리합니다. 엔티티는 자동 병합하지 않습니다.',r:'"예제 채우기"로 구조를 본 뒤 내 노드와 관계를 추가하고, 그래프 JSON이나 Jev 질문 JSON으로 내보내세요.',n:'내 그래프는 이 브라우저에만 저장됩니다.'};
  else if(tab==='jevpack')V={c:'팀원 모집, 사업계획서 뼈대, 벤치마킹, 논문 15편, 유튜브 38개, 교육 6회차를 정리했지만 "AI 보안 창업공모전"의 공식 공고는 확인하지 못했습니다.',r:'공식 공고 URL을 받아 일정·자격·제출 서식을 먼저 확정하세요. 그 전에는 자료팩의 공모전 정보를 확정 사실로 쓰지 마세요.',n:'논문은 제목·제출일만, 유튜브는 일부가 검색 제목만 본 "내용 미확인"입니다.'};
  else if(tab==='jevbiz')V={c:'사업계획서 공부 화면은 공모전 준비용 학습 자료이며 입력값은 이 브라우저에만 저장됩니다.',r:'공모전 정보 카드와 단위경제 계산기를 예제로 한 번 채워 보고, 실제 값은 공고 확인 뒤에 바꾸세요.',n:'예제 값은 입력 방법을 보여 주는 값이며 공식 공고나 실제 수치가 아닙니다.'};
- else if(tab==='jevtodo')V={c:'오늘 지시 22개 중 완료 19, 유지 중 2, 막힘 1이고 2회 이상 반복된 지시가 14개입니다(기록 기준 최소 합계 39회).',r:'반복이 많은 지시는 규칙으로 고정하세요. 예: 초안마다 GitHub 소스 링크 포함, 화면마다 결론·추천, 표가 넘치면 스크롤.',n:'횟수는 앱에 남은 기록 기준의 최소값입니다.'};
+ else if(tab==='jevtodo'){var jt=(typeof JX_SESSION!=='undefined')?JX_SESSION.items:[],ja=jt.length?Math.round(jt.reduce(function(x,i){return x+i[3];},0)/jt.length):0,jm=jt.slice().sort(function(x,y){return y[1]-x[1];})[0],jl=jt.slice().sort(function(x,y){return x[3]-y[3];})[0];
+  V={c:'2026-11-16 지시 '+jt.length+'개의 자기평가 평균은 '+ja+'점입니다. 가장 많이 반복하신 지시는 "'+(jm?jm[0]:'-')+'"('+(jm?jm[1]:0)+'회), 점수가 가장 낮은 것은 "'+(jl?jl[0]:'-')+'"('+(jl?jl[3]:0)+'점)입니다.',r:'반복 횟수가 많고 점수가 낮은 지시부터 다시 확인하세요. "남은 것"에 적힌 항목이 아직 안 된 부분입니다.',n:'횟수는 대화 기록에서 확인되는 최소 횟수이고, 점수는 작업자의 자기평가이며 사용자의 평가가 아닙니다. 목록은 작업자가 고칠 때만 바뀝니다.'};}
  else if(tab==='arch')V={c:'로컬 서버가 키와 데이터를 갖고, 공유 HTML은 개인정보를 뺀 읽기 전용 스냅샷입니다. 브라우저는 API 키를 보지 못합니다.',r:'외부 공유는 계속 읽기 전용 스냅샷으로 하고, 서버 기능(조사 실행, 번역, Jev)은 로컬 앱에서만 쓰세요.',n:'공유본은 로컬 앱과 자동 동기화되지 않아 다시 만들어야 최신이 됩니다.'};
  else if(tab==='analysis')V={c:'분석·제안 '+(((S&&S.analysisProposals)||[]).length)+'건이 기록돼 있고 대부분 "채택 미확정" 상태입니다. 새 전략은 임원 승인 전에는 확정하지 않습니다.',r:'임원회의 세 가지 결정(첫 매출 경로, 첫 수업 결과물, 게시 승인 방식)부터 정하세요. 권고안은 기관·단체 출강, 가게 홍보글 1편, 게시 중단 유지 후 재개 시 매 게시물 승인입니다.',n:'권고는 제안일 뿐 결정이 아닙니다. 계약·단가·수요는 아직 미검증입니다.',go:[['mine','스레드 분석 결과 보기(2단계)']]};
  else if(tab==='decide')V={c:'이 화면은 제안을 선택해 결과물과 다음 작업을 만들어 보는 곳이며, 선택만으로 실제 승인이나 게시가 되지 않습니다.',r:'미결 세 질문(첫 매출 경로, 첫 수업 결과물, 게시 승인 방식)의 권고안부터 확인하고 임원 결정으로 남기세요.',n:'공개 공유본에서는 선택이 내 브라우저에만 저장됩니다.'};
@@ -4140,14 +5378,19 @@ function pgVerdict(tab){
 }
 function pgVerdictCard(tab){
  var V=pgVerdict(tab);if(!V)return null;
- var kids=[h('h2',null,'결론 · 추천'),
-  h('p',null,[h('b',null,'결론 '),V.c]),
-  h('p',null,[h('b',null,'추천 '),V.r]),
-  h('p',{class:'small'},'근거와 한계: '+V.n)];
+ var line=function(label,text,big){return h('p',{style:'margin:8px 0;line-height:1.6'+(big?';font-size:16px':'')},[h('b',{style:'display:inline-block;min-width:92px;color:#1d4ed8'},label),text]);};
+ var kids=V.q?[h('h2',{style:'margin-bottom:4px'},V.q),line('결론',V.c,true),line('그래서',V.s),line('지금 할 일',V.r)]:[h('h2',null,'결론 · 추천'),line('결론',V.c,true),line('지금 할 일',V.r)];
  var row=[];
- if(V.jump)row.push(h('button',{class:'btn alt',type:'button',on:{click:function(){var e=document.getElementById(V.jump.id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}}},V.jump.label));
+ (V.act||[]).forEach(function(a){row.push(h('button',{class:'btn',type:'button',on:{click:a[1]}},a[0]));});
  (V.go||[]).forEach(function(g){row.push(h('button',{class:'btn alt',type:'button',on:{click:function(){var b=document.querySelector('[data-t="'+g[0]+'"]');if(b)b.click();}}},g[1]));});
+ if(V.jump)row.push(h('button',{class:'btn alt',type:'button',on:{click:function(){pgReveal(V.jump.id);}}},V.jump.label));
  if(row.length)kids.push(h('div',{class:'gl-row'},row));
+ if(V.info)kids.push(h('p',{class:'small',role:'status',id:'pg-info'},V.info));
+ /* 근거와 한계, 적용 중인 지침은 접어 둔다 */
+ var more=[h('summary',{class:'small',style:'cursor:pointer'},'근거와 한계'),h('p',{class:'small'},V.n)];
+ var gStep={global:1,mine:2,writing:3}[tab];
+ if(gStep&&typeof fgGuidanceCard==='function'){try{var gc=fgGuidanceCard(gStep);if(gc){gc.className='';gc.style.cssText='margin-top:6px';more.push(gc);}}catch(e){}}
+ kids.push(h('details',{style:'margin-top:8px'},more));
  return h('div',{class:'card',id:'pg-verdict','data-verdict':tab,style:'border-left:4px solid #2563eb'},kids);
 }
 function pgDraftExtra(d){
@@ -4172,6 +5415,118 @@ function pgFixScroll(root){
  function boot(){var v=document.getElementById('view')||document.querySelector('main > div');if(!v||v._pgObs)return;v._pgObs=new MutationObserver(function(){pgFixScroll(v);});v._pgObs.observe(v,{childList:true,subtree:true});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
 })();
+
+/* 핵심 5단계 연결 실행: 각 화면 맨 위 버튼 하나로 그 단계를 실행하고, 결과를 다음 단계에 넘긴 뒤 다음 화면으로 이동한다.
+ * 1 조사 실행 → 1순위 글감을 4번 글감으로 고정 → 2번
+ * 2 내 글 확인 실행 → 3번
+ * 3 팔로워 기록 갱신 → 팔로우가 가장 잘 붙은 글로 후속 글 후보(전문성형) 선택 → 4번 프롬프트로 → 4번
+ * 4 원문 읽기 + 글쓰기 AI 호출(OpenRouter, 요금 발생) → 5번
+ * 5 4번 글과 등록된 강의로 판매 연결 문구를 만든다(게시하지 않음, 확정 강의가 없으면 판매를 언급하지 않음)
+ * 실행 기록은 이 브라우저의 localStorage(pipe.v1)에만 둔다. 실패하면 다음으로 넘어가지 않고 자동으로 다시 보내지 않는다. */
+var PF_KEY='pipe.v1',PF_ORDER=['global','mine','follow','writing','sales'];
+var PF_NAME={global:'1 해외 인기글 조사',mine:'2 내 글 반응 분석',follow:'3 팔로워 늘리기 분석',writing:'4 스레드 자동화',sales:'5 유료 강의 판매'};
+var PF_BTN={global:'1단계 실행: 새 글 조사 → 1순위 글감을 넘기고 2번으로',mine:'2단계 실행: 내 글 확인 → 3번으로',follow:'3단계 실행: 기록 갱신·후속 글 후보 선택 → 4번으로',writing:'4단계 실행: 글 자동화(AI) → 5번으로',sales:'5단계 실행: 4번 글로 판매 연결 문구 만들기'};
+var PF={busy:null,msg:{},sales:null};
+function pfLoad(){var v=jevLoad(PF_KEY,{});return v&&typeof v==='object'?v:{};}
+function pfMark(tab,ok,text){var a=pfLoad();a[tab]={at:new Date().toISOString(),ok:!!ok,text:String(text||'').slice(0,240)};jevSave(PF_KEY,a);}
+function pfNext(tab){var i=PF_ORDER.indexOf(tab);return i>=0&&i<PF_ORDER.length-1?PF_ORDER[i+1]:null;}
+function pfGo(tab){if(typeof stGo==='function')stGo(tab);else{var b=document.querySelector('[data-t="'+tab+'"]');if(b)b.click();}}
+function pfRepaint(){try{forceView=true;viewSig=null;render();}catch(e){}}
+function pfDone(tab,ok,text){PF.busy=null;pfMark(tab,ok,text);PF.msg[tab]={ok:ok,text:text};var nx=pfNext(tab);
+ if(ok&&nx){PF.msg[nx]={ok:true,text:'이전 단계('+PF_NAME[tab]+') 결과: '+text};pfGo(nx);}else pfRepaint();}
+function pfFail(tab,text){pfDone(tab,false,text+' 다음 단계로 넘어가지 않았습니다. 확인 후 버튼을 다시 눌러 주세요.');}
+/* 조건이 될 때까지 기다린다(최대 ms) */
+function pfWait(test,ms,done){var t0=Date.now();(function tick(){var r=null;try{r=test();}catch(e){r=null;}if(r)return done(r);if(Date.now()-t0>ms)return done(null);setTimeout(tick,400);})();}
+
+/* 서버 작업(jobs.mjs)을 시작하고, 이미 실행 중이거나 시작에 실패하면 멈춘다 */
+function pfJob(kind,tab,label,after){
+ var s=jb(kind);if(s.busy||(s.job&&s.job.status==='running')){PF.busy=null;PF.msg[tab]={ok:false,text:label+'이(가) 이미 실행 중입니다. 끝난 뒤 다시 눌러 주세요.'};return pfRepaint();}
+ jobStart(kind,{},function(job){
+  if(!job||job.status!=='done'||(job.result&&job.result.ok===false))return pfFail(tab,label+'이(가) 끝나지 않았습니다('+((job&&job.result&&job.result.text)||(job&&job.status)||'상태 미상')+').');
+  load().then(function(){after(job);});
+ });
+ pfWait(function(){return s.busy?null:{e:s.err};},15000,function(r){if(r&&r.e)pfFail(tab,label+' 시작 실패: '+r.e+'.');});
+}
+function pfRun(tab){
+ if(PF.busy||pub())return;PF.busy=tab;PF.msg[tab]={ok:true,text:'실행 중입니다…'};pfRepaint();
+ if(tab==='global'){
+  pfJob('research',tab,'조사',function(job){
+   (function(){var pr=null;try{pr=plRun();}catch(e){}var s=pr&&pr.recommended?glSeeds().filter(function(x){return x.id===pr.recommended;})[0]:null;
+    if(s){glSel=s.id;glAutoPick=false;if(typeof wsUI!=='undefined'){wsUI.run=null;wsUI.ai=null;wsUI.aiState=null;}}
+    pfDone(tab,true,'조사 완료. '+((job.result&&job.result.text)||'')+(s?' 4번 글감으로 "'+pgCut(typeof wsSelTitle==='function'?wsSelTitle(s):s.hookTitle,40)+'"을 골랐습니다.':' 추천할 글감이 없어 4번 글감은 그대로 둡니다.'));})();
+  });
+  return;
+ }
+ if(tab==='mine'){
+  pfJob('mine',tab,'내 글 확인',function(job){pfDone(tab,true,'내 글 확인 완료. '+((job.result&&job.result.text)||''));});
+  return;
+ }
+ if(tab==='follow'){
+  if(!(fgUI.sync&&fgUI.sync.s==='running')){fgUI.sync=null;fgSync();}
+  pfWait(function(){return fgUI.sync&&fgUI.sync.s!=='running'?fgUI.sync:null;},60000,function(sy){
+   if(!sy)return pfFail(tab,'기록 갱신이 60초 안에 끝나지 않았습니다.');
+   if(sy.s!=='done')return pfFail(tab,'기록 갱신 실패: '+(sy.err||'원인 미상')+'.');
+   var rows=fgRows().filter(function(r){return r.followsPer10k!=null;}).sort(function(a,b){return b.followsPer10k-a.followsPer10k;}),best=rows[0]||null,c=null;
+   if(best){var cs=fgRecommend(best,fgRows());c=cs.filter(function(x){return x.type==='전문성형';})[0]||cs[0]||null;}
+   var txt='기록 갱신 완료(새 관측 '+(sy.added||0)+'건).';
+   if(best&&c){fgUI.sel=best.postId;fgUI.pick=c;if(typeof wsUI!=='undefined'){wsUI.prompt='해외 인기글 참조해서 AI 교육 관련 글 써줘\n주제: '+c.title.replace(/ \(by 메타\)$/,'');wsUI.run=null;wsUI.ai=null;wsUI.aiState=null;}
+    txt+=' 팔로우가 가장 잘 붙은 글 "'+pgCut(best.title,24)+'"(조회 1만 회당 '+fgPer10kText(best.followsPer10k)+'명)을 기준으로 '+c.type+' 후보 "'+pgCut(c.title,36)+'"을 4번 프롬프트에 넣었습니다(규칙 선택, 효과는 가설).';}
+   else txt+=' 글별 팔로우 관측이 없어 후속 글 후보를 고르지 못했고, 4번 프롬프트는 그대로 둡니다.';
+   pfDone(tab,true,txt);
+  });
+  return;
+ }
+ if(tab==='writing'){
+  if(!glSelSeed())return pfFail(tab,'고른 글감이 없습니다. 1단계를 먼저 실행하거나 아래에서 글감을 고르세요.');
+  wsUI.aiState=null;wsMake();
+  pfWait(function(){var a=wsUI.aiState;return a&&(a.s==='done'||a.s==='failed')?a:null;},180000,function(a){
+   if(!a)return pfFail(tab,'AI 글쓰기가 3분 안에 끝나지 않았습니다.');
+   if(a.s==='failed')return pfFail(tab,'AI 글쓰기 실패: '+(a.err||'원인 미상')+'. 아래에는 규칙으로 조립한 초안이 남아 있습니다.');
+   pfDone(tab,true,'글을 만들었습니다: "'+pgCut(wsUI.ai&&wsUI.ai.title||'',48)+'". 사실과 숫자는 원글과 대조해 확인하세요.');
+  });
+  return;
+ }
+ if(tab==='sales'){PF.sales=pfSalesBuild();pfDone(tab,PF.sales.ok,PF.sales.summary);return;}
+ PF.busy=null;
+}
+/* 5단계: 4번 글 + 등록된 강의 → 판매 연결 문구. 등록된 값만 쓰고 추정하지 않는다. */
+function pfSalesBuild(){
+ var d=(typeof wsUI!=='undefined'&&wsUI.ai)?{title:wsUI.ai.title,body:wsUI.ai.body}:null;
+ if(!d&&typeof wsUI!=='undefined'&&wsUI.run&&wsUI.run.drafts&&wsUI.run.drafts[0]){var x=wsUI.run.drafts[0];d={title:x.title||(x.angle&&x.angle.label)||'',body:x.body||''};}
+ if(!d)return {ok:false,summary:'4번에서 만든 글이 없습니다(새로고침하면 4번 결과가 사라집니다). 4단계를 먼저 실행하세요.',text:''};
+ var fixed=(typeof slCourses==='function'?slCourses():[]).filter(function(c){return c.status==='확정';}),c=fixed[0]||null,lines=[];
+ if(c){
+  lines.push('더 깊게 배우고 싶은 분께: '+c.name+(c.provider?' ('+c.provider+')':''));
+  if(c.price!=null)lines.push('가격: '+Number(c.price).toLocaleString('ko-KR')+'원');
+  if(c.url)lines.push(c.url);
+  if(c.commission)lines.push('제휴 판매 링크입니다. 이 링크로 구매하면 제가 수수료를 받습니다.');
+  return {ok:true,title:d.title,summary:'확정 강의 "'+c.name+'"로 댓글용 안내 문구를 만들었습니다. 본문에는 넣지 말고 댓글이나 프로필 링크에 두세요. 게시는 중단 상태라 앱이 올리지 않습니다.',text:lines.join('\n'),
+   todo:['글을 올린 뒤 링크 클릭, 유효 문의, 판매 건수를 주 단위로 3번 화면에 입력하기','제휴 표시 기준은 직접 확인하기']};
+ }
+ lines.push('이 주제를 실습 위주로 더 깊게 다뤄 볼까 합니다. 관심 있으면 답글로 "관심"이라고 남겨 주세요.');
+ return {ok:true,title:d.title,summary:'확정된 강의가 없어 판매는 언급하지 않고, 수요를 확인하는 마무리 한 줄을 만들었습니다. 4번 글 끝에 붙여 쓰세요. 게시는 중단 상태라 앱이 올리지 않습니다.',text:lines.join('\n'),
+  todo:['글을 올리고 24시간·72시간 뒤 "관심" 답글 수를 유효 문의로 3번 화면에 입력하기','문의가 쌓이면 강의(상품, 가격, 수수료)를 정해 아래 "강의 등록"에 저장하기']};
+}
+function pfStrip(cur){
+ var a=pfLoad();
+ return h('div',{class:'gl-row',style:'gap:6px;margin:6px 0','aria-label':'5단계 진행 상태'},PF_ORDER.map(function(t,i){var r=a[t],on=t===cur;
+  var st=r?(r.ok?'#dcfce7;border-color:#15803d':'#fee2e2;border-color:#b91c1c'):'#f8fafc;border-color:#cbd5e1';
+  return h('button',{type:'button',class:'gl-chip',title:r?(dt(r.at)+' · '+r.text):'아직 실행 기록 없음',style:'background:'+st+(on?';font-weight:700;outline:2px solid #2563eb':''),on:{click:function(){if(!on)pfGo(t);}}},(r?(r.ok?'✓ ':'✕ '):'')+PF_NAME[t]+(i<PF_ORDER.length-1?' →':''));}));
+}
+function pfCard(tab){
+ var busy=PF.busy===tab,other=PF.busy&&PF.busy!==tab,m=PF.msg[tab],kids=[];
+ var btn=h('button',{class:'btn',type:'button',style:'font-size:15px;padding:10px 18px',on:{click:function(){pfRun(tab);}}},busy?'실행 중…':PF_BTN[tab]);if(busy||other)btn.disabled=true;
+ kids.push(h('div',{class:'gl-row'},[btn]));
+ if(tab==='writing')kids.push(h('p',{class:'small'},'누르면 고른 글감의 원문을 읽고 프롬프트와 1·2·3번 조사 결과를 글쓰기 AI(OpenRouter)에 보냅니다. 요금은 OpenRouter 계정에 청구됩니다.'));
+ if(other)kids.push(h('p',{class:'small'},PF_NAME[PF.busy]+' 단계가 실행 중입니다. 끝나면 자동으로 다음 화면으로 넘어갑니다.'));
+ if(m)kids.push(h('p',{class:m.ok?'small ok':'err',role:'status'},m.text));
+ if(tab==='sales'&&PF.sales&&PF.sales.text){var ta=h('textarea',{readonly:'readonly',rows:String(Math.max(3,PF.sales.text.split('\n').length+1)),'aria-label':'판매 연결 문구',style:'width:100%'});ta.value=PF.sales.text;var note=h('span',{class:'small'});
+  kids.push(h('div',{class:'st-basis'},[h('b',null,'4번 글 "'+pgCut(PF.sales.title,40)+'"에 붙일 문구'),ta,h('div',{class:'gl-row'},[h('button',{class:'btn alt',type:'button',on:{click:function(){glCopy(PF.sales.text,note);}}},'문구 복사'),note]),h('ul',{class:'pl-sig'},(PF.sales.todo||[]).map(function(t){return h('li',null,t);}))]));}
+ kids.push(pfStrip(tab));
+ return h('div',{id:'pf-run',style:'margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #e2e8f0'},kids);
+}
+/* 핵심 5개 화면의 결론 카드 맨 위에 실행 버튼을 붙인다 */
+(function(){if(typeof pgVerdictCard!=='function')return;var _p=pgVerdictCard;pgVerdictCard=function(tab){var c=_p(tab);if(!c||PF_ORDER.indexOf(tab)<0||pub())return c;try{c.insertBefore(pfCard(tab),c.firstChild);}catch(e){}return c;};})();
 
 /* ===== office-v2.js =====================================================
  * Redesigned office tab + shell helpers. Reference implementation.
@@ -4217,15 +5572,17 @@ var V2_NAVICONS = {
   jevbiz: "M3 8h18v11H3zM9 8V5h6v3M3 13h18",
   jevai: "M7 7h10v10H7zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4",
   mine: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  follow: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a7 7 0 0114 0v1M19 8v6M16 11h6",
+  sales: "M3 5h2l2.4 10.5h10.2L20 8H7M9 20a1 1 0 100-2 1 1 0 000 2zM17 20a1 1 0 100-2 1 1 0 000 2z",
   global: "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.300 6.400-3.800 9c-2.500-2.600-3.800-5.600-3.800-9s1.300-6.400 3.800-9z",
   quality: "M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"
 };
 var V2_GROUPS = [
-  ["3단계 작업", ["global", "mine", "writing", "sns"]],
+  ["핵심 5단계", ["global", "mine", "follow", "writing", "sales"]],
   ["JEV 공모전 준비", ["jevhub", "jevsec", "jevcase", "jevonto", "jevpack", "jevbiz", "jevai"]],
   ["오피스", ["office", "meet", "strategy"]],
   ["업무", ["decide", "analysis"]],
-  ["성과", ["perf", "att", "posts", "lkd"]],
+  ["성과", ["sns", "perf", "att", "posts", "lkd"]],
   ["자료", ["ref", "management", "flow", "kg", "cg", "conn"]],
   ["점검", ["quality", "jevtodo", "arch"]]
 ];

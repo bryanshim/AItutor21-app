@@ -55,9 +55,20 @@ if(!html.includes('["arch","')){html=html.replace('var TABS=[','var TABS=[["arch
 if(!html.includes('["sns","')){html=html.replace('var TABS=[','var TABS=[["sns","분석 결과 한눈에"],').replace('var fn={','var fn={sns:vSnsHub,');html=html.replace(/var NEWTABS=\[([^\]]*)\]/,(m,a)=>a.includes('"sns"')?m:'var NEWTABS=['+a+',"sns"]');}
 if(!html.includes('["jevhub","')){html=html.replace('var TABS=[','var TABS=[["jevhub","Jev AI"],').replace('var fn={','var fn={jevhub:vJevHub,');html=html.replace(/var NEWTABS=\[([^\]]*)\]/,(m,a)=>a.includes('"jevhub"')?m:'var NEWTABS=['+a+',"jevhub"]');}
 if(!html.includes('["lkd","')){html=html.replace('var TABS=[','var TABS=[["lkd","링크드인 성과 분석"],').replace('var fn={','var fn={lkd:vLkd,');html=html.replace(/var NEWTABS=\[([^\]]*)\]/,(m,a)=>a.includes('"lkd"')?m:'var NEWTABS=['+a+',"lkd"]');}
+/* 팔로워 성장: 3단계 흐름 안의 화면(2단계 결과를 팔로워 관점으로 읽는다) */
+if(!html.includes('["follow","')){html=html.replace('var TABS=[','var TABS=[["follow","팔로워 성장"],').replace('var fn={','var fn={follow:vFollower,');html=html.replace(/var NEWTABS=\[([^\]]*)\]/,(m,a)=>a.includes('"follow"')?m:'var NEWTABS=['+a+',"follow"]');}
+/* 5. 유료 강의 판매 */
+if(!html.includes('["sales","')){html=html.replace('var TABS=[','var TABS=[["sales","5. 유료 강의 판매"],').replace('var fn={','var fn={sales:vSales,');html=html.replace(/var NEWTABS=\[([^\]]*)\]/,(m,a)=>a.includes('"sales"')?m:'var NEWTABS=['+a+',"sales"]');}
+/* 핵심 5단계 메뉴 이름(2026-11-16 정리). 여러 번 실행해도 같은 결과. */
+html=html.replace('["global","1. 해외 인기글 분석"]','["global","1. 해외 인기글 조사"]').replace('["mine","2. 내 스레드 글 분석"]','["mine","2. 내 글 반응 분석"]').replace('["writing","3. 스레드 글 자동화"]','["writing","3. 스레드 자동화"]').replace('["follow","팔로워 성장"]','["follow","4. 팔로워 늘리기 분석"]');
+/* 순서 변경(2026-11-16): 3 팔로워 늘리기 분석, 4 스레드 자동화. 1·2·3의 결과가 4로 모인다. */
+html=html.replace('["writing","3. 스레드 자동화"]','["writing","4. 스레드 자동화"]').replace('["follow","4. 팔로워 늘리기 분석"]','["follow","3. 팔로워 늘리기 분석"]');
+html=html.replace('["jevtodo","오늘 지시 목록"]','["jevtodo","지시 목록·자기평가"]');
+/* 핵심 화면은 결론 카드만 남기고 나머지를 첨부로 접는다. */
+if(!html.includes('pgCollapse(_pv,tab)')){html=html.replace('view.appendChild(_pv);','try{if(typeof pgCollapse==="function")pgCollapse(_pv,tab);}catch(e){}view.appendChild(_pv);');}
 if(!html.includes('pgVerdictCard(tab)')){html=html.replace('view.appendChild(fn());',"var _pv=fn();try{if(typeof pgVerdictCard==='function'){var _vc=pgVerdictCard(tab);if(_vc)_pv.insertBefore(_vc,_pv.children[1]||null);}}catch(e){}view.appendChild(_pv);try{pgFixScroll(view);}catch(e){}");}
 if(!html.includes('data-pg-draft')){html=html.replace('h("textarea",{readonly:"readonly","aria-label":"초안 본문",style:"min-height:90px"});ta.value=body;','h("textarea",{readonly:"readonly","aria-label":"초안 본문","data-pg-draft":"1",style:"min-height:90px"});ta.value=body;ta.rows=Math.min(26,Math.max(6,String(body).split("\\n").length+1));').replace('출처·분석 메타데이터는 포함되지 않습니다.")]));','출처·분석 메타데이터는 포함되지 않습니다.")].concat(typeof pgDraftExtra==="function"?pgDraftExtra(d):[])));');}
-const files=['decision-engine.cjs','decision-ui.js','analysis-ui.js','writing-ui.js','quality-ui.js','reference-ui.js','global-ui.js','writing-start.js','steps-ui.js','mine-analysis.js','mine-cause-ui.js','plan-core.js','adapt-write.js','plan-ui.js','result-posts.js','jev-data.js','jev-core.js','jev-ui.js','jev-cases-data.js','jev-cases-core.js','jev-cases-ui.js','jev-pack-data.js','jev-extra-ui.js','translate-ui.js','arch-ui.js','lkd-ui.js','jev-live-ui.js','jev-hub-ui.js','sns-hub-ui.js','verdict-ui.js'];
+const files=['decision-engine.cjs','decision-ui.js','analysis-ui.js','writing-ui.js','quality-ui.js','reference-ui.js','global-ui.js','writing-start.js','steps-ui.js','mine-analysis.js','mine-cause-ui.js','plan-core.js','adapt-write.js','plan-ui.js','result-posts.js','jev-data.js','jev-core.js','jev-ui.js','jev-cases-data.js','jev-cases-core.js','jev-cases-ui.js','jev-pack-data.js','jev-extra-ui.js','translate-ui.js','arch-ui.js','lkd-ui.js','jev-live-ui.js','jev-hub-ui.js','sns-hub-ui.js','follower-core.js','follower-ui.js','sales-ui.js','verdict-ui.js','pipeline-ui.js'];
 let code=(await Promise.all(files.map(f=>fs.readFile(path.join(root,f),'utf8')))).join('\n');
 try{
  const css=await fs.readFile(path.join(root,'design-shell.css'),'utf8'),office=await fs.readFile(path.join(root,'office-v2.js'),'utf8');

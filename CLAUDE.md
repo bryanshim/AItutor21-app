@@ -30,9 +30,9 @@ powershell -File start-external.ps1      # 비밀번호를 물어보고 OFFICE_P
 
 ## 소스 구조
 
-- 서버: `server.mjs`(진입점), `jobs.mjs`(조사·원문 읽기 작업), `jev-client.mjs`(Jev 호출, TypeSafe 또는 OpenRouter), `translate.mjs`, `apply-research.mjs`·`apply-mine.mjs`(글·수치 반영 도구), `workbench-api.mjs`, `meetings.mjs`, `build-share.mjs`, `sync-interactions.mjs`, `validate-state.mjs`
-- 화면 모듈(브라우저 JS): `global-ui.js`, `mine-analysis.js`, `mine-cause-ui.js`, `steps-ui.js`, `writing-start.js`, `adapt-write.js`, `plan-core.js`, `plan-ui.js`, `result-posts.js`, `translate-ui.js`, `lkd-ui.js`, `jev-*.js`, `arch-ui.js`, `sns-hub-ui.js`, `verdict-ui.js`, `office-v2.js`, `decision-ui.js`, `analysis-ui.js`, `writing-ui.js`, `quality-ui.js`, `reference-ui.js`, `decision-engine.cjs`
-- 데이터: `state.json`(운영 상태), `global-seeds.json`(글감), `roles.json`, `references.json`, `posting-paused.json`
+- 서버: `server.mjs`(진입점), `jobs.mjs`(조사·원문 읽기 작업), `jev-client.mjs`(Jev 호출, TypeSafe 또는 OpenRouter), `writer.mjs`(글쓰기 AI 호출, OpenRouter 채팅 API, 기본 모델 `anthropic/claude-sonnet-5.5`, `OFFICE_WRITER_MODEL`로 변경), `translate.mjs`, `apply-research.mjs`·`apply-mine.mjs`(글·수치 반영 도구), `workbench-api.mjs`, `follower-api.mjs`(팔로워 성장 저장·마이그레이션), `meetings.mjs`, `build-share.mjs`, `sync-interactions.mjs`, `validate-state.mjs`
+- 화면 모듈(브라우저 JS): `global-ui.js`, `mine-analysis.js`, `mine-cause-ui.js`, `steps-ui.js`, `writing-start.js`, `adapt-write.js`, `plan-core.js`, `plan-ui.js`, `result-posts.js`, `translate-ui.js`, `lkd-ui.js`, `jev-*.js`, `arch-ui.js`, `sns-hub-ui.js`, `follower-core.js`·`follower-ui.js`(4. 팔로워 늘리기 분석), `sales-ui.js`(5. 유료 강의 판매), `verdict-ui.js`, `pipeline-ui.js`(핵심 5단계 화면 맨 위 실행 버튼: 실행 → 결과를 다음 단계로 넘기고 다음 화면으로 이동, 실패하면 멈춤, 기록은 브라우저 localStorage `pipe.v1`), `office-v2.js`, `decision-ui.js`, `analysis-ui.js`, `writing-ui.js`, `quality-ui.js`, `reference-ui.js`, `decision-engine.cjs`
+- 데이터: `state.json`(운영 상태), `global-seeds.json`(글감), `roles.json`, `references.json`, `posting-paused.json`, `follower-growth.json`(팔로워 성장 관측값·분석 게시판, 비공개)
 - 조립 결과: `index.html`. **직접 고치지 않는다.**
 
 ## 가장 중요한 규칙: 화면 파일을 고친 뒤 반드시 조립한다
@@ -44,12 +44,17 @@ powershell -File start-external.ps1      # 비밀번호를 물어보고 OFFICE_P
 
 ## 시험
 
-`test-*.mjs`를 각각 `node test-xxx.mjs`로 실행한다. 출력의 `"passed": N`을 본다. 주요: `test.mjs` 12, `test-writing-routes.mjs` 8, `test-jobs.mjs` 21, `test-board.mjs` 10, `test-plan.mjs` 9, `test-adapt-write.mjs` 9, `test-mine.mjs` 12, `test-mine-cause.mjs` 8, `test-jev.mjs` 13, `test-jev-cases.mjs` 11, `test-jev-live.mjs` 10, `test-jev-or.mjs` 5, `test-jev-decide.mjs` 10, `test-auth.mjs` 9. `node validate-state.mjs`는 `"ok": true`여야 한다.
+`test-*.mjs`를 각각 `node test-xxx.mjs`로 실행한다. 출력의 `"passed": N`을 본다. 주요: `test.mjs` 12, `test-writing-routes.mjs` 8, `test-jobs.mjs` 21, `test-board.mjs` 10, `test-plan.mjs` 10, `test-adapt-write.mjs` 10, `test-mine.mjs` 12, `test-mine-cause.mjs` 8, `test-jev.mjs` 13, `test-jev-cases.mjs` 11, `test-jev-live.mjs` 10, `test-jev-or.mjs` 5, `test-jev-decide.mjs` 10, `test-auth.mjs` 9, `test-follower.mjs` 18, `test-writer.mjs` 5. `node validate-state.mjs`는 `"ok": true`여야 한다.
 서버를 띄우는 시험은 `test-isolation.mjs`로 임시 폴더와 임의 포트에서 돌므로 운영 데이터를 건드리지 않는다.
 
 ## 데이터를 바꾸는 규칙
 
 - `state.json`의 `posts`, `snapshots`, `mineUpdates`, `globalTopic`은 `apply-mine.mjs`, `apply-research.mjs`로만 바꾼다. 기존 글과 이력은 지우지 않는다. 바꾸기 전에 백업한다.
+- 팔로워 성장 관측값과 분석 게시판 글은 `follower-growth.json`에 추가만 한다(화면의 저장 버튼 또는 `node follower-api.mjs migrate | add-observations <파일> | add-report <파일>`). 분석 보고서 자동 추가는 기본 OFF이며 사용자가 저장을 선택한 글만 넣는다. 미확인은 null, 확인된 0만 0으로 저장하고, 조회는 회, 조회한 사람과 팔로우는 명으로 쓴다. "팔로우 나누기 프로필 방문"을 전환율로 쓰지 않고, 업계 평균이나 성공 점수를 만들지 않는다.
+- 핵심 메뉴는 5단계다: 1 해외 인기글 조사, 2 내 글 반응 분석, 3 팔로워 늘리기 분석, 4 스레드 자동화, 5 유료 강의 판매. 1·2·3의 결과는 모두 4로 모인다. 이 다섯 화면은 맨 위에 "질문, 결론, 그래서, 지금 할 일"(`verdict-ui.js`의 `pgCore`)만 짧게 보여 주고 나머지는 "첨부"로 접는다(`pgCollapse`, 계속 보여야 하는 카드는 `data-keep`).
+- 4번의 "선택한 글로 글 작성"은 고른 글의 원문을 읽는다(`jobs.mjs`의 `readArticle`: 공개 https 주소만, 내부망 주소 차단, 앞부분 5문단). 버튼을 누르면 규칙으로 조립한 초안을 먼저 보여 주고, 이어서 프롬프트와 참고할 글을 글쓰기 AI(`POST /api/write`)에 보내 받은 글로 바꾼다. 사용자가 버튼을 누를 때만 호출하고 실패해도 자동으로 다시 보내지 않는다. 사용자 지시(2026-11-19)로 1·2·3번 조사 결과(해외 인기글 공통점, 내 글 제목과 조회 1만 회당 팔로우, 팔로워 결론과 운영 방침, 최근 분석 글 요약)를 함께 보낸다(`wsResearch`). 계정 이름은 보내지 않는다. 댓글의 GitHub 주소와 실습 코드는 AI가 아니라 앱이 확인된 값으로 넣는다.
+- 지침 번호는 메뉴 번호와 다르다: `--step 1` 조사, `--step 2` 내 글, `--step 3` 글쓰기(메뉴 4번). 조사, 내 글 분석, 글쓰기 작업을 시작하기 전에 `node follower-api.mjs guidance --step N`으로 팔로워 성장 지침(사용자가 저장한 운영 방침과 현재 관측값에서 매번 새로 만든 글)을 읽고 따른다. 앱은 모델을 학습시키지 않고 이 지침을 매번 다시 읽어 붙인다.
+- 운영 방침, 팔로워 목표, 판매할 강의도 `follower-growth.json`에 추가만 한다(`add-directive "<문장>"` 또는 화면의 저장 버튼). 강의의 가격, 수수료, 매출은 등록된 값만 쓰고 추정하지 않는다. 확정된 강의가 없으면 글에서 판매를 언급하지 않는다.
 - 수치는 관측 시점과 범위를 함께 쓰고, 조회·도달·프로필 방문·팔로우·매출을 섞지 않는다. 상관을 인과로 단정하지 않는다. 출처 수준(공식, 검색 발췌, 제3자, 회사 주장, 가정)을 표기한다.
 
 ## 사용자 규칙(항상 지킨다)
@@ -64,6 +69,7 @@ powershell -File start-external.ps1      # 비밀번호를 물어보고 OFFICE_P
 ## 비밀과 개인정보
 
 - Jev 키는 앱 화면의 "Jev AI" 메뉴에서 저장하거나 환경변수 `OPENROUTER_API_KEY`/`TYPESAFE_API_KEY`에 둔다. 앱에 저장한 키(`jev-api-key.txt`)가 환경변수보다 우선한다. 이 파일을 GitHub나 zip에 넣지 않는다.
+- `follower-growth.json`에는 내 계정 관측값과 비공개 분석 글이 있다. GitHub나 zip, 공유본에 넣지 않는다.
 - `state.json`에는 내 계정의 성과 수치와 회의 요약이 있다. 외부에 공유할 때는 `build-share.mjs`가 만든 개인정보 제외본만 쓴다.
 - 로그인이 필요한 지표(Threads 인사이트, X 조회수)는 앱이 읽지 않는다.
 

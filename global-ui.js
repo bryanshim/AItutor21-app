@@ -37,7 +37,7 @@ function glWrite(angle,topic,seed){
  return {title:title,body:title+'\n\n'+lines.join('\n')};
 }
 function glComment(seed){
- if(seed.auto||seed.tmp)return ['참고 (원글)','해외 원글: '+seed.url,'확인 상태: '+((seed.verification||{}).status||'미확인'),'본문은 아직 읽지 않았고, GitHub 출처와 실습 코드는 글 세트를 만든 뒤에 붙습니다.'].join('\n');
+ if(seed.auto||seed.tmp)return ['참고 (원글)','해외 원글: '+seed.url,'확인 상태: '+((seed.verification||{}).status||'미확인'),((glRead[seed.id]&&glRead[seed.id].article)?'원문 기사: '+glRead[seed.id].article.url+'\n원문 기사 앞부분만 읽었고(기계 번역), ':'본문은 아직 읽지 않았고, ')+'GitHub 출처와 실습 코드는 글 세트를 만든 뒤에 붙습니다.'].join('\n');
  var g=seed.github||((glSeeds().filter(function(s){return s.github;})[0]||{}).github),l=['참고 (GitHub)'];
  if(g){l.push(g.url);l.push(g.relation+'.');}
  l.push('');l.push('해외 원글: '+seed.url);l.push('확인 상태: '+((seed.verification||{}).status||'미확인'));
@@ -199,7 +199,7 @@ function glResPaint(){
 }
 function glResSend(){
  if(glRes.busy)return;glRes.busy=true;glRes.msg='저장하는 중…';glResPaint();
- var ids=glSeeds().map(function(s){return s.id;}),text='[글감 조사 요청]\n요청 시각: '+new Date().toISOString()+'\n조사 범위: X, Threads, Telegram의 AI 교육 관련 해외 인기글\n현재 글감 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-research.md (기존 글은 지우지 않고 추가·갱신만)';
+ var ids=glSeeds().map(function(s){return s.id;}),text='[글감 조사 요청]\n요청 시각: '+new Date().toISOString()+'\n조사 범위: X, Threads, Telegram의 AI 교육 관련 해외 인기글\n현재 글감 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-research.md (기존 글은 지우지 않고 추가·갱신만)'+((typeof fgStepText==='function'&&fgStepText(1))?'\n\n'+fgStepText(1):'');
  fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(j){glRes.busy=false;glRes.msg='조사 요청을 저장했습니다 (ID '+j.id+'). 처리되면 아래 게시판과 갱신 기록에 자동으로 반영됩니다.';glResLoad();}).catch(function(e){glRes.busy=false;glRes.msg='저장하지 못했습니다: '+e.message;glResPaint();});
 }
 function glResearchCard(){
@@ -227,13 +227,13 @@ function glAutoCard(){
 }
 function glCandSend(c,btn){
  if(btn){btn.disabled=true;btn.textContent='저장하는 중…';}
- var text='[글감 작성 요청]\n후보 ID: '+c.id+'\n제목: '+c.title+'\n주소: '+c.url+'\n점수: '+((c.metrics||{}).points)+' / 댓글: '+((c.metrics||{}).comments)+'\n처리 지침: routine-research.md의 "후보를 글감으로" 절차 (확인된 사실만, 기존 글은 지우지 않음)';
+ var text='[글감 작성 요청]\n후보 ID: '+c.id+'\n제목: '+c.title+'\n주소: '+c.url+'\n점수: '+((c.metrics||{}).points)+' / 댓글: '+((c.metrics||{}).comments)+'\n처리 지침: routine-research.md의 "후보를 글감으로" 절차 (확인된 사실만, 기존 글은 지우지 않음)'+((typeof fgStepText==='function'&&fgStepText(1))?'\n\n'+fgStepText(1):'');
  fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(){if(btn)btn.textContent='요청 저장됨 (매시 정각 처리)';}).catch(function(e){if(btn){btn.disabled=false;btn.textContent='저장 실패: '+e.message;}});
 }
 setInterval(function(){if(!pub()&&typeof tab!=='undefined'&&tab==='global'&&document.getElementById('gl-res-status')&&document.visibilityState==='visible')glResLoad();},8000);
 function vGlobal(){
  var root=h('div',{'data-v':'global'}),seeds=glSortSeeds(glSeeds());
- root.appendChild(h('h1',null,'1단계 · 해외 인기글 분석'));
+ root.appendChild(h('h1',null,'1. 해외 인기글 조사'));
  root.appendChild(h('p',{class:'sub'},'조사한 해외 글 '+seeds.length+'건이 게시판처럼 쌓이고(글 세트가 있는 것 '+seeds.filter(glReady).length+'건), 글 세트가 있는 글은 바로 스레드에 붙여넣을 수 있는 세트로 준비돼 있습니다. 글, GitHub 댓글, 실습 코드 댓글, 그림 요청문을 버튼 하나로 복사할 수 있고, 3단계 글 자동화는 여기서 고른 글을 근거로 씁니다.'));
  root.appendChild(glStepper('global'));
  if(!seeds.length){root.appendChild(h('div',{class:'card'},'조사한 해외 글이 아직 없습니다.'));return root;}

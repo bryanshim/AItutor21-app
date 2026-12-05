@@ -1,5 +1,7 @@
 jev-api-key.txt
 state.json
+follower-growth.json
+follower-growth.backup-*.json
 dist/
 state.backup*.json
 *.backup-*
@@ -15,3 +17,5 @@ uploads/
 public-share/
 node_modules/
 
+*test-results.json
+state.json.*.check.json

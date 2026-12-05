@@ -42,15 +42,17 @@ var V2_NAVICONS = {
   jevbiz: "M3 8h18v11H3zM9 8V5h6v3M3 13h18",
   jevai: "M7 7h10v10H7zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4",
   mine: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  follow: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a7 7 0 0114 0v1M19 8v6M16 11h6",
+  sales: "M3 5h2l2.4 10.5h10.2L20 8H7M9 20a1 1 0 100-2 1 1 0 000 2zM17 20a1 1 0 100-2 1 1 0 000 2z",
   global: "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.300 6.400-3.800 9c-2.500-2.600-3.800-5.600-3.800-9s1.300-6.400 3.800-9z",
   quality: "M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"
 };
 var V2_GROUPS = [
-  ["3단계 작업", ["global", "mine", "writing", "sns"]],
+  ["핵심 5단계", ["global", "mine", "follow", "writing", "sales"]],
   ["JEV 공모전 준비", ["jevhub", "jevsec", "jevcase", "jevonto", "jevpack", "jevbiz", "jevai"]],
   ["오피스", ["office", "meet", "strategy"]],
   ["업무", ["decide", "analysis"]],
-  ["성과", ["perf", "att", "posts", "lkd"]],
+  ["성과", ["sns", "perf", "att", "posts", "lkd"]],
   ["자료", ["ref", "management", "flow", "kg", "cg", "conn"]],
   ["점검", ["quality", "jevtodo", "arch"]]
 ];

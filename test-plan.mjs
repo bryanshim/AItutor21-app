@@ -2,6 +2,10 @@ import fs from 'node:fs/promises';import path from 'node:path';import vm from 'n
 const here=path.dirname(fileURLToPath(import.meta.url));const checks=[];const ok=n=>checks.push(n);
 const core=await fs.readFile(path.join(here,'plan-core.js'),'utf8');const ctx=vm.createContext({});vm.runInContext(core+'\n;this.api={plPlan,plSignals,plDup,plDue,plHoursText};',ctx);const A=ctx.api;
 const H=3600000,now=Date.parse('2026-11-14T15:00:00Z');
+{const fs2=[{id:'x',hookTitle:'실습 있는 글감',github:{url:'https://github.com/a/b'},practiceShort:'해보기'},{id:'y',hookTitle:'실습 없는 글감'},{id:'z',hookTitle:'자동 수집',auto:true,github:{url:'https://github.com/a/c'},practiceShort:'해보기'}];
+ const off=A.plPlan({seeds:fs2,posts:[],updates:[],now}),on=A.plPlan({seeds:fs2,posts:[],updates:[],now,follower:true});const sc=(p,id)=>p.rows.find(r=>r.seed.id===id);
+ assert.equal(sc(on,'x').score-sc(off,'x').score,5);assert.equal(sc(on,'y').score,sc(off,'y').score);assert.equal(sc(on,'z').score,sc(off,'z').score);assert.ok(sc(on,'x').reasons.some(t=>/팔로워 성장 지침/.test(t)));assert.ok(!sc(off,'x').reasons.some(t=>/팔로워 성장 지침/.test(t)));
+ ok('follower guidance gives a small bonus only to ready seeds that have both a practice and a GitHub source, and only when the flag is on');}
 const seeds=[
  {id:'a',hookTitle:'정답을 안 알려주는 AI 과외선생',verification:{status:'확인됨(핵심)'},metrics:{views:916873},tags:['과외','ai'],addedRun:'u1'},
  {id:'b',hookTitle:'구글 검색이 꺼진다, AI를 막은 학교는',verification:{status:'검색 발췌 확인(뉴욕타임스 본문 미열람)'},metrics:{views:null},hn:{points:677},tags:['구글','학교','ai'],addedRun:'u2'},

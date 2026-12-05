@@ -34,6 +34,8 @@ function plPlan(o){
   if(hits>0){score+=Math.min(hits,3)*5;reasons.push('주제와 맞는 태그 '+hits+'개');}
   if(dup){score-=40;reasons.push('내 기존 글과 제목이 겹침: '+dup.title);}else if(posts.length){reasons.push('내 기존 글 '+posts.length+'건과 제목 겹침 없음');}
   if(an&&typeof maSeedBonus==='function'){var mb=maSeedBonus(s,an);if(mb.bonus>0){score+=mb.bonus;reasons.push('내 인기 글과 겹치는 주제어: '+mb.hits.join(', ')+' (+'+mb.bonus+')');}}
+  /* 팔로워 성장 지침(1단계): 실습과 GitHub 소스가 함께 있는 글감을 조금 우선한다. 해외 글의 팔로우 데이터가 아니라 "설명과 실습으로 이어질 수 있는가"만 본다. */
+  if(o.follower&&ready&&s.github&&s.github.url&&(s.practiceShort||s.howTo)){score+=5;reasons.push('팔로워 성장 지침: 실습과 GitHub 소스가 함께 있는 글감 (+5)');}
   var interest=(s.metrics&&s.metrics.views)||(s.hn&&s.hn.points)||0;if(interest>0)score+=Math.min(10,Math.log10(interest+1)*2);
   return {seed:s,ready:ready,isNew:isNew,dup:dup,ver:ver,score:Math.round(score*10)/10,reasons:reasons};
  });

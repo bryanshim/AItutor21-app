@@ -27,6 +27,34 @@ Windows는 `start-server.cmd`를 실행해도 됩니다. 패키지 설치는 필
 
 주의: 이 저장소에는 `state.json`(운영 상태, 내 계정 성과 수치 포함)이 들어 있지 않습니다. 기존 데이터로 실행하려면 `state.json`을 앱 폴더에 따로 복사해야 합니다. 시험은 `fixtures/state-fixture.json`을 쓰므로 `state.json` 없이도 돕니다.
 
+## 팔로워 성장(2026-11-16 추가)
+
+조회 중심이 아니라 팔로워 성장과 독자 재참여를 기준으로 보는 화면입니다. 메뉴 "3단계 작업"의 "팔로워 성장"에 있고, "2. 내 스레드 글 분석" 화면 위쪽의 초록색 카드에서도 열 수 있습니다.
+
+- **지표 혼동 방지:** 계정 지표와 게시물 지표를 나누고, 관측값마다 범위(`account_daily`, `account_period`, `post_lifetime`), 관측 시각, 기간, 출처, 상태(확인됨, 수동 입력, 미확인)를 저장합니다. 조회는 회, 조회한 사람과 팔로우는 명으로 표시하고 미확인은 0으로 바꾸지 않습니다.
+- **병목 분석:** 글마다 조회 1만 회당 프로필 방문과 팔로우를 계산하고, 관측 사실, 해석 가설, 부족한 근거, 다음 실험을 나눠 보여 줍니다. 비교 기준은 내 다른 글의 중앙값이며 업계 평균은 쓰지 않습니다.
+- **후속 글 3개 추천:** 기준 글에서 유입형, 전문성형, 연재형 후보를 하나씩 만들고 3단계로 넘깁니다. 기대 효과는 가설로 표시합니다.
+- **결론과 시사점:** 팔로워 성장, 분석 결과 한눈에, 3단계 화면 위쪽에 같은 결론과 시사점(관측에서 읽은 것과 그래서 할 일)을 항상 보여 줍니다.
+- **팔로워 목표:** 목표, 기준선, 현재, 남은 수를 보여 줍니다. 기준선과 같은 출처의 관측만 쓰고 달성 예상일은 만들지 않습니다.
+- **프롬프트:** 현재 결론, 시사점, 목표, 고른 후보로 글쓰기 프롬프트와 코딩 프롬프트를 만들어 복사할 수 있게 합니다. 3단계의 AI 다듬기 요청에도 같은 기준이 들어갑니다.
+- **핵심 5단계 메뉴:** 1 해외 인기글 조사, 2 내 글 반응 분석, 3 스레드 자동화, 4 팔로워 늘리기 분석, 5 유료 강의 판매.
+- **운영 방침과 단계별 지침:** 저장한 운영 방침과 현재 결론으로 1·2·3단계 지침을 매번 새로 만들어, 각 단계 화면에 보여 주고 작업 세션 요청에 자동으로 붙입니다(`node follower-api.mjs guidance --step N`). 모델을 학습시키는 것이 아니라 저장한 방침을 다시 읽어 붙이는 방식입니다.
+- **5. 유료 강의 판매:** 노출에서 판매까지의 단계별 관측값, 판매할 강의 등록, 판매 전 점검표. 가격·수수료·매출은 등록된 값만 쓰고 단계 사이 전환율은 계산하지 않습니다.
+- **분석 게시판:** 붙여 넣은 분석 보고서를 쌓아 둡니다. 자동 추가는 기본 꺼짐이고 저장 버튼을 누른 글만 저장합니다.
+- **저장 위치:** `follower-growth.json`(이 PC에만 저장, 저장소 제외). `state.json`은 바꾸지 않습니다. 기존 기록은 `node follower-api.mjs migrate`로 옮깁니다.
+- **하지 않는 것:** 게시, 댓글, 팔로우, 프로필 수정 기능은 없습니다.
+
+```mermaid
+flowchart LR
+  S1["1. 해외 인기글 분석"] --> S2["2. 내 스레드 글 분석"]
+  S2 --> FG["팔로워 성장<br/>지표 혼동 방지, 병목 분석"]
+  FG -->|"후속 글 3개 후보<br/>유입형, 전문성형, 연재형"| S3["3. 스레드 글 자동화"]
+  S3 -->|"검수: 제작 메모 유출, 팔로우 요청 반복, 다음에 얻을 것"| CP["복사(게시는 중단 상태)"]
+  CP -.->|"24시간, 72시간 값 직접 입력"| FG
+  ST[("state.json<br/>읽기만")] --> FG
+  FG <--> FJ[("follower-growth.json<br/>관측값, 분석 게시판")]
+```
+
 ## 화면 스크린샷
 
 2026-11-16에 로컬 서버를 켜고 1440x900 크기로 찍은 실제 화면입니다. 개인 성과 수치가 중심인 화면(내 스레드 글 분석, 기존 성과 분석 등)은 넣지 않았습니다.
@@ -646,7 +674,7 @@ powershell -File start-external.ps1      # 비밀번호를 물어보고 OFFICE_P
 
 ### 시험
 
-`test-*.mjs`를 각각 `node test-xxx.mjs`로 실행한다. 출력의 `"passed": N`을 본다. 주요: `test.mjs` 12, `test-writing-routes.mjs` 8, `test-jobs.mjs` 21, `test-board.mjs` 10, `test-plan.mjs` 9, `test-adapt-write.mjs` 9, `test-mine.mjs` 12, `test-mine-cause.mjs` 8, `test-jev.mjs` 13, `test-jev-cases.mjs` 11, `test-jev-live.mjs` 10, `test-jev-or.mjs` 5, `test-jev-decide.mjs` 10, `test-auth.mjs` 9. `node validate-state.mjs`는 `"ok": true`여야 한다.
+`test-*.mjs`를 각각 `node test-xxx.mjs`로 실행한다. 출력의 `"passed": N`을 본다. 주요: `test.mjs` 12, `test-writing-routes.mjs` 8, `test-jobs.mjs` 21, `test-board.mjs` 10, `test-plan.mjs` 9, `test-adapt-write.mjs` 10, `test-mine.mjs` 12, `test-mine-cause.mjs` 8, `test-jev.mjs` 13, `test-jev-cases.mjs` 11, `test-jev-live.mjs` 10, `test-jev-or.mjs` 5, `test-jev-decide.mjs` 10, `test-auth.mjs` 9, `test-follower.mjs` 18. `node validate-state.mjs`는 `"ok": true`여야 한다.
 서버를 띄우는 시험은 `test-isolation.mjs`로 임시 폴더와 임의 포트에서 돌므로 운영 데이터를 건드리지 않는다.
 
 ### 데이터를 바꾸는 규칙

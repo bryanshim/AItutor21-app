@@ -38,10 +38,13 @@ function glWriteAdaptive(angle,topic,seed,ctx){
  if(toolF&&seed.github&&seed.github.name&&angle!=='joke'){parts.push({opt:2,lines:['도구: GitHub '+seed.github.name,''],ch:{src:'2단계',what:'GitHub 저장소 이름을 본문에 넣음: '+seed.github.name,why:'내 상위 글의 '+pct(toolF)+'가 GitHub·도구를 언급했습니다'}});}
  var qF=gf('question'),tail=angle==='adapt'?['',seed.closer]:angle==='challenge'?['','해보고 결과를 댓글로 알려주세요.']:['','(참고한 해외 글: '+(seed.platform||'')+' '+(seed.author||'')+')'];
  if(qF&&angle!=='joke'){parts.push({opt:1,lines:[],tailQ:true,ch:{src:'1단계',what:'끝에 질문 한 줄을 추가: "여러분 쪽은 어때요?"',why:'해외 반응 상위 '+ga.k+'건 중 '+qF.topCount+'건('+gp(qF)+')의 제목이 질문형이었습니다(표본이 작아 약한 신호)'}});}
+ /* 팔로워 성장: 독자가 이 계정을 다시 볼 이유(다음에 얻을 것)를 끝에 한 줄 넣는다. 모든 글 방향에 적용하고, 500자를 넘으면 다른 선택 항목보다 나중에 뺀다. */
+ var fg=ctx&&ctx.fg&&ctx.fg.line?ctx.fg:null;
+ if(fg)parts.push({opt:1,lines:[],tailF:String(fg.line),ch:{src:'팔로워 성장',what:'끝에 다음에 얻을 것 한 줄을 추가: "'+awCut(fg.line,44)+'"',why:String(fg.why||'')}});
  function hasQ(ps){return ps.some(function(p){return p.tailQ;});}
  function assemble(ps){var order=[],hookP=ps.filter(function(p){return p.lines.length&&p.req&&(p.first||(p.ch&&/후크/.test(p.ch.what)));}),hookKo=ps.filter(function(p){return p.opt===3&&p.lines[0]===seed.hookKo;}),leadP=ps.filter(function(p){return p.pos;}),rest=ps.filter(function(p){return hookP.indexOf(p)<0&&hookKo.indexOf(p)<0&&leadP.indexOf(p)<0&&p.lines.length;});
   var seq=[];if(angle==='challenge'){seq=[].concat(rest.filter(function(p){return p.ch&&/후크/.test(p.ch.what);}),leadP,rest.filter(function(p){return !(p.ch&&/후크/.test(p.ch.what));}));}else if(angle==='adapt'){seq=[].concat(hookP,hookKo,leadP,rest);}else{seq=[].concat(leadP,rest);}
-  var lines=[];seq.forEach(function(p){lines=lines.concat(p.lines);});var tl=tail.slice();if(hasQ(ps))tl=tl.concat(['','여러분 쪽은 어때요?']);return title+'\n\n'+lines.concat(ex,tl).join('\n');}
+  var lines=[];seq.forEach(function(p){lines=lines.concat(p.lines);});var tl=tail.slice();if(hasQ(ps))tl=tl.concat(['','여러분 쪽은 어때요?']);var fp=ps.filter(function(p){return p.tailF;})[0];if(fp)tl=tl.concat(['',fp.tailF]);return title+'\n\n'+lines.concat(ex,tl).join('\n');}
  var live=parts.slice();while(awLen(assemble(live))>500){var worst=-1,wo=0;live.forEach(function(p,i){if(p.opt&&p.opt>wo){wo=p.opt;worst=i;}});if(worst<0)break;live.splice(worst,1);}
  var changes=live.filter(function(p){return p.ch;}).map(function(p){return p.ch;});
  var dropped=parts.filter(function(p){return p.ch&&live.indexOf(p)<0;}).map(function(p){return p.ch.what;});

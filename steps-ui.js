@@ -1,9 +1,10 @@
 /* 3단계 작업: 1 해외 인기글 분석 -> 2 내 스레드 글 분석 -> 3 스레드 글 자동화.
  * 이 파일은 단계 표시줄, 2단계 화면, 3단계 근거 상자를 만든다. 화면은 읽기·요청만 하고 게시하지 않는다. */
 var STEPS=[
- {tab:'global',n:1,title:'해외 인기글 분석',desc:'조사한 해외 글을 게시판처럼 쌓고, 갱신하고, 근거로 고릅니다'},
- {tab:'mine',n:2,title:'내 스레드 글 분석',desc:'내가 올린 글의 관측 수치와 재측정 대기를 확인합니다'},
- {tab:'writing',n:3,title:'스레드 글 자동화',desc:'1·2단계 결과를 근거로 글, 댓글, 그림, 승인까지 만듭니다'}];
+ {tab:'global',n:1,title:'해외 인기글 조사',desc:'조사한 해외 글을 쌓고 글감으로 고릅니다'},
+ {tab:'mine',n:2,title:'내 글 반응 분석',desc:'내 글의 조회, 방문, 팔로우를 확인합니다'},
+ {tab:'follow',n:3,title:'팔로워 늘리기 분석',desc:'목표까지 남은 수와 병목, 후속 글 방향을 정합니다'},
+ {tab:'writing',n:4,title:'스레드 자동화',desc:'1·2·3의 결과로 글, 댓글, 그림 요청을 만듭니다'}];
 (function(){if(document.getElementById('st-style'))return;var st=document.createElement('style');st.id='st-style';st.textContent='.app .st-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 16px;padding:0;list-style:none}.app .st-bar li{display:block}.app .st-btn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:10px;align-items:flex-start;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;background:#fff}.app .st-btn:hover{border-color:#64748b}.app .st-btn:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}.app .st-btn.cur{border-color:#2563eb;box-shadow:0 0 0 2px #bfdbfe;background:#f8fbff}.app .st-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#94a3b8;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}.app .st-btn.cur .st-n{background:#2563eb}.app .st-btn.done .st-n{background:#16a34a}.app .st-btn b{display:block;font-size:14.5px}.app .st-btn .small{display:block;margin-top:2px}.app .st-next{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.app .st-basis{border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:12px 14px;margin:10px 0}.app .st-basis p{margin:4px 0}';document.head.appendChild(st);})();
 function stGo(t){tab=t;forceView=true;viewSig=null;render();window.scrollTo(0,0);}
 function stPosts(){return (typeof S!=='undefined'&&S&&S.posts)||[];}
@@ -16,16 +17,16 @@ function stStatus(){
   {done:!!(run&&run.queue&&run.queue.state!=='default'),text:run?(run.queue&&run.queue.state==='default'?'기본 예시 초안 '+run.drafts.length+'개 · 프롬프트를 보내면 시작':'초안 '+run.drafts.length+'개 작성'+(sel?' · 근거: 직접 고른 글':' · 근거: 자동 선택')):'아직 시작 전 · 1단계 글감과 2단계 기록을 씁니다'}];
 }
 function glStepper(cur){
- var sts=stStatus();
- return h('nav',{'aria-label':'3단계 작업 순서'},h('ol',{class:'st-bar'},STEPS.map(function(s,i){
+ var st3=stStatus(),sts=[st3[0],st3[1],{done:false,text:'목표와 후속 글 방향'},st3[2]];
+ return h('nav',{'aria-label':'작업 순서'},h('ol',{class:'st-bar'},STEPS.map(function(s,i){
   var props={type:'button',class:'st-btn'+(s.tab===cur?' cur':'')+(sts[i].done?' done':''),on:{click:function(){if(s.tab!==cur)stGo(s.tab);}}};if(s.tab===cur)props['aria-current']='step';
-  return h('li',null,h('button',props,[h('span',{class:'st-n','aria-hidden':'true'},sts[i].done?'✓':String(s.n)),h('span',null,[h('b',null,s.n+'단계 · '+s.title),h('span',{class:'small'},s.desc),h('span',{class:'small'},sts[i].text)])]));
+  return h('li',null,h('button',props,[h('span',{class:'st-n','aria-hidden':'true'},sts[i].done?'✓':String(s.n)),h('span',null,[h('b',null,s.n+'. '+s.title),h('span',{class:'small'},s.desc),h('span',{class:'small'},sts[i].text)])]));
  })));
 }
 function stNext(cur){
  var i=STEPS.findIndex(function(s){return s.tab===cur;}),kids=[];
- if(i>0)kids.push(h('button',{class:'btn alt',type:'button',on:{click:function(){stGo(STEPS[i-1].tab);}}},'← '+STEPS[i-1].n+'단계 '+STEPS[i-1].title));
- if(i<STEPS.length-1)kids.push(h('button',{class:'btn',type:'button',on:{click:function(){stGo(STEPS[i+1].tab);}}},'다음: '+STEPS[i+1].n+'단계 '+STEPS[i+1].title+' →'));
+ if(i>0)kids.push(h('button',{class:'btn alt',type:'button',on:{click:function(){stGo(STEPS[i-1].tab);}}},'← '+STEPS[i-1].n+'. '+STEPS[i-1].title));
+ if(i<STEPS.length-1)kids.push(h('button',{class:'btn',type:'button',on:{click:function(){stGo(STEPS[i+1].tab);}}},'다음: '+STEPS[i+1].n+'. '+STEPS[i+1].title+' →'));
  return h('div',{class:'st-next'},kids);
 }
 /* ---------- 2단계 계산 ---------- */
@@ -56,7 +57,7 @@ function mnPaint(){
 }
 function mnSend(){
  if(mnRes.busy)return;mnRes.busy=true;mnRes.msg='저장하는 중…';mnPaint();
- var ids=stPosts().map(function(p){return p.id;}),text='[내 글 분석 요청]\n요청 시각: '+new Date().toISOString()+'\n대상 계정: @bryanaiphd_ (다른 계정은 읽지 않음)\n현재 내 글 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-mine.md (추가·갱신만, 게시하지 않음)';
+ var ids=stPosts().map(function(p){return p.id;}),text='[내 글 분석 요청]\n요청 시각: '+new Date().toISOString()+'\n대상 계정: @bryanaiphd_ (다른 계정은 읽지 않음)\n현재 내 글 '+ids.length+'건: '+ids.join(', ')+'\n처리 지침: routine-mine.md (추가·갱신만, 게시하지 않음)'+((typeof fgStepText==='function'&&fgStepText(2))?'\n\n'+fgStepText(2):'');
  fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text})}).then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.id)throw new Error((j&&j.error)||'HTTP '+r.status);return j;});}).then(function(j){mnRes.busy=false;mnRes.msg='분석 요청을 저장했습니다 (ID '+j.id+'). 처리되면 아래 표와 갱신 기록에 자동으로 반영됩니다.';mnLoad();}).catch(function(e){mnRes.busy=false;mnRes.msg='저장하지 못했습니다: '+e.message;mnPaint();});
 }
 function mnLogEntry(u){
@@ -97,9 +98,10 @@ function maCard(){
 function vMine(){
  glPickStyle();
  var root=h('div',{'data-v':'mine'}),posts=stPosts().slice(),mu=((S&&S.mineUpdates)||[]),lu=mu[0];
- root.appendChild(h('h1',null,'2단계 · 내 스레드 글 분석'));
+ root.appendChild(h('h1',null,'2. 내 글 반응 분석'));
  root.appendChild(h('p',{class:'sub'},'내가 올린 글의 관측값만 보여줍니다. 조회, 반응, 팔로워, 프로필 클릭은 서로 다른 지표이고, 계정 30일 지표와 글 하나의 지표도 다릅니다.'));
  root.appendChild(glStepper('mine'));
+ try{if(typeof fgMineBanner==='function')root.appendChild(fgMineBanner());}catch(e){}
  var btn=h('button',{class:'btn alt',type:'button',id:'mn-res-btn',on:{click:mnSend}},'작업 세션에 인사이트 읽기 맡기기');if(pub())btn.disabled=true;
  root.appendChild(jobPanel('mine',{title:'내 글 확인 실행 (지금 바로)',desc:'누르면 바로 시작합니다. 내 글의 공개 페이지가 살아 있는지 확인하고, 24시간·72시간 재측정이 필요한 글을 계산해 갱신 기록에 남깁니다. 조회수·도달·프로필 클릭은 로그인된 Threads 인사이트에서만 보여서 앱이 직접 읽을 수 없습니다. 아래 "조회수 직접 입력"으로 바로 넣을 수 있습니다.',startLabel:'내 글 확인 실행',again:'다시 확인 실행',doneLink:{id:'mn-board-card',label:'내 글 게시판 보기'}}));
  root.appendChild(mnManualCard());

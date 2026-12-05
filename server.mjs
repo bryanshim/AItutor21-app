@@ -1,8 +1,10 @@
 import {createJobs} from './jobs.mjs';
 import {createTranslator} from './translate.mjs';
 import {createJev} from './jev-client.mjs';
+import {createWriter} from './writer.mjs';
 import http from 'node:http';
 import {handleWorkbench} from './workbench-api.mjs';
+import {handleFollower} from './follower-api.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,6 +13,7 @@ import {createMeeting,listMeetings,saveMeetingDecisions,createAttachment,listAtt
 const root=process.env.OFFICE_DATA_ROOT?path.resolve(process.env.OFFICE_DATA_ROOT):path.dirname(fileURLToPath(import.meta.url));
 const jobs=createJobs({root});
 const jev=createJev({root,base:process.env.OFFICE_JEV_BASE||undefined,orBase:process.env.OFFICE_JEV_OR_BASE||undefined});
+const writer=createWriter({root,base:process.env.OFFICE_WRITER_BASE||undefined});
 const translator=createTranslator({root,base:process.env.OFFICE_TRANSLATE_BASE||undefined});
 const port=Number(process.env.PORT||18767), host='127.0.0.1';
 /* 외부 접속(터널) 보호: OFFICE_PASSWORD가 있으면 모든 요청에 비밀번호(HTTP Basic, 아이디는 아무거나)를 요구하고, 그때만 터널 주소의 Host를 허용한다.
@@ -39,9 +42,12 @@ const server=http.createServer(async(req,res)=>{try{
  if(READONLY&&req.method!=='GET'&&req.method!=='HEAD'){reply(res,403,{error:'읽기 전용 모드입니다(OFFICE_READONLY=1)'});return;}
  const u=new URL(req.url,'http://127.0.0.1:'+port);
  if(u.pathname.startsWith('/api/workbench/')){await handleWorkbench(req,res,u,{root,readJson,reply});return;}
+ if(u.pathname==='/api/follower'||u.pathname.startsWith('/api/follower/')){await handleFollower(req,res,u,{root,readJson,reply});return;}
  if(req.method==='GET'&&u.pathname==='/api/jev/status'){reply(res,200,await jev.status());return;}
   if(req.method==='POST'&&u.pathname==='/api/jev/key'){const b=await readJson(req,2000);const r=b&&b.clear?await jev.clearKey():await jev.saveKey(b&&b.key);reply(res,r.ok?200:400,r.ok?await jev.status():r);return;}
   if(req.method==='POST'&&u.pathname==='/api/jev/ask'){const b=await readJson(req,20000);const r=await jev.ask(b);reply(res,r.status,r.body);return;}
+  if(req.method==='GET'&&u.pathname==='/api/write/status'){reply(res,200,await writer.status());return;}
+  if(req.method==='POST'&&u.pathname==='/api/write'){const b=await readJson(req,40000);const r=await writer.write(b);reply(res,r.status,r.body);return;}
   if(req.method==='POST'&&u.pathname==='/api/translate'){const b=await readJson(req,100000);const texts=Array.isArray(b&&b.texts)?b.texts.map(String).slice(0,16):[];reply(res,200,{items:await translator.translate(texts),machine:true});return;}
   if(u.pathname==='/api/jobs'||u.pathname.startsWith('/api/jobs/')){if(await jobs.handle(req,res,u,{readJson,reply}))return;}
  if(req.method==='GET'&&u.pathname==='/api/share.html'){res.setHeader('Content-Disposition','attachment; filename="AItutor21_AI_Education_Studio.html"');reply(res,200,await fs.readFile(path.join(root,'public-share','index.html'),'utf8'),'text/html; charset=utf-8');return;}

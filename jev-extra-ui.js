@@ -55,10 +55,40 @@ var JX_TODAY={date:'2026-11-14 ~ 2026-11-15',basis:'세션 기록(요약 메모�
  ['앱 이름 AItutor21 AI교육 스튜디오',1,'17:45','완료',''],
  ['공유 주소를 개인정보 없는 최신 버전으로 유지',2,'18:04 외','막힘','Netlify 팀 크레딧 문제로 프로덕션 배포 중지. 마지막 반영은 21:46 버전']
  ]};
+/* 2026-11-16 세션의 지시 목록. [지시, 최소 반복 횟수, 상태, 자기평가 점수(100점 만점), 반영한 것과 남은 것, 이번에 반영했는지]
+ * 횟수는 세션 기록에서 확인되는 최소 횟수다. 점수는 작업자(Claude)의 자기평가이며 사용자의 평가가 아니다. */
+var JX_SESSION={date:'2026-11-16',basis:'이번 작업 세션의 대화 기록에서 확인되는 지시만 적었습니다. 횟수는 기록에서 확인되는 최소 횟수이고, 점수는 작업자의 자기평가입니다(낮을수록 덜 끝난 일).',
+ items:[
+ ['프롬프트를 보여 주고, 입력하고, 글에 반영되게',6,'부분 완료(키 필요)',70,'1~5 화면 프롬프트 칸과 저장, 4번에서 글을 고르면 프롬프트에 들어가고, 버튼을 누르면 프롬프트와 참고할 글을 글쓰기 AI에 보내 새 글을 받도록 연결. 남은 것: OpenRouter 키가 만료돼 실제 AI 호출은 거절됨. 새 키를 저장해야 동작(그 전에는 규칙으로 조립한 초안이 나옴)',true],
+ ['모든 화면 맨 위에 결론, 시사점(so what), 할 일',4,'완료',80,'핵심 5개 화면 맨 위에 질문·결론·그래서·지금 할 일. 남은 것: 나머지 화면은 예전 결론·추천 형식, 첨부 안쪽 글이 여전히 김',false],
+ ['조회가 아니라 팔로워 중심으로 앱을 바꾸기',4,'완료(효과 미검증)',75,'3번 화면, 1만 회당 팔로우 계산, 운영 방침 10건, 지침 자동 첨부. 남은 것: 실제 팔로워가 느는지는 글을 올리고 24·72시간 값을 넣어야 확인됨',false],
+ ['버튼을 누르면 실제로 글이 만들어지게, 새 글 만들기',6,'부분 완료(키 필요)',70,'4번 글 자동화 버튼, 원문 기사 읽기, 실습 2탄 글. 남은 것: 규칙 조립이라 문장이 어색할 수 있고, 실습 2탄은 주제 하나에 고정된 글',true],
+ ['분석 결과를 게시판처럼 계속 저장',3,'완료',85,'메뉴별 분석 게시판(1~5), 붙여 주신 분석 4건 저장. 남은 것: 저장 버튼을 화면에서 눌러 보는 확인은 안 함',false],
+ ['메뉴를 핵심에 맞게 정리, 순서 바꾸기',3,'완료',85,'1 조사, 2 내 글, 3 팔로워, 4 자동화, 5 판매. 4번 카드는 글 고르기가 먼저. 남은 것: 첨부 안쪽 문구에 옛 단계 번호가 남음',false],
+ ['데이터 저장 위치, DB',3,'답변만 함',60,'JSON 파일 저장이라고 답함. DB는 아직 적용하지 않음(방법은 답변에 있음)',false],
+ ['앱 실행',3,'완료',95,'서버 실행 중 http://127.0.0.1:18767/',false],
+ ['GitHub 연결, 첫 화면에 그림과 작업 안내',3,'완료(이후 변경 미커밋)',75,'저장소 연결, README 그림·구성도. 남은 것: 이번 세션의 변경은 아직 커밋하지 않음, Mermaid 그림 표시는 확인 못 함',false],
+ ['다른 사람 초대 방법',2,'답변함',90,'GitHub 협업자 초대 방법 안내',false],
+ ['유료 강의 판매 목표, 5번 화면 결론',2,'완료(수요는 가설)',70,'5번 화면에 강의 주제 후보와 쓰는 방법. 남은 것: 강의 미등록, 문의·판매 기록 없음',false],
+ ['분석 결과 한눈에를 1,000회당 팔로우 순으로',1,'완료',90,'분석 결과 한눈에 화면',false],
+ ['해외 글 원문을 왜 못 읽는지 고치기',1,'완료',85,'연결된 기사 본문 읽기. 남은 것: X, Threads, 자동 읽기를 막는 사이트는 못 읽음',false],
+ ['첨부를 기본으로 펼치기',1,'완료',90,'핵심 5개 화면',false],
+ ['팔로워 1,000 목표 적용',1,'부분 완료',70,'3번 화면 목표 카드. 남은 것: 목표 숫자가 아직 가정(현재 값에서 1,000명 순증)이라 저장이 필요',false],
+ ['Claude에서 배포해 다른 사람이 보게',1,'완료(예전 버전)',60,'공유 페이지 게시. 남은 것: 메뉴 정리 전 버전이라 다시 올려야 최신',false],
+ ['글에 실습 코드 링크 넣기',1,'부분 완료',70,'실습 코드는 댓글에 넣고 실행 확인, GitHub 저장소 주소 6곳 확인. 남은 것: 코드만 따로 여는 링크는 공개 장소에 올려야 해서 안 함',false],
+ ['지시 목록을 반복 횟수 순으로, 자기평가 점수와 함께',1,'완료',85,'이 화면',true],
+ ['게시·댓글·팔로우·프로필 수정 금지, 분석 자동 추가는 기본 꺼짐',1,'유지 중',100,'게시 중단 유지, 자동 추가 꺼짐',false]
+ ]};
 function jxCls(s){return /^완료/.test(s)?'ok':/유지/.test(s)?'mid':'warn';}
 function vJevToday(){
  var T=JX_TODAY,root=h('div',{'data-v':'jev-today'}),done=T.items.filter(function(i){return /^완료/.test(i[3]);}).length,rep=T.items.filter(function(i){return i[1]>=2;}).length,tot=T.items.reduce(function(a,i){return a+i[1];},0);
- root.appendChild(h('h1',null,'오늘 지시 목록과 반복 횟수'));root.appendChild(h('p',{class:'sub'},T.date+' · '+T.basis));
+ root.appendChild(h('h1',null,'지시 목록, 반복 횟수, 자기평가'));
+ /* 이번 세션(가장 최근) 지시: 많이 반복한 순, 100점 만점 자기평가 */
+ var SS=JX_SESSION,avg=Math.round(SS.items.reduce(function(a,i){return a+i[3];},0)/SS.items.length),low=SS.items.slice().sort(function(a,b){return a[3]-b[3];})[0],most=SS.items.slice().sort(function(a,b){return b[1]-a[1];})[0];
+ root.appendChild(h('div',{class:'st-basis','data-keep':'1'},[h('b',null,SS.date+' 지시 요약'),h('p',null,'지시 '+SS.items.length+'개, 자기평가 평균 '+avg+'점. 가장 많이 반복하신 지시는 "'+most[0]+'"('+most[1]+'회)이고, 점수가 가장 낮은 것은 "'+low[0]+'"('+low[3]+'점)입니다.'),h('p',{class:'small'},SS.basis)]));
+ var srows=SS.items.slice().sort(function(a,b){return b[1]-a[1]||a[3]-b[3];}).map(function(i,n){return [String(n+1),i[0],h('b',null,i[1]+'회'),jevChip(i[2],jxCls(i[2])),h('b',{style:'color:'+(i[3]>=85?'#166534':i[3]>=70?'#92400e':'#b91c1c')},i[3]+'점'),i[5]?jevChip('이번에 반영','ok'):h('span',{class:'small'},'이전'),h('span',{class:'small'},i[4])];});
+ root.appendChild(jxSec(SS.date+' 지시(많이 반복한 순)',[jxTable(['#','지시','최소 반복','상태','자기평가','이번 반영','반영한 것과 남은 것'],srows),jxCopy('목록 복사',SS.items.map(function(i){return i[0]+' | '+i[1]+'회 | '+i[2]+' | '+i[3]+'점';}).join('\n'))]));
+ root.appendChild(h('p',{class:'sub'},'아래는 이전 기록입니다. '+T.date+' · '+T.basis));
  root.appendChild(h('div',{class:'st-basis'},[h('b',null,'요약'),h('p',null,'지시 '+T.items.length+'개 중 완료 '+done+'개, 유지 중 '+T.items.filter(function(i){return /유지/.test(i[3]);}).length+'개, 막힘 '+T.items.filter(function(i){return i[3]==='막힘';}).length+'개. 같은 지시를 2번 이상 반복하신 것이 '+rep+'개이고, 기록에서 확인되는 말씀 횟수는 합계 최소 '+tot+'회입니다.'),h('p',{class:'small'},'반복 횟수가 많은 지시는 한 번에 끝내지 못했다는 뜻이므로 먼저 확인합니다.')]));
  var rows=T.items.slice().sort(function(a,b){return b[1]-a[1];}).map(function(i,n){return [String(n+1),i[0],h('b',null,i[1]+'회'),i[2],jevChip(i[3],jxCls(i[3])),h('span',{class:'small'},i[4])];});
  root.appendChild(jxSec('지시별 반복 횟수와 완료 여부(많이 반복한 순)',[jxTable(['#','지시','최소 반복','말씀하신 때','상태','앱에서 확인할 곳'],rows),jxCopy('목록 복사',T.items.map(function(i){return i[0]+' | '+i[1]+'회 | '+i[3];}).join('\n'))]));

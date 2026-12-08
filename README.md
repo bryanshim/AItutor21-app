@@ -136,7 +136,7 @@ flowchart LR
 
 ![HW/NW 구성도](docs/diagrams/hw-nw-structure.png)
 
-그림은 외부 접속 기능을 넣기 전에 그려진 것입니다. 지금은 `start-external.ps1`로 비밀번호를 켠 뒤 터널을 쓰면 외부에서 접속할 수 있고, 소스는 이 비공개 GitHub 저장소에 git으로 올립니다.
+그림은 외부 접속 기능을 넣기 전에 그려진 것입니다. 지금은 `start-external.ps1`로 비밀번호를 켠 뒤 터널을 쓰면 외부에서 접속할 수 있고, 소스는 이 공개(Public) GitHub 저장소에 git으로 올립니다.
 
 ## 정보 아키텍처(IA)
 

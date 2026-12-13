@@ -37,7 +37,17 @@ function glWrite(angle,topic,seed){
  return {title:title,body:title+'\n\n'+lines.join('\n')};
 }
 function glComment(seed){
- if(seed.auto||seed.tmp)return ['참고 (원글)','해외 원글: '+seed.url,'확인 상태: '+((seed.verification||{}).status||'미확인'),((glRead[seed.id]&&glRead[seed.id].article)?'원문 기사: '+glRead[seed.id].article.url+'\n원문 기사 앞부분만 읽었고(기계 번역), ':'본문은 아직 읽지 않았고, ')+'GitHub 출처와 실습 코드는 글 세트를 만든 뒤에 붙습니다.'].join('\n');
+ if(seed.auto||seed.tmp){
+  /* 자동 수집 글감: 확인된 GitHub 주소(있으면), 원글과 원문 기사 주소, 읽은 범위를 적는다. */
+  var ag=seed.github,ar=glRead[seed.id],al=[],read=!!(ar&&ar.ok&&(ar.article||ar.text||ar.desc||(ar.paras&&ar.paras.length)));
+  if(ag&&ag.url){al.push('참고 (GitHub)');al.push(ag.url);al.push(ag.relation+'.');if(ag.observed&&ag.observed.stars!=null)al.push('확인: '+String(ag.observed.checkedOn||'').slice(0,10)+' 별 '+glNum(ag.observed.stars)+(ag.observed.license?' · '+ag.observed.license:''));al.push('');}
+  else al.push('참고 (원글)');
+  al.push('해외 원글: '+seed.url);if(ar&&ar.article&&ar.article.url&&ar.article.url!==seed.url)al.push('원문 기사: '+ar.article.url);
+  al.push('확인 상태: '+((seed.verification||{}).status||'미확인'));
+  al.push(read?'원문은 앞부분만 읽었고 번역은 기계 번역입니다.':'본문은 아직 읽지 않았습니다.');
+  al.push(seed.code?'바로 실습: 다음 댓글의 코드로 이 글의 반응 수치를 직접 확인해 보세요. 직접 쓴 짧은 예제이며 원글이나 저장소의 코드가 아닙니다.':(ag&&ag.url?'실습 코드는 없습니다.':'GitHub 출처와 실습 코드를 찾지 못했습니다. 올리기 전에 직접 추가하세요.'));
+  return al.join('\n');
+ }
  var g=seed.github||((glSeeds().filter(function(s){return s.github;})[0]||{}).github),l=['참고 (GitHub)'];
  if(g){l.push(g.url);l.push(g.relation+'.');}
  l.push('');l.push('해외 원글: '+seed.url);l.push('확인 상태: '+((seed.verification||{}).status||'미확인'));

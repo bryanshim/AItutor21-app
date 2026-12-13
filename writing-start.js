@@ -69,7 +69,7 @@ function wsApplyCard(){
  kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn'+(wsUI.stale?'':' alt'),type:'button',on:{click:function(){wsUI.run=wsBuild(wsUI.prompt);wsUI.stale=false;wsUI.rebuilt=false;wsRefresh();}}},'1·2단계 결과로 초안 다시 만들기')]));
  return h('div',{class:'card',id:'ws-apply-card'},kids);
 }
-function wsCtx(){return {an:(typeof maAnalyze==='function')?maAnalyze(stPosts()):null,ga:(typeof gaAnalyze==='function')?gaAnalyze(glSeeds()):null,posts:stPosts(),fg:wsFollowCtx()};}
+function wsCtx(){var u=(typeof PF!=='undefined'&&PF&&PF.use)?PF.use:null;return {an:(u&&u.an)||((typeof maAnalyze==='function')?maAnalyze(stPosts()):null),ga:(u&&u.ga)||((typeof gaAnalyze==='function')?gaAnalyze(glSeeds()):null),posts:stPosts(),fg:wsFollowCtx()};}
 /* 팔로워 성장 반영: 내 글의 방문·팔로우 관측이 있거나 후속 글 후보를 골랐을 때만 "다음에 얻을 것" 한 줄을 만든다. */
 function wsFollowCtx(){
  if(typeof fgRows!=='function')return null;
@@ -119,7 +119,7 @@ function wsFollowerChecks(w,comment){
 function wsBuild(p){var __sig=wsSig();var topic=wsTopic(p),drafts=GL_ANGLES.filter(function(a){return a.id==='joke';}).map(function(a){return wsDraft(topic,a);});var sel=glSelSeed();
  var man=(typeof maAnalyze==='function')?maAnalyze(stPosts()):null;
  if(man&&man.ok){drafts.sort(function(a,b){return (b.angle.id===man.angle?1:0)-(a.angle.id===man.angle?1:0);});var rd=drafts.filter(function(d){return d.angle.id===man.angle;})[0];if(rd)rd.checks.push({ok:true,t:'내 인기 글 분석 반영: 이 방향을 먼저 권합니다 ('+man.angleWhy+')'});}return {at:new Date().toISOString(),topic:topic,prompt:p,seedId:sel?sel.id:null,seedTitle:sel?sel.hookTitle:null,drafts:drafts,queue:{state:'default'},sig:__sig};}
-function wsReadSel(done){var sel=glSelSeed();if(!sel||!sel.auto||pub()){if(done)done();return;}var id=sel.id,tt=sel.sourceTitle||sel.hookTitle,__once=false;var fin=function(){if(!__once){__once=true;if(done)done();}};setTimeout(fin,20000);var redo=function(){fin();if(glSel===id){wsSyncPrompt(false);wsUI.run=wsBuild(wsUI.prompt);wsUI.msg='원문을 읽고 한국어로 옮겨 초안을 다시 만들었습니다(기계 번역).';wsRefresh();}};
+function wsReadSel(done){var sel=glSelSeed();if(!sel||!sel.auto||pub()){if(done)done();return;}var id=sel.id,tt=sel.sourceTitle||sel.hookTitle,__once=false;var fin=function(){if(!__once){__once=true;if(done)done();}};setTimeout(fin,20000);var redo=function(){if(glSel===id){wsSyncPrompt(false);var __q=wsUI.run&&wsUI.run.queue;wsUI.run=wsBuild(wsUI.prompt);if(__q&&__q.state!=='default')wsUI.run.queue=__q;wsUI.msg='원문을 읽고 한국어로 옮겨 초안을 다시 만들었습니다(기계 번역).';wsRefresh();}fin();};
  if(glRead[id]){glTrKick(glReadStrings(glRead[id]).concat([tt]),redo,true);return;}
  jobStart('read',{seedIds:[id]},function(job){var d=job&&job.result&&job.result.data;if(d&&d[id]&&d[id].ok){glRead[id]=d[id];wsSyncPrompt(false);glTrKick(glReadStrings(d[id]).concat([tt]),redo,true);}else if(d&&d[id])wsUI.msg='원문을 읽지 못했습니다: '+(d[id].note||'알 수 없는 이유')+'. 제목과 반응 수치만으로 만든 초안입니다.';if(!(d&&d[id]&&d[id].ok))fin();wsRefresh();});wsRefresh();}
 /* 고른 글의 한국어 제목, 원문 읽기 상태, AI에 붙여 넣을 전체 프롬프트 */
@@ -148,7 +148,7 @@ function wsFullPrompt(){
  return L.join('\n');
 }
 /* 다른 글을 고르면 이전 초안을 치운다(직접 고친 글이나 그림, 승인 요청이 있으면 남긴다). 새 초안은 버튼을 눌러야 만든다. */
-function wsClearRun(){var r=wsUI.run;if(!r)return;var touched=r.drafts.some(function(d){return d.img||d.approval||(d.adaptBody!=null&&d.body!==d.adaptBody);});if(!touched){wsUI.run=null;wsUI.msg='';}}
+function wsClearRun(){if(typeof PF!=='undefined'&&PF)PF.use=null;var r=wsUI.run;if(!r)return;var touched=r.drafts.some(function(d){return d.img||d.approval||(d.adaptBody!=null&&d.body!==d.adaptBody);});if(!touched){wsUI.run=null;wsUI.msg='';}}
 /* ---------- AI 글쓰기: 버튼을 누르면 프롬프트와 참고할 글을 글쓰기 AI에 보내 새 글을 받는다 ----------
  * 보내는 것: 사용자가 적은 프롬프트, 고른 글의 제목·출처·읽은 내용, 글쓰기 규칙, 운영 방침. 계정 이름과 내 성과 수치는 보내지 않는다. */
 /* 1·2·3번에서 조사한 것을 한데 모은다(글쓰기 AI에 함께 보낸다). 계정 이름은 넣지 않는다.
@@ -158,7 +158,7 @@ function wsResearch(){
  try{var ga=gaAnalyze(glSeeds());L.push('[1 해외 인기글 조사]');
   if(ga&&ga.ok){L.push('해외 글 '+ga.n+'건 중 반응 상위 '+ga.k+'건: '+ga.top.slice(0,4).map(function(x){return '"'+cut(x.title,40)+'"('+x.platform+')';}).join(', '));(ga.takeaways||[]).slice(0,3).forEach(function(t){L.push('- '+cut(t,160));});}
   else L.push('- '+cut((ga&&ga.reason)||'분석할 글이 부족함',120));
-  var pr=(typeof plRun==='function')?plRun():null,rs=pr&&pr.recommended?glSeeds().filter(function(x){return x.id===pr.recommended;})[0]:null;if(rs)L.push('- 앱이 추천한 글감 1순위: "'+cut(wsSelTitle(rs),50)+'"');}catch(e){}
+  var fr0=plFresh(glSeeds(),(S&&S.globalTopic&&S.globalTopic.updates)||[]);if(fr0.list.length)L.push('- 가장 최근 조사에서 새로 찾은 글 '+fr0.list.length+'건: '+fr0.list.slice(0,5).map(function(x){return '"'+cut(wsSelTitle(x),40)+'"('+x.platform+')';}).join(', '));}catch(e){}
  try{var an=maAnalyze(stPosts());L.push('');L.push('[2 내 글 반응 분석]');
   if(an&&an.ok){L.push('내 글 '+an.n+'건 중 조회 상위: '+an.top.slice(0,4).map(function(x){return '"'+cut(x.title,30)+'"';}).join(', '));(an.takeaways||[]).slice(0,3).forEach(function(t){L.push('- '+cut(t,160));});if(an.angleWhy)L.push('- '+cut(an.angleWhy,160));}
   var rows=(typeof fgRows==='function')?fgRows():[],byF=rows.filter(function(r){return r.followsPer10k!=null;});
@@ -209,7 +209,7 @@ function wsAIWrite(){
   if(wsAIKey()!==key){wsUI.aiState=null;wsRefresh();return;}
   var w=wsAIParse(j.text);if(!w)throw new Error('AI가 보낸 글의 형식을 읽지 못했습니다');
   wsUI.ai={key:key,title:w.title,body:w.body,model:j.model,usage:j.usage||null,at:new Date().toISOString()};wsUI.aiState={s:'done',key:key};
-  var keepQ=wsUI.run&&wsUI.run.queue;wsUI.run=wsBuild(wsUI.prompt);wsUI.run.queue=keepQ&&keepQ.state!=='default'?keepQ:{state:'ready'};wsRefresh();
+  var keepQ=wsUI.run&&wsUI.run.queue;wsUI.run=wsBuild(wsUI.prompt);wsUI.run.queue=keepQ&&keepQ.state!=='default'?keepQ:{state:'ready'};wsRefresh();if(typeof pfAfterManualMake==='function')pfAfterManualMake();
  }).catch(function(e){wsUI.aiState={s:'failed',key:key,err:String(e.message||e)};wsRefresh();});
 }
 function wsAINote(){
@@ -219,7 +219,9 @@ function wsAINote(){
  if(a.s==='failed')return h('p',{class:'err',role:'alert'},'AI 글쓰기에 실패했습니다: '+a.err+'. 아래는 규칙으로 조립한 초안입니다. 자동으로 다시 보내지 않으니 버튼을 다시 눌러 주세요.');
  return null;
 }
-function wsMake(){wsUI.pickStarted=(glSelSeed()||{}).hookTitle||null;wsUI.ai=null;wsStart();wsReadSel(function(){wsAIWrite();});setTimeout(function(){var d=document.querySelector('.ws-draft');if(d&&d.scrollIntoView)d.scrollIntoView({block:'start',behavior:'smooth'});},150);}
+/* 글 만들기: 원문을 읽고 규칙으로 글과 댓글을 만든다. 외부 AI(OpenRouter)로는 보내지 않는다. 사용자가 글 만들기 카드에서 직접 켠 경우(wsUI.useAI)에만 보낸다.
+ * done이 있으면(단계 실행) 원문 읽기와 초안 다시 만들기가 끝난 뒤 부르고, 없으면 만든 글을 pipeline/step4.json에 남긴다. */
+function wsMake(done,noAI){wsUI.pickStarted=(glSelSeed()||{}).hookTitle||null;wsUI.ai=null;wsUI.aiState=null;wsStart();wsReadSel(function(){if(!noAI&&wsUI.useAI===true)wsAIWrite();if(done)done();else if(typeof pfAfterManualMake==='function')pfAfterManualMake();});setTimeout(function(){var d=document.querySelector('.ws-draft');if(d&&d.scrollIntoView)d.scrollIntoView({block:'start',behavior:'smooth'});},150);}
 function wsMakeCard(ta){
  var sel=glSelSeed(),list=glPickList(),pick=h('select',{id:'ws-pick','aria-label':'글감으로 쓸 해외 글',style:'width:100%;max-width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px'});
  list.forEach(function(s){var pop=(s.hn?glPopText(s):((s.metrics||{}).views!=null?'조회 '+glNum(s.metrics.views):'')),t=Array.from(wsSelTitle(s));var o=h('option',{value:s.id},(t.length>56?t.slice(0,55).join('')+'…':t.join(''))+' · '+s.platform+(pop?' · '+pop:'')+(s.auto?'':' · 준비됨'));if(sel&&sel.id===s.id)o.selected=true;pick.appendChild(o);});
@@ -239,12 +241,13 @@ function wsMakeCard(ta){
   h('div',{class:'gl-row',style:'margin-top:12px'},[(function(){var b=h('button',{class:'btn',type:'button',style:'font-size:15px;padding:10px 18px',on:{click:function(){wsUI.prompt=ta.value;wsMake();}}},busy?'원문 읽는 중…':'③ 프롬프트로 글 자동화 (Ctrl+Enter)');return b;})(),
    h('button',{class:'btn alt',type:'button',on:{click:function(){wsUI.prompt=ta.value;var t=wsFullPrompt();try{navigator.clipboard.writeText(t).then(function(){note.textContent='복사했습니다('+Array.from(t).length+'자). ChatGPT나 Claude에 붙여 넣으면 AI가 글을 씁니다.';},function(){note.textContent='자동 복사가 막혔습니다.';});}catch(e){note.textContent='자동 복사가 막혔습니다.';}}}},'AI에 붙여 넣을 프롬프트 복사'),note]),
   h('label',{class:'small',for:'ws-auto-img'},[cb,' 글을 만들 때 그림 요청도 시작 (ChatGPT가 새 탭으로 열립니다)']),
+  (function(){var ca=h('input',{type:'checkbox',id:'ws-use-ai'});ca.checked=wsUI.useAI===true;ca.addEventListener('change',function(){wsUI.useAI=ca.checked;});return h('label',{class:'small',for:'ws-use-ai',style:'display:block'},[ca,' 만든 뒤 외부 AI로 다시 쓰기 (기본 꺼짐. 켜면 프롬프트, 참고할 글, 1·2·3번 조사 결과를 OpenRouter에 보내고 요금이 듭니다. 꺼져 있으면 아무것도 보내지 않습니다)']);})(),
   wsAINote(),
   wsUI.msg?(/못|없|입력하세요/.test(wsUI.msg)?h('p',{class:'err',role:'alert'},wsUI.msg):h('p',{class:'small ok'},wsUI.msg)):null,
   h('p',{class:'small',role:'status',style:'margin-top:8px'},[h('b',null,'원문 읽기: '),wsReadNote()]),
-  h('div',{class:'st-basis'},[h('b',null,'이 글에 반영되는 것 (글 자동화를 누르면 1·2·3번 조사 결과 '+Array.from(wsResearch()).length+'자가 AI에 함께 전달됩니다)'),h('ul',{class:'pl-sig'},[
-   h('li',null,[h('b',null,'1 해외 인기글 조사: '),sel?'"'+cut(wsSelTitle(sel),50)+'"'+(sel.hn?' ('+glPopText(sel)+')':''):'글감 없음']),
-   h('li',null,[h('b',null,'2 내 글 반응 분석: '),an&&an.ok?cut((an.takeaways||[])[0]||an.angleWhy||'뚜렷한 특징 없음',110):cut((an&&an.reason)||'분석 전',110)]),
+  h('div',{class:'st-basis'},[h('b',null,'이 글에 반영되는 것'+(function(){var u=(typeof PF!=='undefined'&&PF&&PF.use)?PF.use:null;return u&&u.at?' (저장된 단계 결과를 읽음: step1 '+dt(u.at[1])+', step2 '+dt(u.at[2])+', step3 '+dt(u.at[3])+')':' (지금 화면의 분석 기준. 단계 실행 버튼으로 만들면 저장된 pipeline/step1·2·3.json을 읽습니다)';})()),h('ul',{class:'pl-sig'},[
+   h('li',null,[h('b',null,'1 해외 인기글 조사: '),sel?'"'+cut(wsSelTitle(sel),50)+'"'+(sel.hn?' ('+glPopText(sel)+')':'')+(function(){try{var fr=plFresh(glSeeds(),(S&&S.globalTopic&&S.globalTopic.updates)||[]);return fr.list.some(function(x){return x.id===sel.id;})?' · 가장 최근 조사에서 새로 찾은 글':'';}catch(e){return '';}})():'글감 없음']),
+   h('li',null,[h('b',null,'2 내 글 반응 분석: '),(function(){try{var rw=fgRows().filter(function(r){return r.followsPer10k!=null;});if(rw[0])return '팔로우로 가장 잘 이어진 내 글은 "'+cut(rw[0].title,28)+'"(조회 1만 회당 '+fgPer10kText(rw[0].followsPer10k)+'명). '+(an&&an.ok&&an.angleWhy?cut(an.angleWhy,70):'');}catch(e){}return an&&an.ok?cut((an.takeaways||[])[0]||an.angleWhy||'뚜렷한 특징 없음',110):cut((an&&an.reason)||'분석 전',110);})()]),
    h('li',null,[h('b',null,'3 팔로워 늘리기 분석: '),fc?'끝에 넣는 한 줄 "'+fc.line+'"':'관측값이 없어 반영할 것이 없습니다'])])])
  ]);
 }
@@ -262,7 +265,7 @@ function wsVerChip(d){
  if(d.kind)return h('div',{class:'ws-chk'},[h('span',{class:'ok'},'수치는 앱 화면의 관측값 · GitHub '+d.seed.github.name+' 존재는 '+(d.ghOn||'2026-11-14')+' GitHub API로 확인')]);
  var v=wsUI.verify,g=d.seed.github,cls='',t;
  if(!v)t='근거 확인 전 · 프롬프트를 보내면 자동으로 확인합니다 (위 "근거 실시간 확인" 패널)';
- else{var r=g&&v.repos[g.name],src=v.sources[d.seed.id];var x=r?(r.ok?'GitHub '+g.name+' ★'+glNum(r.stars)+' 확인':'GitHub '+g.name+' 확인 실패: '+r.note):'GitHub 정보 없음',y=src?(src.ok?'원글 주소 응답 확인':'원글 확인 실패: '+src.note):'원글 미확인';cls=(r&&r.ok&&src&&src.ok)?'ok':'warn';t=(cls==='ok'?'✓ ':'! ')+x+' · '+y+(wsUI.verifyAt?' ('+dt(wsUI.verifyAt)+')':'');}
+ else{var r=g&&v.repos[g.name],src=v.sources[d.seed.id];var gv=!r&&g&&g.url&&g.observed&&g.observed.stars!=null;var x=r?(r.ok?'GitHub '+g.name+' ★'+glNum(r.stars)+' 확인':'GitHub '+g.name+' 확인 실패: '+r.note):gv?'GitHub '+g.name+' ★'+glNum(g.observed.stars)+' ('+String(g.observed.checkedOn||'').slice(0,10)+' 확인)':(g&&g.url?'GitHub '+g.name+' (이번에는 다시 확인하지 않음)':'GitHub 정보 없음'),y=src?(src.ok?'원글 주소 응답 확인':'원글 확인 실패: '+src.note):'원글 미확인';cls=(((r&&r.ok)||gv)&&src&&src.ok)?'ok':'warn';t=(cls==='ok'?'✓ ':'! ')+x+' · '+y+(wsUI.verifyAt?' ('+dt(wsUI.verifyAt)+')':'');}
  return h('div',{class:'ws-chk'},[h('span',{class:cls},t)]);
 }
 function wsQueueAI(){
@@ -414,11 +417,11 @@ function vWritingPlus(){
  if(!wsUI.booted){wsUI.booted=true;if(glSeeds().length&&wsUI.prompt===WS_DEFAULT)wsSyncPrompt(true);}
  wsUI.rebuilt=false;wsUI.stale=false;
  if(wsUI.run&&wsUI.run.sig&&wsUI.run.sig!==wsSig()){var touched=wsUI.run.drafts.some(function(d){return d.img||d.approval||(d.adaptBody!=null&&d.body!==d.adaptBody);});if(!touched){wsUI.run=wsBuild(wsUI.prompt);wsUI.rebuilt=true;}else wsUI.stale=true;}
- if(wsUI.autostart){wsUI.autostart=false;setTimeout(function(){wsStart();wsReadSel();},0);}
+ if(wsUI.autostart){wsUI.autostart=false;setTimeout(function(){wsMake();},0);}
  var ta=h('textarea',{class:'ws-prompt',id:'ws-prompt','aria-label':'글쓰기 프롬프트',placeholder:'예: 해외 인기글 참고해서 AI 교육 글 써줘. 주제: 숙제 대신 시키는 AI'});ta.value=wsUI.prompt;ta.addEventListener('input',function(){wsUI.prompt=ta.value;});
  ta.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();wsUI.prompt=ta.value;wsMake();}});
  var panel=wsMakeCard(ta);
- var parts=[panel];if(!wsUI.run)parts.push(h('div',{class:'card','data-keep':'1',id:'ws-empty'},[h('h2',null,'올릴 글'),h('p',null,'아직 글을 만들지 않았습니다. 위에서 글을 고르고 프롬프트를 확인한 뒤 "③ 프롬프트로 글 자동화"를 누르면 그때부터 원문을 읽고 AI가 프롬프트대로 글을 써서 댓글, 그림 요청문과 함께 여기에 보여 줍니다.')]));
+ var parts=[panel];if(!wsUI.run)parts.push(h('div',{class:'card','data-keep':'1',id:'ws-empty'},[h('h2',null,'올릴 글'),h('p',null,'아직 글을 만들지 않았습니다. 위에서 글을 고르고 프롬프트를 확인한 뒤 "③ 프롬프트로 글 자동화"를 누르면 그때부터 원문을 읽고 글, 댓글, 그림 요청문을 만들어 여기에 보여 줍니다. 외부 AI로는 보내지 않습니다.')]));
  if(wsUI.run)wsUI.run.drafts.forEach(function(d){var c=wsDraftCard(d);c.setAttribute('data-keep','1');parts.push(c);});
  if(typeof rpCard==='function'){try{var sq=rpCard('sequel');sq.setAttribute('data-keep','1');parts.push(sq);}catch(e){}}
  parts=parts.concat([glStepper('writing'),glPicker(wsTopic(wsUI.prompt),function(){wsUI.pickStarted=null;wsSyncPrompt(true);wsClearRun();var y=document.scrollingElement?document.scrollingElement.scrollTop:0;wsRefresh();setTimeout(function(){if(document.scrollingElement)document.scrollingElement.scrollTop=y;},0);}),(typeof fgWritingCard==='function'?fgWritingCard():null),wsApplyCard(),stBasis(),stPlanCard()]);

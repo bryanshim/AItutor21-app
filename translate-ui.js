@@ -39,11 +39,32 @@ function glReadFacts(s){
  if(r.kind==='tg'){return {fact:'Telegram 글 앞부분('+L(r.text,'원문 그대로')+'): '+Q(r.text,130),lines:[],explain:(Mo(r.text,130,100)?'이어서 이런 말을 해요(기계 번역): '+Mo(r.text,130,100)+' ':'')+'앞부분만 읽었고 글쓴이의 의견이며 출처는 확인하지 않았어요. '+mt};}
  return null;
 }
+/* 자동 수집 글감의 GitHub 주소. 원문을 읽을 때 서버가 GitHub API로 확인한 저장소가 있으면 그것을 쓰고(공식 원본인지, 언급만 된 저장소인지 relation에 적힘),
+ * 없으면 글이 올라온 곳의 공식 저장소를 쓴다(글 내용의 구현이 아니라고 밝힌다). 기본 저장소 2곳은 2026-12-09에 GitHub API로 존재, 별, 라이선스를 확인했다. */
+var GL_AUTO_GH={'Hacker News':{name:'HackerNews/API',url:'https://github.com/HackerNews/API',relation:'원글이 올라온 Hacker News의 공식 API 저장소(공식 원본). 글 내용을 구현한 코드가 아니며, 다음 댓글의 코드가 읽는 자료의 출처입니다',observed:{stars:13489,license:'MIT',checkedOn:'2026-12-09'},fallback:true},
+ 'dev.to':{name:'forem/forem',url:'https://github.com/forem/forem',relation:'원글이 올라온 dev.to를 만드는 오픈소스 저장소(공식 원본). 글 내용을 구현한 코드가 아닙니다',observed:{stars:22841,license:'AGPL-3.0',checkedOn:'2026-12-09'},fallback:true}};
+var GL_REPO_RE=/^https:\/\/github\.com\/([A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100})\/?$/;
+function glAutoGithub(s){
+ var r=glRead[s.id];
+ if(r&&r.repo&&r.repo.url)return {name:r.repo.name,url:r.repo.url,relation:r.repo.relation,observed:{stars:r.repo.stars,license:r.repo.license,checkedOn:r.repo.checkedOn}};
+ var m=GL_REPO_RE.exec(String(s.url||''));
+ if(m)return {name:m[1],url:'https://github.com/'+m[1],relation:'원글이 이 저장소(공식 원본)',observed:(s.hn&&s.hn.label==='GitHub 별'&&s.hn.points!=null)?{stars:s.hn.points,license:null,checkedOn:(s.metrics&&s.metrics.observedAt)||s.addedAt||null}:null};
+ return GL_AUTO_GH[s.platform]||null;
+}
+/* 자동 수집 글감의 실습 코드: 이 글의 반응 수치를 공개 API에서 직접 읽어 보는 세 줄. 세 형식 모두 2026-12-09에 Node 24에서 실행해 한 줄이 나오는 것을 확인했다. */
+function glAutoCode(s){
+ var u=String(s.url||''),m,V='같은 형식의 코드를 Node 24에서 실행 확인 · 2026-12-09 (인터넷 필요, 숫자는 계속 바뀜)',R='node check.js (Node 18 이상, 인터넷 필요)';
+ if((m=/^https:\/\/news\.ycombinator\.com\/item\?id=(\d{1,12})$/.exec(u)))return {lang:'js',run:R,code:"fetch('https://hn.algolia.com/api/v1/items/"+m[1]+"')\n  .then(r => r.json())\n  .then(j => console.log(j.points + '점', j.title));",expect:'이 글의 추천 점수와 제목이 한 줄 나오면 완료',verified:V};
+ if((m=GL_REPO_RE.exec(u)))return {lang:'js',run:R,code:"fetch('https://api.github.com/repos/"+m[1]+"')\n  .then(r => r.json())\n  .then(j => console.log('별 ' + j.stargazers_count + '개', j.full_name));",expect:'이 저장소의 별 수와 이름이 한 줄 나오면 완료',verified:V};
+ if((m=/^https:\/\/dev\.to\/([A-Za-z0-9_-]{1,40})\/([A-Za-z0-9_-]{3,200})\/?$/.exec(u)))return {lang:'js',run:R,code:"fetch('https://dev.to/api/articles/"+m[1]+"/"+m[2]+"')\n  .then(r => r.json())\n  .then(j => console.log('반응 ' + j.positive_reactions_count + '개', j.title));",expect:'이 글의 반응 수와 제목이 한 줄 나오면 완료',verified:V};
+ return null;
+}
 /* 글 세트가 없는 글을 골랐을 때의 임시 글감 */
 function glTempSeed(s){
  var src=s.sourceTitle||s.hookTitle,ko=glKoOf(src),title=ko?glKoCut(ko,200):src,pop=glPopText(s),rf=glReadFacts(s),short=ko?glKoCut(ko,36):s.hookTitle;
  var expl=rf?rf.explain:(ko?'이 글의 제목을 한국어로 옮겼어요: “'+glKoCut(ko,90)+'” 본문은 아직 읽지 못했고 제목과 반응 수치'+(pop?'('+pop+')':'')+'만 확인했어요. 기계 번역이라 어색할 수 있어요.':'아직 본문을 읽지 못해 내용을 풀어 쓰지 않았어요. 제목과 반응 수치'+(pop?'('+pop+')':'')+'만 확인했어요.');
- return Object.assign({},s,{hookTitle:short,hookKo:'해외에서 이런 글이 올라왔어요:\n“'+title+'”'+(ko?'\n(기계 번역)':''),factOne:rf?rf.fact:'',factLines:rf&&rf.lines.length?rf.lines:(s.factLines||[]),explain:expl,howTo:'글 세트를 만들면 직접 해볼 코드가 여기에 들어가요.',closer:'본문을 읽고 나서\n다시 이야기해요.',practiceShort:'원문을 열어 핵심 한 줄을 직접 적어 본다.',bubble:'제목만 읽고 말하면 안 되겠죠?',scene:'책상에서 안경 쓴 대표가 해외 글 인쇄물의 제목만 보고 고개를 갸웃하고, 작은 AI 로봇이 돋보기를 건네는 장면',prop:'인쇄물과 돋보기',github:null,code:null,tmp:true});
+ var __gh=glAutoGithub(s),__code=glAutoCode(s);
+ return Object.assign({},s,{hookTitle:short,hookKo:'해외에서 이런 글이 올라왔어요:\n“'+title+'”'+(ko?'\n(기계 번역)':''),factOne:rf?rf.fact:'',factLines:rf&&rf.lines.length?rf.lines:(s.factLines||[]),explain:expl,howTo:__code?'댓글의 코드를 실행해 이 글의 반응 수치를 직접 확인해 보세요. 숫자가 한 줄 나오면 완료.':'원글을 열어 첫 문단을 직접 읽어 보세요. 한 줄로 요약이 되면 완료.',closer:'본문을 읽고 나서\n다시 이야기해요.',practiceShort:'원문을 열어 핵심 한 줄을 직접 적어 본다.',bubble:'제목만 읽고 말하면 안 되겠죠?',scene:'책상에서 안경 쓴 대표가 해외 글 인쇄물의 제목만 보고 고개를 갸웃하고, 작은 AI 로봇이 돋보기를 건네는 장면',prop:'인쇄물과 돋보기',github:__gh,code:__code,tmp:true});
 }
 /* 근거 글 고르기 목록: 외국어 제목과 설명을 번역해 보여 준다 */
 (function(){

@@ -54,12 +54,17 @@ function pkToday(){var kst=new Date(Date.now()+9*3600e3).toISOString().slice(0,1
 function pkCheck(d,text){
  var t=String(text==null?d.body:text),bl=[],wn=[],ok=[];
  PK_LEFT.forEach(function(r){if(r[0].test(t))bl.push('AI 답변·미완성 문구가 글에 있음: '+r[1]);});
- if(d.seed&&(d.seed.tmp||d.seed.auto))bl.push('글 세트가 없는 글감(제목·수치만 읽음): 본문 내용을 확인하지 않은 글은 올리지 않는 것이 좋습니다');
+ if(d.seed&&(d.seed.tmp||d.seed.auto)){
+  /* 자동 수집 글감: 원문 내용을 읽었으면(기사 본문, 글 앞부분, 저장소 설명) 경고로, 제목·수치·댓글만 읽었으면 막힘으로 둔다. */
+  var __r=(typeof glRead!=='undefined'&&glRead)?glRead[d.seed.id]:null,__read=!!(__r&&__r.ok&&(__r.article||__r.text||__r.desc||(__r.paras&&__r.paras.length)));
+  if(__read)wn.push('자동 수집 글감: 원문은 앞부분만 읽었고 기계 번역입니다. 올리기 전에 원글을 직접 열어 내용을 확인하세요');
+  else bl.push('글 세트가 없는 글감(제목·수치만 읽음): 본문 내용을 확인하지 않은 글은 올리지 않는 것이 좋습니다');
+ }
  var allowed={},st=pkSeedText(d.seed||{});pkNums(st).forEach(function(x){allowed[x]=1;});
  var body=t.split('\n').filter(function(l){return !/^해외 반응:|^댓글 \d|^\(참고한 해외 글/.test(l);}).join('\n'),bad=pkNums(body).filter(function(x,i,a){return !allowed[x]&&a.indexOf(x)===i;});
  if(bad.length)wn.push('출처 없는 수치: '+bad.slice(0,4).join(', ')+' (글감의 근거 문장에 없는 숫자입니다. 근거를 확인하거나 지우세요)');else ok.push('글의 수치가 모두 글감 근거에 있음');
  if([...t].length>500)bl.push('본문이 500자를 넘음');
- if(!bl.length)ok.push('AI 답변·미완성 문구 없음, 글 세트 있는 글감');
+ if(!bl.length)ok.push('AI 답변·미완성 문구 없음'+((d.seed&&(d.seed.tmp||d.seed.auto))?'':', 글 세트 있는 글감'));
  var dup=typeof stTitleDup==='function'?stTitleDup(t.split('\n')[0]):null;if(dup)wn.push('내 기존 글과 제목이 겹침: '+dup.title);
  var today=pkToday();if(today>=2)wn.push('오늘 이미 '+today+'건을 올렸습니다. 권고는 하루 1~2건입니다(게시량이 노출을 낮췄다는 것은 추정이며 시험 대상).');
  if(!(d.ui&&d.ui.linkOk))wn.push('링크를 직접 열어 확인했는지 체크하세요(아래 체크란)');

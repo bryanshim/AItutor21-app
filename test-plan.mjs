@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';
 const here=path.dirname(fileURLToPath(import.meta.url));const checks=[];const ok=n=>checks.push(n);
-const core=await fs.readFile(path.join(here,'plan-core.js'),'utf8');const ctx=vm.createContext({});vm.runInContext(core+'\n;this.api={plPlan,plSignals,plDup,plDue,plHoursText};',ctx);const A=ctx.api;
+const core=await fs.readFile(path.join(here,'plan-core.js'),'utf8');const ctx=vm.createContext({});vm.runInContext(core+'\n;this.api={plPlan,plSignals,plDup,plDue,plHoursText,plFresh};',ctx);const A=ctx.api;
 const H=3600000,now=Date.parse('2026-11-14T15:00:00Z');
 {const fs2=[{id:'x',hookTitle:'실습 있는 글감',github:{url:'https://github.com/a/b'},practiceShort:'해보기'},{id:'y',hookTitle:'실습 없는 글감'},{id:'z',hookTitle:'자동 수집',auto:true,github:{url:'https://github.com/a/c'},practiceShort:'해보기'}];
  const off=A.plPlan({seeds:fs2,posts:[],updates:[],now}),on=A.plPlan({seeds:fs2,posts:[],updates:[],now,follower:true});const sc=(p,id)=>p.rows.find(r=>r.seed.id===id);
@@ -22,6 +22,11 @@ const P=A.plPlan({seeds,posts,updates:[{id:'u3',upgraded:[{id:'b'}]},{id:'u2',au
 {const s=P.signals;assert.equal(s.count,3);assert.equal(s.guardOk,false);assert(s.waitHours>3.9&&s.waitHours<=4);assert.equal(s.last.title,posts[0].title);assert(s.due.some(x=>x.title===posts[1].title&&x.hours===24));assert(!s.due.some(x=>x.title===posts[2].title&&x.hours===24)||true);assert.equal(s.top[0].views,1200);assert.equal(s.observedCount,2);ok('2단계 signals: last post, 6-hour guard, due re-measures, observed top');}
 {const s2=A.plSignals(posts.slice(2),now,6);assert.equal(s2.guardOk,true);assert.equal(s2.waitHours,0);assert.equal(A.plSignals([],now).last,null);assert.equal(A.plHoursText(null),'기록 없음');ok('guard passes when the last post is old or there are no posts');}
 {const E=A.plPlan({seeds:[seeds[2]],posts,updates:[],now});assert.equal(E.recommended,null);ok('no recommendation when no seed has a finished set');}
+{const fs3=[{id:'t',platform:'Telegram',addedRun:'u9',hn:{points:9000}},{id:'h1',platform:'Hacker News',addedRun:'u9',hn:{points:200}},{id:'h2',platform:'Hacker News',addedRun:'u9',hn:{points:900}},{id:'g',platform:'GitHub',addedRun:'u9',hn:{points:3000}},{id:'old',platform:'Hacker News',addedRun:'u1',hn:{points:5000}}];
+ const ups=[{id:'u10',autoAdded:[]},{id:'u9',autoAdded:[{id:'h1'}]},{id:'u1',added:[{id:'old'}]}];
+ const F=A.plFresh(fs3,ups);assert.equal(F.runId,'u9');assert.equal(F.list.length,4);assert.equal(F.top.id,'h2');assert.equal(F.list[F.list.length-1].id,'t');
+ assert.equal(A.plFresh(fs3,ups,'u10').top,null);assert.equal(A.plFresh(fs3,ups,'u1').top.id,'old');assert.equal(A.plFresh(fs3,[]).top,null);
+ ok('fresh picks: newest run that added seeds, readable sources first, then interest relative to each source, explicit run id honoured');}
 /* result-post code samples really run */
 const rp=await fs.readFile(path.join(here,'result-posts.js'),'utf8');const c2=vm.createContext({});vm.runInContext(rp.split('function rpDate')[0]+';this.api={RP_CODE,RP_GH,RP_INFO};',c2);const {RP_CODE,RP_GH,RP_INFO}=c2.api;
 {const lines=[];vm.runInNewContext(RP_CODE.step2.code,{console:{log:(...a)=>lines.push(a.join(' '))}},{timeout:2000});assert.equal(lines.join('\n'),RP_CODE.step2.expect);ok('step-2 sample code output matches the stated expected result');}

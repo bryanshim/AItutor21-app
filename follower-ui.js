@@ -229,6 +229,15 @@ function fgBody(text){
 }
 /* 핵심 5개 화면에 항상 보이는 카드: 이 메뉴의 프롬프트 입력칸과 분석 게시판(계속 쌓아 저장). */
 var FG_TAB_MENU={global:1,mine:2,follow:3,writing:4,sales:5};
+/* 1번 프롬프트(화면에서 고치는 중인 글, 없으면 저장한 글, 없으면 기본값)와 거기서 뽑은 조사 검색어. 단계 실행 버튼과 "이 프롬프트로 조사 실행"이 함께 쓴다. */
+function fgMenu1Prompt(){var st=fgUI.menu&&fgUI.menu[1],saved=((fgUI.store&&fgUI.store.settings&&fgUI.store.settings.menuPrompts)||{})[1];return String(st&&st.prompt!=null?st.prompt:(saved?saved.text:FG_MENU_PROMPT[1]));}
+function fgPromptQueries(p){
+ p=String(p==null?fgMenu1Prompt():p).replace(/\s+/g,' ').trim();
+ if(!p||p===FG_MENU_PROMPT[1])return {queries:[],note:'기본 프롬프트라 기본 검색어 5개로 조사',prompt:p,mode:'default'};
+ var q=fgQueriesFromPrompt(p);
+ if(q.length)return {queries:q,note:'프롬프트에서 뽑은 검색어: '+q.join(' / '),prompt:p,mode:'prompt'};
+ return {queries:[],note:'프롬프트에서 검색어를 뽑지 못해 기본 검색어 5개로 조사',prompt:p,mode:'fallback'};
+}
 function fgMenuCard(tab){
  var menu=FG_TAB_MENU[tab];if(!menu||pub())return null;fgLoad(false);
  fgUI.menu=fgUI.menu||{};var st=fgUI.menu[menu]=fgUI.menu[menu]||{prompt:null,title:'',body:'',open:null,msg:''};
@@ -239,18 +248,26 @@ function fgMenuCard(tab){
   var full=function(){var g='';try{var step={1:1,2:2}[menu];g=step?fgStepText(step):fgGuidanceText(fgGuidance(fgCtx()),0);}catch(e){g='';}return ta.value.trim()+(g?'\n\n'+g:'');};
   kids.push(h('label',{class:'small'},h('b',null,'프롬프트 ('+(saved?'저장한 값 '+dt(saved.savedAt):'기본값')+'. 고쳐 쓰고 저장하면 이 메뉴의 지침에 함께 들어갑니다)')));kids.push(ta);
   if(menu===1){
-   /* 1번: 프롬프트로 바로 조사한다. 프롬프트에서 뽑은 검색어를 보여 주고, 버튼을 누르면 그 검색어로 조사 작업을 시작한다. */
-   var qs=fgQueriesFromPrompt(ta.value),qline=h('p',{class:'small',id:'fg-qline'},'');
-   var paintQ=function(){qs=fgQueriesFromPrompt(ta.value);qline.textContent=qs.length?'이 프롬프트로 찾을 검색어: '+qs.join(' / ')+' (바꾸려면 프롬프트에 "검색어: python tutor, AI homework"처럼 한 줄을 넣으세요)':'프롬프트에서 검색어를 뽑지 못했습니다. 기본 검색어(AI 교육)로 조사합니다. 직접 정하려면 "검색어: python tutor, AI homework"처럼 한 줄을 넣으세요.';};
+   /* 1번: 프롬프트로 바로 조사한다. 프롬프트에서 뽑은 검색어를 보여 주고, 버튼을 누르면 그 검색어로 조사한 뒤 새로 찾은 글 1순위를 4번 글감으로 정하고 결과를 pipeline/step1.json에 저장한다. */
+   var qline=h('p',{class:'small',id:'fg-qline'},'');
+   var paintQ=function(){var q=fgPromptQueries(ta.value);qline.textContent=q.mode==='prompt'?'이 프롬프트로 찾을 검색어: '+q.queries.join(' / ')+' (바꾸려면 프롬프트에 "검색어: AI jobs, AI hiring"처럼 한 줄을 넣으세요)':q.mode==='fallback'?'사전에 없는 주제라 검색어를 뽑지 못했습니다. 이대로 누르면 기본 검색어(AI 교육)로 조사합니다. 프롬프트에 "검색어: AI jobs, AI hiring"처럼 영어 검색어 한 줄을 넣어 주세요.':'기본 프롬프트라 기본 검색어 5개(AI tutor, AI education, ChatGPT students, AI teachers classroom, AI homework)로 조사합니다. 프롬프트를 고치면 그 주제로 찾습니다.';};
    paintQ();ta.addEventListener('input',paintQ);
    var busy=false;try{var jb0=jb('research');busy=!!(jb0.busy||(jb0.job&&jb0.job.status==='running'));}catch(e){}
-   kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',style:'font-size:15px;padding:10px 18px',on:{click:function(){st.prompt=ta.value;var q=fgQueriesFromPrompt(ta.value);if(typeof pgReveal==='function')pgReveal('job-research');jobStart('research',{queries:q},function(){st.msg='조사가 끝났습니다. 새로 찾은 글은 아래 게시판 맨 위에 있습니다.';fgRefresh();});st.msg='조사를 시작했습니다'+(q.length?'(검색어: '+q.join(' / ')+')':'(기본 검색어)')+'. 진행 상황은 아래 "조사 실행" 칸에 나옵니다.';fgRefresh();}}},busy?'조사 중…':'이 프롬프트로 조사 실행')]));
+   kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',style:'font-size:15px;padding:10px 18px',on:{click:function(){
+     st.prompt=ta.value;st.ho=null;var q=fgPromptQueries(ta.value);if(typeof pgReveal==='function')pgReveal('job-research');
+     jobStart('research',{queries:q.queries},function(job){
+      if(!job||job.status!=='done'||(job.result&&job.result.ok===false)){st.msg='조사가 끝나지 않았습니다('+((job&&job.result&&job.result.text)||(job&&job.status)||'상태 미상')+'). 저장된 결과는 바뀌지 않았습니다.';return fgRefresh();}
+      load().then(function(){var ho=pfHandOff(job);st.ho=ho.seed?ho.seed.id:null;
+       pfSave(1,Object.assign(pfStep1Data(job,q,ho),{ok:true,summary:'조사 완료('+q.note+'). '+ho.text}),function(e){st.msg='조사가 끝났습니다('+q.note+'). '+ho.text+(e?' 다만 결과를 pipeline/step1.json에 저장하지 못했습니다: '+e:' 결과를 pipeline/step1.json에 저장했습니다.');fgRefresh();});});
+     });
+     st.msg='조사를 시작했습니다('+q.note+'). 진행 상황은 아래 "조사 실행" 칸에 나옵니다.';fgRefresh();}}},busy?'조사 중…':'이 프롬프트로 조사 실행'),
+    st.ho?h('button',{class:'btn alt',type:'button',on:{click:function(){if(typeof stGo==='function')stGo('writing');}}},'4번에서 이 글감 보기'):null]));
    kids.push(qline);
   }
   kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('settings',{menuPrompt:{menu:menu,text:ta.value}},function(e){st.msg=e?'프롬프트를 저장하지 못했습니다: '+e:'프롬프트를 저장했습니다.';if(!e)st.prompt=null;fgRefresh();});}}},'프롬프트 저장'),
    h('button',{class:'btn alt',type:'button',on:{click:function(){var t=full();try{navigator.clipboard.writeText(t).then(function(){note.textContent='복사했습니다('+Array.from(t).length+'자). ChatGPT나 Claude에 붙여 넣으세요.';},function(){note.textContent='자동 복사가 막혔습니다.';});}catch(e){note.textContent='자동 복사가 막혔습니다.';}}}},'AI에 붙여 넣을 프롬프트 복사'),note]));
  }else kids.push(h('p',{class:'small'},'이 메뉴의 프롬프트는 아래 "글 만들기" 카드에 있습니다.'));
- if(menu===1&&st.msg&&/조사/.test(st.msg))kids.push(h('p',{class:'small ok',role:'status'},st.msg));
+ if(menu===1&&st.msg&&/조사/.test(st.msg))kids.push(h('p',{class:/못했|않았/.test(st.msg)?'err':'small ok',role:'status'},st.msg));
  var reps=((fgUI.store&&fgUI.store.reports)||[]).filter(function(r){return r.menu===menu;}).sort(function(a,b){return Date.parse(b.savedAt)-Date.parse(a.savedAt);});
  kids.push(h('b',{style:'display:block;margin-top:10px'},'분석 게시판: '+FG_MENU_NAME[menu]+' ('+reps.length+'건)'));
  if(reps.length){kids.push(fgTable(['번호','제목','저장 시각','보기'],reps.map(function(r,i){var sel=st.open===r.id;return h('tr',sel?{style:'background:#eff6ff'}:null,[h('td',null,String(reps.length-i)),h('td',null,r.title.slice(0,70)),h('td',{class:'small',style:'white-space:nowrap'},dt(r.savedAt)),h('td',null,h('button',{class:sel?'btn':'btn alt',type:'button',on:{click:function(){st.open=sel?null:r.id;fgRefresh();}}},sel?'닫기':'읽기'))]);})));
@@ -259,7 +276,7 @@ function fgMenuCard(tab){
  var ti=h('input',{type:'text','aria-label':'분석 제목',placeholder:'분석 제목',style:'width:100%;margin:6px 0'});ti.value=st.title;ti.addEventListener('input',function(){st.title=ti.value;});
  var tb=h('textarea',{'aria-label':'분석 본문',placeholder:'분석 결과를 붙여 넣으세요. 저장하면 지우지 않고 계속 쌓입니다.',style:'min-height:80px;width:100%'});tb.value=st.body;tb.addEventListener('input',function(){st.body=tb.value;});
  kids.push(ti);kids.push(tb);
- kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('report',{title:st.title,body:st.body,menu:menu,userConfirmed:true},function(e,j){st.msg=e?'저장하지 못했습니다: '+e:'분석을 게시판에 저장했습니다.';if(!e){st.open=j.report.id;st.title='';st.body='';}fgRefresh();});}}},'분석 결과 저장'),st.msg?h('span',{class:/못/.test(st.msg)?'err':'small ok'},st.msg):null]));
+ kids.push(h('div',{class:'gl-row'},[h('button',{class:'btn',type:'button',on:{click:function(){fgPost('report',{title:st.title,body:st.body,menu:menu,userConfirmed:true},function(e,j){st.msg=e?'저장하지 못했습니다: '+e:'분석을 게시판에 저장했습니다.';if(!e){st.open=j.report.id;st.title='';st.body='';}fgRefresh();});}}},'분석 결과 저장'),(st.msg&&!(menu===1&&/조사/.test(st.msg)))?h('span',{class:/못/.test(st.msg)?'err':'small ok'},st.msg):null]));
  return h('div',{class:'card',id:'pg-menu-card','data-keep':'1'},kids);
 }
 /* 3번 화면의 갱신 버튼: 저장된 기록을 다시 읽고, 내 글 기록에 새로 들어온 관측값을 가져와 결론을 다시 계산한다.

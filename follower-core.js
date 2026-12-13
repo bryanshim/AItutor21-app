@@ -399,17 +399,20 @@ var FG_STEP_NAME={1:'1. 해외 인기글 조사',2:'2. 내 글 반응 분석',3:
 var FG_STEP_MENU={1:1,2:2,3:4};
 var FG_MENU_NAME={1:'1. 해외 인기글 조사',2:'2. 내 글 반응 분석',3:'3. 팔로워 늘리기 분석',4:'4. 스레드 자동화',5:'5. 유료 강의 판매'};
 var FG_MENU_PROMPT={1:'해외에서 반응이 큰 AI 교육 글을 찾아 줘. 실습과 GitHub 소스가 함께 있는 글을 우선하고, 반응 수치와 관측 시점을 같이 적어 줘.',2:'내 스레드 글의 조회, 프로필 방문, 팔로우를 글별로 비교해 줘. 조회 순이 아니라 조회 1만 회당 팔로우 순으로 보고, 팔로우로 이어진 글의 공통점을 알려 줘.',3:'팔로워 목표까지 남은 수와 병목을 알려 주고, 팔로우할 이유가 있는 실습형 후속 글(2탄) 주제를 3개 제안해 줘.',4:'해외 인기글 참조해서 AI 교육 관련된 인기 끌만한 재미있는 스레드 글 써줘',5:'팔로우가 잘 붙은 글의 주제에서 유료 강의 주제 후보를 뽑고, 판매 전에 수요(문의 건수)를 어떻게 확인할지 알려 줘.'};
-/* 1번 프롬프트에서 조사 검색어를 뽑는다. "검색어: a, b, c" 줄이 있으면 그대로 쓰고, 없으면 영어 낱말과 아는 한국어 낱말을 영어로 바꿔 만든다.
- * Hacker News 등 해외 검색은 영어 검색어가 필요해서다. 못 뽑으면 빈 목록을 돌려주고 기본 검색어로 조사한다. */
-var FG_QUERY_WORDS=[['과외','tutor'],['튜터','tutor'],['교육','education'],['학생','students'],['교사','teachers'],['선생','teachers'],['교수','professor'],['숙제','homework'],['과제','homework'],['수업','classroom'],['강의','course'],['시험','exam'],['대학','university'],['학교','school'],['파이썬','python'],['코딩','coding'],['프로그래밍','programming'],['영어','english'],['수학','math'],['에이전트','agent'],['온톨로지','ontology'],['자동화','automation'],['프롬프트','prompt'],['챗GPT','ChatGPT'],['챗지피티','ChatGPT'],['클로드','Claude'],['제미나이','Gemini'],['세컨드 브레인','second brain'],['메모','notes'],['기억','memory'],['글쓰기','writing'],['마케팅','marketing'],['창업','startup'],['스타트업','startup'],['보안','security'],['건축','architecture'],['영상','video'],['이미지','image'],['검색','search'],['업무','work'],['회사','workplace'],['문서','documents'],['논문','research paper'],['표절','plagiarism'],['탐지','detection'],['어린이','kids'],['아이','kids']];
+/* 1번 프롬프트에서 조사 검색어를 뽑는다. "검색어: a, b, c" 줄이 있으면 그대로 쓰고, 없으면 영어 낱말과 사전에 있는 한국어 낱말을 영어로 바꿔 만든다.
+ * Hacker News 등 해외 검색은 영어 검색어가 필요해서다. 프롬프트를 외부 번역 서비스나 AI에 보내지 않는다. 못 뽑으면 빈 목록을 돌려주고 기본 검색어로 조사한다. */
+var FG_QUERY_WORDS=[['과외','tutor'],['튜터','tutor'],['교육','education'],['학생','students'],['교사','teachers'],['선생','teachers'],['교수','professor'],['숙제','homework'],['과제','homework'],['수업','classroom'],['강의','course'],['시험','exam'],['대학생','college students'],['대학','university'],['학교','school'],['졸업','graduates'],
+ ['신입',['new grads','entry-level']],['취업',['jobs','hiring']],['채용','hiring'],['일자리','jobs'],['구직','job search'],['취준','job seekers'],['실업','unemployment'],['해고','layoffs'],['면접','interview'],['이력서','resume'],['연봉','salary'],['직업','careers'],['경력','career'],['인턴','internship'],['노동','labor market'],['주니어','junior developers'],['개발자','developers'],['프리랜서','freelance'],['생산성','productivity'],
+ ['파이썬','python'],['코딩','coding'],['프로그래밍','programming'],['영어','english'],['수학','math'],['에이전트','agent'],['온톨로지','ontology'],['자동화','automation'],['프롬프트','prompt'],['챗GPT','ChatGPT'],['챗지피티','ChatGPT'],['클로드','Claude'],['제미나이','Gemini'],['코덱스','Codex'],['세컨드 브레인','second brain'],['메모','notes'],['기억','memory'],['글쓰기','writing'],['마케팅','marketing'],['창업','startup'],['스타트업','startup'],['보안','security'],['건축','architecture'],['영상','video'],['이미지','image'],['업무','work'],['회사','workplace'],['문서','documents'],['논문','research paper'],['표절','plagiarism'],['탐지','detection'],['어린이','kids'],['유아','kids'],['초등','elementary school'],
+ ['디자이너','designers'],['번역','translation'],['의료','healthcare'],['법률','legal'],['금융','finance'],['제조','manufacturing'],['농업','agriculture'],['스마트팜','smart farming'],['게임','games'],['음악','music'],['로봇','robots'],['반도체','chips'],['규제','regulation'],['저작권','copyright'],['윤리','ethics'],['데이터','data'],['오픈소스','open source'],['벤치마크','benchmark'],['비용','cost'],['가격','pricing'],['수익','revenue'],['부업','side project'],['유튜브','YouTube'],['인스타','Instagram'],['팔로워','followers']];
 function fgQueriesFromPrompt(p){
  p=String(p||'');var m=p.match(/검색어\s*[:：]\s*([^\n]+)/),out=[];
  var add=function(q){q=String(q||'').replace(/[^A-Za-z0-9가-힣 .+#-]/g,' ').replace(/\s+/g,' ').trim();if(q.length>=2&&q.length<=60&&out.indexOf(q)<0&&out.length<6)out.push(q);};
  if(m){m[1].split(/[,，/]/).forEach(add);return out;}
- var terms=[],low=p.toLowerCase();
- FG_QUERY_WORDS.forEach(function(w){if(low.indexOf(w[0].toLowerCase())>=0&&terms.indexOf(w[1])<0)terms.push(w[1]);});
- (p.match(/[A-Za-z][A-Za-z0-9.+#-]{2,}/g)||[]).forEach(function(w){if(!/^(ai|the|and|for|github|threads)$/i.test(w)&&terms.map(function(x){return x.toLowerCase();}).indexOf(w.toLowerCase())<0)terms.push(w);});
- terms.slice(0,5).forEach(function(t){add(/^(chatgpt|claude|gemini)$/i.test(t)?t:'AI '+t);});
+ var terms=[],low=p.toLowerCase(),has=function(t){return terms.some(function(x){return x.toLowerCase()===String(t).toLowerCase();});};
+ FG_QUERY_WORDS.forEach(function(w){if(low.indexOf(w[0].toLowerCase())<0)return;(Array.isArray(w[1])?w[1]:[w[1]]).forEach(function(t){if(!has(t))terms.push(t);});});
+ (p.match(/[A-Za-z][A-Za-z0-9.+#-]{2,}/g)||[]).forEach(function(w){if(!/^(ai|the|and|for|github|threads)$/i.test(w)&&!has(w))terms.push(w);});
+ terms.slice(0,6).forEach(function(t){add(/^(chatgpt|claude|gemini|codex)$/i.test(t)?t:'AI '+t);});
  return out;
 }
 function fgGuidance(ctx){

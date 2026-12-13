@@ -43,4 +43,14 @@ function plPlan(o){
  var rec=rows.filter(function(r){return r.ready&&!r.dup;})[0]||rows.filter(function(r){return r.ready;})[0]||null;
  return {rows:rows,analysis:an,recommended:rec?rec.seed.id:null,signals:plSignals(posts,now,o.guardHours),latestUpdateId:luId||null};
 }
+/* 조사에서 새로 찾은 글과 그중 4번으로 넘길 1순위. runId를 주면 그 조사 실행만, 없으면 새 글이 들어온 가장 최근 실행을 본다.
+ * 순서: 원문과 반응 수치를 다시 읽을 수 있는 출처(Hacker News, dev.to, GitHub) 먼저, 그 안에서는 출처별 기준값 대비 관심도(조회수가 아님)가 큰 순. */
+var PL_REF={'Hacker News':300,Telegram:3000,'dev.to':150,GitHub:1500};
+function plInterest(s){var p=(s&&s.hn&&s.hn.points)||0;return p/(PL_REF[s&&s.platform]||300);}
+function plFresh(seeds,updates,runId){
+ var id=runId||plNewRunId(updates);if(!id)return {runId:null,list:[],top:null};
+ var rank=function(s){return s.platform==='Telegram'?2:(s.platform==='Hacker News'||s.platform==='dev.to'||s.platform==='GitHub')?0:1;};
+ var list=(seeds||[]).filter(function(s){return s.addedRun===id;}).sort(function(a,b){return rank(a)-rank(b)||plInterest(b)-plInterest(a);});
+ return {runId:id,list:list,top:list[0]||null};
+}
 function plHoursText(h){if(h==null)return '기록 없음';if(h<1)return Math.max(1,Math.round(h*60))+'분 전';if(h<48)return (Math.round(h*10)/10)+'시간 전';return Math.round(h/24*10)/10+'일 전';}

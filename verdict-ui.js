@@ -14,13 +14,17 @@ function pgCore(tab){
  if(tab==='global'){
   var pr=null;try{pr=plRun();}catch(e){pr=null;}
   var seeds=glSeeds(),rs=pr&&pr.recommended?seeds.filter(function(x){return x.id===pr.recommended;})[0]:null,ready=seeds.filter(glReady).length;
-  var title=rs?pgCut((typeof wsSelTitle==='function')?wsSelTitle(rs):rs.hookTitle,48):'',pop=rs?(rs.hn?glPopText(rs):((rs.metrics||{}).views!=null?'조회 '+glNum(rs.metrics.views):'')):'';
+  var fr={list:[],top:null};try{fr=plFresh(seeds,(S&&S.globalTopic&&S.globalTopic.updates)||[]);}catch(e){}
+  var nm=function(x){return pgCut((typeof wsSelTitle==='function')?wsSelTitle(x):x.hookTitle,44);},pp=function(x){return x.hn?glPopText(x):((x.metrics||{}).views!=null?'조회 '+glNum(x.metrics.views):'');};
+  var ft=fr.top,act=[];
+  if(ft)act.push(['새로 찾은 글로 4번에서 글 만들기',function(){plGo(ft.id);}]);
+  if(rs)act.push([ft?'준비된 글감으로 만들기':'이 글로 4번에서 글 만들기',function(){plGo(rs.id);}]);
   return {q:'어떤 해외 글을 글감으로 쓸까?',
-   c:rs?'지금 쓸 글감 1순위는 "'+title+'"('+rs.platform+(pop?', '+pop:'')+')입니다. 글감 '+seeds.length+'건 중 설명·실습·GitHub가 준비된 글은 '+ready+'건입니다.':'추천할 글감이 없습니다.',
-   s:rs?(rs.auto?'이 글은 제목과 반응 수치만 모은 상태입니다. 4번에서 버튼을 누르면 원문 기사를 읽어 초안에 넣습니다.':'준비된 글감이라 4번에서 바로 글이 됩니다. 실습과 GitHub가 있는 글이 팔로우 목표에 맞습니다(효과는 가설).'):'글감이 있어야 4번에서 글을 만들 수 있습니다.',
-   r:rs?'이 글을 4. 스레드 자동화로 보내 글을 만드세요.':'아래 첨부에서 "조사 실행"을 먼저 누르세요.',
-   act:rs?[['이 글로 4번에서 글 만들기',function(){plGo(rs.id);}]]:[],jump:{id:'job-research',label:'새 글 조사 실행'},
-   n:'추천 순위는 앱의 규칙 점수이며 실제 반응을 보장하지 않습니다. 플랫폼마다 관심도 단위가 달라 숫자끼리 직접 비교하지 않습니다. 외국어 글은 기계 번역입니다.'};
+   c:(ft?'가장 최근 조사에서 새로 찾은 글 '+fr.list.length+'건 중 1순위는 "'+nm(ft)+'"('+ft.platform+(pp(ft)?', '+pp(ft):'')+')입니다. ':'최근 조사에서 새로 찾은 글이 없습니다. ')+(rs?'설명·실습·GitHub가 준비된 글감 '+ready+'건 중 1순위는 "'+nm(rs)+'"입니다.':'준비된 글감은 없습니다.'),
+   s:ft?'새로 찾은 글은 제목과 반응 수치만 모은 상태입니다. 4번에서 글을 만들 때 원문을 읽고, 확인된 GitHub 주소와 반응 확인용 실습 코드를 붙입니다. 내용은 앞부분만 읽으므로 올리기 전에 원글 확인이 필요합니다.':(rs?'준비된 글감은 4번에서 바로 글이 됩니다.':'글감이 있어야 4번에서 글을 만들 수 있습니다.'),
+   r:'맨 위 "1단계 실행"을 누르면 프롬프트로 조사하고, 새로 찾은 글 1순위를 4번 글감으로 정해 결과 파일에 저장합니다.',
+   act:act,jump:{id:'job-research',label:'조사 진행 상황 보기'},
+   n:'순위는 앱의 규칙(출처별 기준값 대비 관심도)이며 실제 반응을 보장하지 않습니다. 플랫폼마다 관심도 단위가 달라 숫자끼리 직접 비교하지 않습니다. 외국어 글은 기계 번역입니다.'};
  }
  if(tab==='mine'){
   return {q:'내 글 중 어떤 글이 팔로우로 이어졌나?',
@@ -46,15 +50,16 @@ function pgCore(tab){
    c:sel?'고른 글은 "'+pgCut(wsSelTitle(sel),48)+'"입니다. '+(made?'초안을 만들었고 자동 점검 '+ok+'/'+all+' 통과입니다.':'아직 이 글로 초안을 만들지 않았습니다.'):'고른 글이 없습니다.',
    s:wsReadNote()||'글감을 먼저 고르세요.',
    r:made?'아래 초안을 확인하고 글과 댓글을 복사하세요. 게시는 중단 상태라 앱이 올리지 않습니다.':'아래에서 글을 고르고 프롬프트를 확인한 뒤 "프롬프트로 글 자동화"를 누르세요.',
-   n:'버튼을 누르면 프롬프트와 참고할 글을 글쓰기 AI(OpenRouter)에 보내 글을 받습니다. 요금은 OpenRouter 계정에 청구됩니다. 1·2·3번 조사 결과(해외 인기글의 공통점, 내 글 제목과 조회 1만 회당 팔로우, 팔로워 결론과 운영 방침, 최근 분석 글 요약)도 함께 보내며 계정 이름은 보내지 않습니다. AI가 쓴 글의 사실과 숫자는 원글과 대조해 확인하세요. 댓글의 GitHub 주소와 실습 코드는 AI가 아니라 앱이 확인된 값으로 넣습니다. AI 호출이 실패하면 규칙으로 조립한 초안이 남습니다.'};
+   n:'글은 앱이 읽은 원문과 1·2·3번 결과로 규칙에 따라 만들며, 외부 AI(OpenRouter)로는 보내지 않습니다(글 만들기 카드에서 직접 켠 경우만 예외). 원문은 앞부분만 읽고 기계 번역하므로 복사 전에 원글을 확인하세요. 댓글의 GitHub 주소와 실습 코드는 앱이 확인한 값입니다.'};
  }
  /* sales */
  var courses=(ctx&&ctx.courses)||[],fixed=courses.filter(function(x){return x.status==='확정';});
  var tops=rows.filter(function(r){return r.followsPer10k!=null;}).slice(0,2).map(function(r){return '"'+pgCut(r.title,26)+'"';});
  var fun=null;try{fun=fgFunnel(ctx.obs);}catch(e){fun=null;}
  var gv=function(k){var st=fun&&fun.stages.filter(function(x){return x.key===k;})[0];return st?st.value:null;},noBiz=gv('inquiries')==null&&gv('sales')==null;
+ var d4=null;try{d4=(typeof PF!=='undefined'&&PF.res&&PF.res[4]&&PF.res[4].title)||null;}catch(e){d4=null;}
  return {q:'어떤 유료 강의를, 어떻게 팔 것인가?',
-  c:(fixed.length?'확정된 강의는 '+fixed.map(function(x){return x.name;}).join(', ')+'입니다. ':'판매할 강의가 아직 정해지지 않았습니다. ')+(tops.length?'내 글에서 팔로우가 가장 잘 붙은 글은 '+tops.join(', ')+'이므로, 유료 강의 주제 후보는 이 글들이 다룬 주제입니다.':'팔로우 관측이 없어 강의 주제 후보를 아직 고를 수 없습니다.'),
+  c:(d4?'4번에서 만든 글은 "'+pgCut(d4,36)+'"입니다. ':'')+(fixed.length?'확정된 강의는 '+fixed.map(function(x){return x.name;}).join(', ')+'입니다. ':'판매할 강의가 아직 정해지지 않았습니다. ')+(tops.length?'내 글에서 팔로우가 가장 잘 붙은 글은 '+tops.join(', ')+'이므로, 유료 강의 주제 후보는 이 글들이 다룬 주제입니다.':'팔로우 관측이 없어 강의 주제 후보를 아직 고를 수 없습니다.'),
   s:(big&&best&&big.postId!==best.postId?'조회가 가장 큰 글("'+pgCut(big.title,18)+'")의 주제가 아니라 팔로우가 붙은 주제 쪽에서 강의 수요를 먼저 확인할 만합니다. ':'')+(noBiz?'다만 유효 문의와 판매 기록이 없어 수요는 아직 가설입니다.':'기록된 유효 문의 '+fgFmt('inquiries',gv('inquiries'))+', 판매 '+fgFmt('sales',gv('sales'))+'입니다.'),
   r:fixed.length?'이렇게 쓰세요: 문제 장면, 무료로 해볼 실습, 강의에서 더 얻는 것, 제휴 판매 표시 순서로 쓰고, 강의 안내는 댓글이나 프로필 링크에 둡니다. 링크 클릭·문의·판매를 주 단위로 기록하세요.':'이렇게 쓰세요: 지금은 판매 글이 아니라 이 주제의 무료 실습 글을 4번에서 만들고, 끝에 더 배우고 싶은 사람이 답글로 알리게 해서 문의 건수를 기록합니다. 그 수를 보고 강의(상품, 가격, 수수료)를 확정해 아래에 등록하세요.',
   go:[['writing','4. 스레드 자동화로'],['follow','3. 팔로워 늘리기 분석으로']],jump:{id:'sl-courses',label:'강의 등록하기'},

@@ -2,7 +2,7 @@
  * 1·2단계 화면에서도 "3단계로 바로 가기"를 제공한다. 게시는 하지 않는다(승인 절차는 3단계 카드). */
 function plRun(){return plPlan({seeds:glSeeds(),posts:stPosts(),updates:(S&&S.globalTopic&&S.globalTopic.updates)||[],analysis:maAnalyze(stPosts()),follower:true,now:Date.now(),topic:(typeof wsTopic==='function'&&typeof wsUI!=='undefined')?wsTopic(wsUI.prompt):''});}
 /* 다른 단계 화면에서: 근거 글을 정하고 3단계로 이동해 바로 시작한다 */
-function plGo(id){glSel=id;wsUI.autostart=true;stGo('writing');}
+function plGo(id){glSel=id;glAutoPick=false;if(typeof PF!=='undefined')PF.use=null;wsUI.run=null;wsUI.ai=null;wsUI.aiState=null;wsUI.pickStarted=null;try{wsSyncPrompt(true);}catch(e){}wsUI.autostart=true;stGo('writing');}
 /* 3단계 화면에서: 근거 글을 정하고 그 자리에서 시작한다 */
 function plStartHere(id){glSel=id;wsStart();}
 (function(){if(document.getElementById('pl-style'))return;var st=document.createElement('style');st.id='pl-style';st.textContent='.app .pl-sig{margin:6px 0 10px;padding-left:18px}.app .pl-sig li{margin:3px 0;font-size:13.5px;line-height:1.55}.app .pl-rec{border:2px solid #2563eb;background:#eff6ff;border-radius:12px;padding:10px 14px;margin:8px 0}.app .pl-why{font-size:12.5px;color:#475569;margin:2px 0}.app .pl-row-rec td{background:#eff6ff}';document.head.appendChild(st);})();

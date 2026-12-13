@@ -5,6 +5,7 @@ import {createWriter} from './writer.mjs';
 import http from 'node:http';
 import {handleWorkbench} from './workbench-api.mjs';
 import {handleFollower} from './follower-api.mjs';
+import {handlePipeline} from './pipeline-api.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -42,6 +43,7 @@ const server=http.createServer(async(req,res)=>{try{
  if(READONLY&&req.method!=='GET'&&req.method!=='HEAD'){reply(res,403,{error:'읽기 전용 모드입니다(OFFICE_READONLY=1)'});return;}
  const u=new URL(req.url,'http://127.0.0.1:'+port);
  if(u.pathname.startsWith('/api/workbench/')){await handleWorkbench(req,res,u,{root,readJson,reply});return;}
+ if(u.pathname==='/api/pipeline'||u.pathname.startsWith('/api/pipeline/')){await handlePipeline(req,res,u,{root,readJson,reply});return;}
  if(u.pathname==='/api/follower'||u.pathname.startsWith('/api/follower/')){await handleFollower(req,res,u,{root,readJson,reply});return;}
  if(req.method==='GET'&&u.pathname==='/api/jev/status'){reply(res,200,await jev.status());return;}
   if(req.method==='POST'&&u.pathname==='/api/jev/key'){const b=await readJson(req,2000);const r=b&&b.clear?await jev.clearKey():await jev.saveKey(b&&b.key);reply(res,r.ok?200:400,r.ok?await jev.status():r);return;}
